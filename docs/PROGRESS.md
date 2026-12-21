@@ -1,15 +1,16 @@
-# Catatan Pengembangan Dompetku
+# Catatan Pengembangan Arusaku
 
-Dokumen ringkas status produk dan fitur aplikasi Dompetku.
+Dokumen ringkas status produk dan fitur aplikasi Arusaku.
 
 ## Ringkasan
 
-Dompetku adalah aplikasi mobile pencatat pemasukan dan pengeluaran bulanan dengan dukungan
+Arusaku adalah aplikasi mobile pencatat pemasukan dan pengeluaran bulanan dengan dukungan
 beberapa periode. Aplikasi dibangun dengan Expo/React Native, TypeScript, dan NativeWind.
 Data pengguna disimpan dan dihitung oleh backend REST terpisah.
 
-- Nama aplikasi: Dompetku
-- Paket Android: `com.dompetku.app`
+- Nama aplikasi: Arusaku
+- Paket Android: `com.arusaku.app`
+- Skema tautan aplikasi: `arusakurn://`
 - Versi aplikasi mengikuti `package.json`
 
 ## Fitur saat ini
