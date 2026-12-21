@@ -13,11 +13,11 @@
 ![Backend](https://img.shields.io/badge/Backend-Go%20%2B%20PostgreSQL-00ADD8?logo=go&logoColor=white)
 
 [![CI](https://github.com/Toufulabs/arusaku/actions/workflows/ci-analysis.yml/badge.svg?branch=development)](https://github.com/Toufulabs/arusaku/actions/workflows/ci-analysis.yml)
-[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_arusaku&metric=alert_status&branch=development)](https://sonarcloud.io/summary/new_code?id=Toufulabs_arusaku&branch=development)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_arusaku&metric=coverage&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_arusaku&metric=coverage&branch=development)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_arusaku&metric=security_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_arusaku&metric=security_rating&branch=development)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_arusaku&metric=reliability_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_arusaku&metric=reliability_rating&branch=development)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_arusaku&metric=sqale_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_arusaku&metric=sqale_rating&branch=development)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=alert_status&branch=development)](https://sonarcloud.io/summary/new_code?id=Toufulabs_Arusaku&branch=development)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=coverage&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Arusaku&metric=coverage&branch=development)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=security_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Arusaku&metric=security_rating&branch=development)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=reliability_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Arusaku&metric=reliability_rating&branch=development)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=sqale_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Arusaku&metric=sqale_rating&branch=development)
 
 </div>
 
