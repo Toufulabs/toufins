@@ -33,17 +33,40 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
-      - name: Hindari plugin Gradle Plugin Portal (foojay)
+      - name: Siapkan mirror Maven Central dan hapus plugin Gradle Plugin Portal (foojay)
         run: |
+          MIRROR="https://maven-central.storage-download.googleapis.com/maven2/"
           FILE="node_modules/@react-native/gradle-plugin/settings.gradle.kts"
           if [ -f "$FILE" ]; then
             sed -i '/foojay-resolver-convention/d' "$FILE"
+            if ! grep -q "maven-central.storage-download.googleapis.com" "$FILE"; then
+              sed -i "s#mavenCentral()#maven { url = uri(\"$MIRROR\") }\n    mavenCentral()#" "$FILE"
+            fi
           fi
           if grep -q "foojay" "$FILE"; then
             echo "plugin foojay masih ada di $FILE"
             exit 1
           fi
-          echo "plugin foojay dihapus dari $FILE (JDK 17 sudah disediakan setup-java)"
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/maven-central-mirror.gradle.kts" <<'GRADLE'
+          val mirror = "https://maven-central.storage-download.googleapis.com/maven2/"
+
+          beforeSettings {
+            pluginManagement.repositories {
+              maven { url = uri(mirror) }
+            }
+          }
+
+          allprojects {
+            buildscript.repositories {
+              maven { url = uri(mirror) }
+            }
+            repositories {
+              maven { url = uri(mirror) }
+            }
+          }
+          GRADLE
+          echo "mirror Maven Central disiapkan untuk Gradle"
 
       - name: Samakan versi aplikasi dengan tag
         run: |
@@ -84,7 +107,11 @@ jobs:
         run: |
           for attempt in 1 2 3; do
             echo "Build APK percobaan ${attempt}/3"
-            if ./gradlew assembleRelease --no-daemon; then
+            EXTRA_ARGS=""
+            if [ "$attempt" -gt 1 ]; then
+              EXTRA_ARGS="--refresh-dependencies"
+            fi
+            if ./gradlew assembleRelease --no-daemon $EXTRA_ARGS; then
               exit 0
             fi
             if [ "$attempt" -lt 3 ]; then
