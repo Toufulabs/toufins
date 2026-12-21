@@ -11,7 +11,7 @@ const release = {
   version: '1.4.0',
   tag: 'v1.4.0',
   notes: '## Perubahan\n- **Fitur** baru\n- Perbaikan bug',
-  releaseUrl: 'https://github.com/Toufulabs/dompetku/releases/tag/v1.4.0',
+  releaseUrl: 'https://github.com/Toufulabs/arusaku/releases/tag/v1.4.0',
   publishedAt: '2026-12-19T00:00:00Z',
 };
 
