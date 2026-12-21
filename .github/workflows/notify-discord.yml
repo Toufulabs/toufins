@@ -32,7 +32,9 @@ jobs:
           LOGO_URL="https://raw.githubusercontent.com/${REPO}/${TAG}/assets/images/logo.png"
           NOTES_FILE="docs/release-notes/${TAG}.md"
           NOTES=""
-          if [ -f "$NOTES_FILE" ]; then NOTES=$(cat "$NOTES_FILE"); fi
+          if [ -f "$NOTES_FILE" ]; then
+            NOTES=$(sed -E 's/^#{1,6}[[:space:]]+(.*)$/**\1**/' "$NOTES_FILE")
+          fi
 
           HAS_APK=false
           if [ -f "dist/arusaku-${TAG}.apk" ]; then HAS_APK=true; fi
