@@ -54,6 +54,8 @@ jobs:
           beforeSettings {
             pluginManagement.repositories {
               maven { url = uri(mirror) }
+              google()
+              gradlePluginPortal()
             }
           }
 
