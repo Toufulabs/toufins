@@ -15,7 +15,7 @@ export const usePreferencesStore = create<PreferencesState>()(
       setThemeMode: (themeMode) => set({ themeMode }),
     }),
     {
-      name: 'dompetku.preferences',
+      name: 'arusaku.preferences',
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ themeMode: state.themeMode }),
     },

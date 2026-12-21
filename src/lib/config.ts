@@ -1,8 +1,8 @@
 import { readEnv } from '@/lib/env';
 
 export const AppConfig = {
-  appName: 'Dompetku',
-  scheme: 'dompetkurn',
+  appName: 'Arusaku',
+  scheme: 'arusakurn',
   apiBaseUrl: readEnv(process.env.EXPO_PUBLIC_API_BASE_URL),
   requestTimeoutMs: 15_000,
 } as const;

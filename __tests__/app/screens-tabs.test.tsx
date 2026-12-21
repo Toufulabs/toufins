@@ -243,7 +243,7 @@ describe('DashboardScreen', () => {
     });
     transactionsMock.mockReturnValue(queryState(undefined, { isLoading: true }));
     const { getByText, queryByText } = await render(<DashboardScreen />);
-    expect(getByText('Dompetku')).toBeTruthy();
+    expect(getByText('Arusaku')).toBeTruthy();
     expect(queryByText('Halo, Wildan')).toBeNull();
     expect(monthlySummaryMock).toHaveBeenCalledWith(null);
   });
@@ -624,7 +624,7 @@ describe('SettingsScreen', () => {
     signOutMock.mockReturnValue({ mutate, isPending: false });
     const { getByText } = await render(<SettingsScreen />);
 
-    expect(getByText('Pengguna Dompetku')).toBeTruthy();
+    expect(getByText('Pengguna Arusaku')).toBeTruthy();
     expect(getByText('Belum masuk dengan Google')).toBeTruthy();
     expect(getByText('D')).toBeTruthy();
 

@@ -4,8 +4,8 @@ import { readEnv } from '@/lib/env';
 
 describe('AppConfig', () => {
   it('memiliki identitas aplikasi', () => {
-    expect(AppConfig.appName).toBe('Dompetku');
-    expect(AppConfig.scheme).toBe('dompetkurn');
+    expect(AppConfig.appName).toBe('Arusaku');
+    expect(AppConfig.scheme).toBe('arusakurn');
     expect(AppConfig.requestTimeoutMs).toBe(15000);
   });
 

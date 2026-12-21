@@ -30,7 +30,7 @@ jest.mock('@/lib/config', () => ({
 }));
 
 jest.mock('@/lib/auth-redirect', () => ({
-  getOAuthCallbackUrl: jest.fn(() => 'dompetkurn://auth/callback'),
+  getOAuthCallbackUrl: jest.fn(() => 'arusakurn://auth/callback'),
 }));
 
 const getMock = jest.mocked(apiClient.get);
@@ -61,7 +61,7 @@ describe('authService', () => {
     postMock.mockResolvedValue(tokenResponse as never);
     openAuthSessionAsync.mockResolvedValue({
       type: 'success',
-      url: 'dompetkurn://auth/callback?code=login-code',
+      url: 'arusakurn://auth/callback?code=login-code',
     });
   });
 
@@ -131,8 +131,8 @@ describe('authService', () => {
       const result = await authService.signInWithGoogle();
       expect(result).toEqual(user);
       expect(openAuthSessionAsync).toHaveBeenCalledWith(
-        'https://api.test/api/v1/auth/google/start?redirect_uri=dompetkurn%3A%2F%2Fauth%2Fcallback',
-        'dompetkurn://auth/callback',
+        'https://api.test/api/v1/auth/google/start?redirect_uri=arusakurn%3A%2F%2Fauth%2Fcallback',
+        'arusakurn://auth/callback',
       );
       expect(postMock).toHaveBeenCalledWith(
         '/api/v1/auth/exchange',
@@ -169,7 +169,7 @@ describe('authService', () => {
     it('melempar error dari provider', async () => {
       openAuthSessionAsync.mockResolvedValue({
         type: 'success',
-        url: 'dompetkurn://auth/callback?error_description=Access+denied',
+        url: 'arusakurn://auth/callback?error_description=Access+denied',
       });
       await expect(authService.signInWithGoogle()).rejects.toMatchObject({
         message: 'Access denied',
@@ -178,7 +178,7 @@ describe('authService', () => {
 
       openAuthSessionAsync.mockResolvedValue({
         type: 'success',
-        url: 'dompetkurn://auth/callback?error=access_denied',
+        url: 'arusakurn://auth/callback?error=access_denied',
       });
       await expect(authService.signInWithGoogle()).rejects.toMatchObject({
         message: 'access_denied',
@@ -188,7 +188,7 @@ describe('authService', () => {
     it('melempar missing_code bila URL tanpa kode', async () => {
       openAuthSessionAsync.mockResolvedValue({
         type: 'success',
-        url: 'dompetkurn://auth/callback?foo=bar',
+        url: 'arusakurn://auth/callback?foo=bar',
       });
       await expect(authService.signInWithGoogle()).rejects.toMatchObject({ code: 'missing_code' });
     });
@@ -197,7 +197,7 @@ describe('authService', () => {
       warmUpAsync.mockRejectedValue(new Error('warmup'));
       openAuthSessionAsync.mockResolvedValue({
         type: 'success',
-        url: 'dompetkurn://auth/callback#code=fragment-code',
+        url: 'arusakurn://auth/callback#code=fragment-code',
       });
       await expect(authService.signInWithGoogle()).resolves.toEqual(user);
       expect(postMock).toHaveBeenCalledWith(

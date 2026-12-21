@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "Dompetku",
-    "slug": "dompetku-rn",
-    "version": "1.5.15",
+    "name": "Arusaku",
+    "slug": "arusaku-rn",
+    "version": "1.5.16",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "dompetkurn",
+    "scheme": "arusakurn",
     "userInterfaceStyle": "automatic",
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#FAFAFA",
+        "backgroundColor": "#F5F6F1",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.dompetku.app"
+      "package": "com.arusaku.app"
     },
     "ios": {
-      "bundleIdentifier": "com.dompetku.app",
+      "bundleIdentifier": "com.arusaku.app",
       "supportsTablet": false
     },
     "web": {
@@ -29,7 +29,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFFFFF",
+          "backgroundColor": "#F5F6F1",
           "image": "./assets/images/logo.png",
           "imageWidth": 160
         }
