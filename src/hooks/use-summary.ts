@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { usePeriods } from '@/hooks/use-periods';
 import { queryKeys } from '@/lib/query-keys';
 import { summaryService } from '@/services/summary.service';
+import { useAuthStore } from '@/stores/auth-store';
 import { useSelectedPeriodStore } from '@/stores/selected-period-store';
 import type { MonthlySummary } from '@/types';
 
@@ -31,12 +32,6 @@ export const useActivePeriod = () => {
   const periods = useMemo(() => periodsQuery.data ?? [], [periodsQuery.data]);
   const activePeriod = periods.find((period) => period.id === periodId) ?? periods[0] ?? null;
 
-  useEffect(() => {
-    if (activePeriod && activePeriod.id !== periodId) {
-      setPeriodId(activePeriod.id);
-    }
-  }, [activePeriod, periodId, setPeriodId]);
-
   return {
     periods,
     activePeriod,
@@ -48,10 +43,11 @@ export const useActivePeriod = () => {
 };
 
 const useSummaryQuery = (periodId: string | null): MonthlySummaryResult => {
+  const userId = useAuthStore((state) => state.user?.id ?? null);
   const summaryQuery = useQuery({
-    queryKey: queryKeys.summary.detail(periodId),
+    queryKey: queryKeys.summary.detail(userId, periodId),
     queryFn: () => summaryService.get(periodId),
-    enabled: periodId === null || Boolean(periodId),
+    enabled: Boolean(userId),
   });
 
   return {

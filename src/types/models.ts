@@ -2,6 +2,8 @@ export type TransactionType = 'income' | 'expense';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
+export type UserRole = 'admin' | 'user';
+
 export interface AuthUser {
   id: string;
   email: string;
@@ -11,6 +13,7 @@ export interface AuthUser {
   birthDate: string | null;
   timezone: string;
   currency: string;
+  role?: UserRole;
 }
 
 export interface CategoryRow {

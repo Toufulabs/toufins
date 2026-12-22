@@ -34,7 +34,7 @@ export const ToastHost = () => {
         toValue: 0,
         duration: 180,
         useNativeDriver: true,
-      }).start(() => hide());
+      }).start(() => hide(current.id));
     }, 2600);
 
     return () => clearTimeout(timeout);

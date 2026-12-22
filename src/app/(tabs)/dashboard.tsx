@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
+import { useCallback, useMemo } from 'react';
 import { Image, Text, View } from 'react-native';
 import { BalanceCard, BalanceCardSkeleton } from '@/components/dashboard/balance-card';
 import {
@@ -22,9 +23,10 @@ import { useCategories } from '@/hooks/use-categories';
 import { useActivePeriod, useMonthlySummary, useTotalSummary } from '@/hooks/use-summary';
 import { useIsDarkMode } from '@/hooks/use-theme';
 import { useTransactions } from '@/hooks/use-transactions';
+import { isSafeHttpsUrl } from '@/lib/config';
 import { getIconColors } from '@/lib/theme';
 import { formatMonthYear } from '@/lib/utils/format';
-import type { AuthUser } from '@/types';
+import type { AuthUser, Transaction } from '@/types';
 
 interface HeaderAvatarProps {
   user: AuthUser | null;
@@ -35,7 +37,7 @@ const HeaderAvatar = ({ user }: HeaderAvatarProps) => {
 
   return (
     <View className="rounded-2xl border border-white/20 bg-white/15 p-1">
-      {user?.avatarUrl ? (
+      {user?.avatarUrl && isSafeHttpsUrl(user.avatarUrl) ? (
         <Image
           testID="dashboard-avatar"
           source={{ uri: user.avatarUrl }}
@@ -71,8 +73,8 @@ const DashboardScreen = () => {
   const categoriesQuery = useCategories();
   const colors = getIconColors(useIsDarkMode());
 
-  const transactions = transactionsQuery.data ?? [];
-  const categories = categoriesQuery.data ?? [];
+  const transactions = useMemo(() => transactionsQuery.data ?? [], [transactionsQuery.data]);
+  const categories = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
   const isRefreshing = transactionsQuery.isRefetching;
 
   const handleRefresh = () => {
@@ -82,8 +84,12 @@ const DashboardScreen = () => {
     totalQuery.refetch();
   };
 
-  const openTransaction = (id: string) =>
-    router.push({ pathname: '/transaction/[id]', params: { id } });
+  const openTransaction = useCallback(
+    (transaction: Transaction) =>
+      router.push({ pathname: '/transaction/[id]', params: { id: transaction.id } }),
+    [router],
+  );
+  const openTransactions = useCallback(() => router.push('/transactions'), [router]);
 
   if (isLoading) {
     return (
@@ -190,8 +196,8 @@ const DashboardScreen = () => {
           <RecentTransactions
             transactions={transactions}
             categories={categories}
-            onPressTransaction={(transaction) => openTransaction(transaction.id)}
-            onSeeAll={() => router.push('/transactions')}
+            onPressTransaction={openTransaction}
+            onSeeAll={openTransactions}
           />
         )}
       </ScreenScroll>

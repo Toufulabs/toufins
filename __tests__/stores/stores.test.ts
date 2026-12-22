@@ -68,6 +68,16 @@ describe('useToastStore', () => {
     useToastStore.getState().hide();
     expect(useToastStore.getState().current).toBeNull();
   });
+
+  it('hide dengan id lama tidak menutup toast baru', () => {
+    showToast('Lama');
+    const oldId = useToastStore.getState().current?.id;
+    showToast('Baru');
+    useToastStore.getState().hide(oldId);
+    expect(useToastStore.getState().current?.message).toBe('Baru');
+    useToastStore.getState().hide(useToastStore.getState().current?.id);
+    expect(useToastStore.getState().current).toBeNull();
+  });
 });
 
 describe('useConfirmStore', () => {
@@ -88,6 +98,15 @@ describe('useConfirmStore', () => {
     useConfirmStore.getState().resolve(false);
     await expect(promise).resolves.toBe(false);
     expect(() => useConfirmStore.getState().resolve(true)).not.toThrow();
+  });
+
+  it('dialog baru menyelesaikan dialog sebelumnya dengan false', async () => {
+    const first = confirm({ title: 'Pertama', message: 'Satu' });
+    const second = confirm({ title: 'Kedua', message: 'Dua' });
+    await expect(first).resolves.toBe(false);
+    expect(useConfirmStore.getState().options?.title).toBe('Kedua');
+    useConfirmStore.getState().resolve(true);
+    await expect(second).resolves.toBe(true);
   });
 });
 

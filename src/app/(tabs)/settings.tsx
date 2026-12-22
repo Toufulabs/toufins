@@ -9,6 +9,7 @@ import { SectionHeader } from '@/components/ui/section-header';
 import { useCurrentUser, useSignOut } from '@/hooks/use-auth';
 import { useIsDarkMode, useThemeMode } from '@/hooks/use-theme';
 import { APP_VERSION } from '@/lib/app-info';
+import { isSafeHttpsUrl } from '@/lib/config';
 import { getIconColors } from '@/lib/theme';
 import { confirm } from '@/stores/confirm-store';
 import type { ThemeMode } from '@/types';
@@ -57,7 +58,7 @@ const SettingsScreen = () => {
           className="mx-5 active:opacity-80"
         >
           <Card className="flex-row items-center gap-3.5 p-4">
-            {user?.avatarUrl ? (
+            {user?.avatarUrl && isSafeHttpsUrl(user.avatarUrl) ? (
               <Image
                 source={{ uri: user.avatarUrl }}
                 className="h-14 w-14 rounded-2xl bg-brand-50"

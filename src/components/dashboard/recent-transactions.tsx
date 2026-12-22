@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { memo, useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { TransactionItem } from '@/components/transactions/transaction-item';
 import { TransactionListSkeleton } from '@/components/transactions/transaction-list-skeleton';
@@ -22,7 +23,7 @@ export const RecentTransactionsSkeleton = ({ count = 4 }: { count?: number }) =>
   </View>
 );
 
-export const RecentTransactions = ({
+const RecentTransactionsBase = ({
   transactions,
   categories,
   onPressTransaction,
@@ -30,6 +31,11 @@ export const RecentTransactions = ({
   limit = 5,
 }: RecentTransactionsProps) => {
   const colors = getIconColors(useIsDarkMode());
+  const categoryById = useMemo(
+    () => new Map(categories.map((category) => [category.id, category])),
+    [categories],
+  );
+  const latest = useMemo(() => transactions.slice(0, limit), [limit, transactions]);
 
   if (transactions.length === 0) {
     return (
@@ -43,9 +49,6 @@ export const RecentTransactions = ({
     );
   }
 
-  const categoryById = new Map(categories.map((category) => [category.id, category]));
-  const latest = transactions.slice(0, limit);
-
   return (
     <View className="mx-5">
       {latest.map((transaction) => (
@@ -53,7 +56,7 @@ export const RecentTransactions = ({
           key={transaction.id}
           transaction={transaction}
           category={transaction.categoryId ? categoryById.get(transaction.categoryId) : undefined}
-          onPress={() => onPressTransaction(transaction)}
+          onPress={onPressTransaction}
         />
       ))}
 
@@ -70,3 +73,5 @@ export const RecentTransactions = ({
     </View>
   );
 };
+
+export const RecentTransactions = memo(RecentTransactionsBase);

@@ -34,6 +34,8 @@ export const TextField = ({
     >
       {leftAdornment}
       <TextInput
+        accessibilityLabel={inputProps.accessibilityLabel ?? label ?? inputProps.placeholder}
+        accessibilityHint={error ?? helper}
         className={`flex-1 py-0 text-base font-semibold text-brand-500 dark:text-brand-50 ${className}`}
         placeholderTextColor="#94A3B8"
         {...inputProps}
@@ -41,7 +43,7 @@ export const TextField = ({
       {rightAdornment}
     </View>
     {error ? (
-      <Text className="mt-1 text-[11px] font-medium text-red-600 dark:text-red-400">{error}</Text>
+      <Text accessibilityLiveRegion="polite" className="mt-1 text-[11px] font-medium text-red-600 dark:text-red-400">{error}</Text>
     ) : helper ? (
       <Text className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{helper}</Text>
     ) : null}

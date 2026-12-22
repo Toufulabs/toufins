@@ -22,6 +22,8 @@ jest.mock('@/lib/token-store', () => ({
 let mockApiBaseUrl = 'https://api.test/';
 
 jest.mock('@/lib/config', () => ({
+  isApiConfiguredWith: (url: string) =>
+    url.startsWith('https://') || url.startsWith('http://localhost'),
   AppConfig: {
     get apiBaseUrl() {
       return mockApiBaseUrl;
@@ -103,6 +105,13 @@ describe('authService', () => {
       await expect(authService.exchangeLoginCode('code-retry')).resolves.toEqual(user);
       expect(postMock).toHaveBeenCalledTimes(2);
     });
+
+    it('kode berbeda yang berjalan bersamaan tidak saling menghapus cache', async () => {
+      const first = authService.exchangeLoginCode('code-a');
+      const second = authService.exchangeLoginCode('code-b');
+      await expect(Promise.all([first, second])).resolves.toEqual([user, user]);
+      expect(postMock).toHaveBeenCalledTimes(2);
+    });
   });
 
   describe('updateProfile', () => {
@@ -141,7 +150,11 @@ describe('authService', () => {
       );
     });
 
-    it('melempar error bila api base url kosong', async () => {
+    it('melempar error bila api base url kosong atau http publik', async () => {
+      mockApiBaseUrl = 'http://api.example.com';
+      await expect(authService.signInWithGoogle()).rejects.toMatchObject({
+        code: 'api_not_configured',
+      });
       mockApiBaseUrl = '';
       await expect(authService.signInWithGoogle()).rejects.toMatchObject({
         message: 'Alamat server API belum diatur.',

@@ -289,4 +289,74 @@ describe('apiClient', () => {
       message: 'masih ditolak',
     });
   });
+
+  it('membersihkan token bila refresh ditolak dengan 400 atau 403', async () => {
+    getRefreshToken.mockResolvedValue('refresh-lama');
+    for (const status of [400, 403]) {
+      fetchMock
+        .mockResolvedValueOnce(makeResponse({ ok: false, status: 401, text: '{}' }) as never)
+        .mockResolvedValueOnce(makeResponse({ ok: false, status, text: '{}' }) as never);
+
+      await expect(apiClient.get('/protected')).rejects.toMatchObject({ status: 401 });
+    }
+    expect(clearTokens).toHaveBeenCalledTimes(2);
+  });
+
+  it('tidak membersihkan token bila refresh gagal dengan 500', async () => {
+    fetchMock
+      .mockResolvedValueOnce(makeResponse({ ok: false, status: 401, text: '{}' }) as never)
+      .mockResolvedValueOnce(makeResponse({ ok: false, status: 500, text: '{}' }) as never);
+    getRefreshToken.mockResolvedValue('refresh-lama');
+
+    await expect(apiClient.get('/protected')).rejects.toMatchObject({ status: 401 });
+    expect(clearTokens).not.toHaveBeenCalled();
+  });
+
+  it('menolak respons refresh yang tokennya tidak lengkap', async () => {
+    getRefreshToken.mockResolvedValue('refresh-lama');
+    for (const json of [{ refreshToken: 'refresh-baru' }, { accessToken: 'token-baru' }]) {
+      fetchMock
+        .mockResolvedValueOnce(makeResponse({ ok: false, status: 401, text: '{}' }) as never)
+        .mockResolvedValueOnce(makeResponse({ ok: true, status: 200, json }) as never);
+
+      await expect(apiClient.get('/protected')).rejects.toMatchObject({ status: 401 });
+    }
+    expect(setTokens).not.toHaveBeenCalled();
+  });
+
+  it('membatalkan refresh yang melewati batas waktu', async () => {
+    fetchMock
+      .mockResolvedValueOnce(makeResponse({ ok: false, status: 401, text: '{}' }) as never)
+      .mockImplementationOnce(
+        (_url, init) =>
+          new Promise((_resolve, reject) => {
+            const signal = init?.signal as AbortSignal;
+            signal.addEventListener('abort', () => {
+              const error = new Error('aborted');
+              error.name = 'AbortError';
+              reject(error);
+            });
+          }),
+      );
+    getRefreshToken.mockResolvedValue('refresh-lama');
+
+    await expect(apiClient.get('/protected')).rejects.toMatchObject({ status: 401 });
+    expect(clearTokens).not.toHaveBeenCalled();
+  });
+
+  it('menghormati signal yang sudah dibatalkan sebelum request', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    fetchMock.mockImplementationOnce(async (_url, init) => {
+      const signal = init?.signal as AbortSignal;
+      const error = new Error('aborted');
+      error.name = signal.aborted ? 'AbortError' : 'Other';
+      throw error;
+    });
+
+    await expect(apiClient.get('/signal', { signal: controller.signal })).rejects.toMatchObject({
+      code: 'timeout',
+      status: 408,
+    });
+  });
 });

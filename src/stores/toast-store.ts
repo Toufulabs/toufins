@@ -11,7 +11,7 @@ export interface ToastMessage {
 interface ToastState {
   current: ToastMessage | null;
   show: (message: string, variant?: ToastVariant) => void;
-  hide: () => void;
+  hide: (id?: number) => void;
 }
 
 let toastCounter = 0;
@@ -22,7 +22,7 @@ export const useToastStore = create<ToastState>((set) => ({
     toastCounter += 1;
     set({ current: { id: toastCounter, message, variant } });
   },
-  hide: () => set({ current: null }),
+  hide: (id) => set((state) => (id === undefined || state.current?.id === id ? { current: null } : state)),
 }));
 
 export const showToast = (message: string, variant: ToastVariant = 'info') =>

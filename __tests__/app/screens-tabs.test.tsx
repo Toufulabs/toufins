@@ -486,17 +486,15 @@ describe('CategoriesScreen', () => {
     deleteCategoryMock.mockReturnValue(mutate());
     deletePeriodMock.mockReturnValue(mutate());
     confirmMock.mockResolvedValue(true);
+    currentUserMock.mockReturnValue(makeUser({ role: 'admin' }));
   });
 
   it('merender daftar kategori dan state loading/error/kosong', async () => {
     const { getByText } = await render(<CategoriesScreen />);
     expect(getByText('Kelola Data')).toBeTruthy();
     expect(getByText('Makanan')).toBeTruthy();
-    expect(
-      getByText(
-        'Kategori bawaan sistem hanya bisa diubah namanya. Kategori milik Anda bisa dihapus selama belum dipakai transaksi.',
-      ),
-    ).toBeTruthy();
+    expect(getByText('Kategori bawaan ditandai label Bawaan. Penghapusan hanya untuk admin dan tetap ditolak bila kategori masih dipakai transaksi.')).toBeTruthy();
+    expect(getByText('Mode admin: tombol hapus tersedia.')).toBeTruthy();
 
     categoriesMock.mockReturnValue(queryState([], { isLoading: true }));
     const loading = await render(<CategoriesScreen />);
@@ -527,9 +525,7 @@ describe('CategoriesScreen', () => {
 
     await fireEvent.press(getByText('Periode'));
     expect(getByText('Periode 1')).toBeTruthy();
-    expect(
-      getByText('Urutan periode menentukan posisi pada pilihan transaksi dan dashboard.'),
-    ).toBeTruthy();
+    expect(getByText('Urutan periode menentukan posisi pada pilihan transaksi dan dashboard. Penghapusan hanya untuk admin.')).toBeTruthy();
 
     await fireEvent.press(getByLabelText('Tambah periode'));
     expect(mockRouter.push).toHaveBeenCalledWith('/period/new');
@@ -579,6 +575,41 @@ describe('CategoriesScreen', () => {
     confirmMock.mockResolvedValueOnce(true);
     await fireEvent.press(getByLabelText('Hapus Periode 1'));
     await fireEvent.press(getByLabelText('Hapus Periode 1'));
+  });
+
+  it('non-admin tidak melihat tombol hapus', async () => {
+    currentUserMock.mockReturnValue(makeUser({ role: 'user' }));
+    const { getByText, queryByLabelText } = await render(<CategoriesScreen />);
+    expect(getByText('Tombol hapus hanya untuk admin.')).toBeTruthy();
+    expect(queryByLabelText('Hapus Makanan')).toBeNull();
+    await fireEvent.press(getByText('Periode'));
+    expect(queryByLabelText('Hapus Periode 1')).toBeNull();
+  });
+
+  it('tombol hapus nonaktif saat penghapusan berjalan', async () => {
+    categoriesMock.mockReturnValue(
+      queryState([food, makeCategory({ id: 'cat-2', name: 'Transportasi' })]),
+    );
+    deleteCategoryMock.mockReturnValue({
+      mutateAsync: jest.fn(),
+      isPending: true,
+      variables: 'cat-1',
+    });
+    deletePeriodMock.mockReturnValue({
+      mutateAsync: jest.fn(),
+      isPending: true,
+      variables: 'period-lain',
+    });
+    const { getByText, getByLabelText } = await render(<CategoriesScreen />);
+    expect(getByLabelText('Hapus Makanan').props.accessibilityState).toMatchObject({
+      disabled: true,
+      busy: true,
+    });
+    await fireEvent.press(getByText('Periode'));
+    expect(getByLabelText('Hapus Periode 1').props.accessibilityState).toMatchObject({
+      disabled: false,
+      busy: false,
+    });
   });
 
   it('menampilkan state periode loading/error/kosong', async () => {
@@ -783,6 +814,7 @@ describe('Cabang tambahan tampilan tab', () => {
     createPeriodMock.mockReturnValue(mutate());
     updatePeriodMock.mockReturnValue(mutate());
     deletePeriodMock.mockReturnValue(mutate());
+    currentUserMock.mockReturnValue(makeUser({ role: 'admin' }));
   });
 
   it('CategoriesScreen loading periode dan data undefined', async () => {

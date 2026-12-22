@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Linking } from 'react-native';
 import { APP_VERSION } from '@/lib/app-info';
-import { isApiConfigured } from '@/lib/config';
+import { isApiConfigured, isSafeHttpsUrl } from '@/lib/config';
 import { queryKeys } from '@/lib/query-keys';
 import { isNewerVersion } from '@/lib/version';
 import { appReleaseService } from '@/services/app-release.service';
@@ -29,7 +29,9 @@ export const useAppUpdate = () => {
   };
 
   const update = () => {
-    if (release !== null) void Linking.openURL(release.releaseUrl);
+    if (release !== null && isSafeHttpsUrl(release.releaseUrl)) {
+      void Linking.openURL(release.releaseUrl);
+    }
   };
 
   return {

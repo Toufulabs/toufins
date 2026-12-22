@@ -100,24 +100,31 @@ describe('CategoryItem', () => {
     const onEdit = jest.fn();
     const onDelete = jest.fn();
     const { getByText, getByLabelText } = await render(
-      <CategoryItem category={food} onEdit={onEdit} onDelete={onDelete} />,
+      <CategoryItem category={food} canDelete onEdit={onEdit} onDelete={onDelete} />,
     );
     expect(getByText('Pengeluaran')).toBeTruthy();
     await fireEvent.press(getByText('Makanan'));
-    await fireEvent.press(getByLabelText('Edit Makanan'));
+    await fireEvent.press(getByLabelText('Ubah Makanan'));
     expect(onEdit).toHaveBeenCalledTimes(2);
     await fireEvent.press(getByLabelText('Hapus Makanan'));
     expect(onDelete).toHaveBeenCalled();
   });
 
-  it('kategori sistem menampilkan badge dan tanpa tombol hapus', async () => {
+  it('kategori sistem menampilkan badge, hapus hanya bila canDelete', async () => {
     const system = makeCategory({ isSystem: true, type: 'income', name: 'Gaji Utama' });
-    const { getByText, queryByLabelText } = await render(
+    const plain = await render(
       <CategoryItem category={system} onEdit={jest.fn()} onDelete={jest.fn()} />,
     );
-    expect(getByText('Bawaan')).toBeTruthy();
-    expect(getByText('Pemasukan')).toBeTruthy();
-    expect(queryByLabelText('Hapus Gaji Utama')).toBeNull();
+    expect(plain.getByText('Bawaan')).toBeTruthy();
+    expect(plain.getByText('Pemasukan')).toBeTruthy();
+    expect(plain.queryByLabelText('Hapus Gaji Utama')).toBeNull();
+
+    const onDelete = jest.fn();
+    const admin = await render(
+      <CategoryItem category={system} canDelete isDeleting onEdit={jest.fn()} onDelete={onDelete} />,
+    );
+    await fireEvent.press(admin.getByLabelText('Hapus Gaji Utama'));
+    expect(onDelete).not.toHaveBeenCalled();
   });
 });
 
@@ -126,15 +133,29 @@ describe('PeriodItem & PeriodPicker', () => {
     const onEdit = jest.fn();
     const onDelete = jest.fn();
     const { getByText, getByLabelText } = await render(
-      <PeriodItem period={period1} onEdit={onEdit} onDelete={onDelete} />,
+      <PeriodItem period={period1} canDelete onEdit={onEdit} onDelete={onDelete} />,
     );
     expect(getByText('Periode 1')).toBeTruthy();
     expect(getByText('Mengelompokkan transaksi')).toBeTruthy();
     await fireEvent.press(getByText('Periode 1'));
-    await fireEvent.press(getByLabelText('Edit Periode 1'));
+    await fireEvent.press(getByLabelText('Ubah Periode 1'));
     expect(onEdit).toHaveBeenCalledTimes(2);
     await fireEvent.press(getByLabelText('Hapus Periode 1'));
     expect(onDelete).toHaveBeenCalled();
+  });
+
+  it('PeriodItem tanpa canDelete tidak menampilkan hapus', async () => {
+    const { queryByLabelText } = await render(
+      <PeriodItem period={period1} isDeleting onEdit={jest.fn()} onDelete={jest.fn()} />,
+    );
+    expect(queryByLabelText('Hapus Periode 1')).toBeNull();
+
+    const onDelete = jest.fn();
+    const deleting = await render(
+      <PeriodItem period={period1} canDelete isDeleting onEdit={jest.fn()} onDelete={onDelete} />,
+    );
+    await fireEvent.press(deleting.getByLabelText('Hapus Periode 1'));
+    expect(onDelete).not.toHaveBeenCalled();
   });
 
   it('PeriodPicker memilih periode dan menangani layout', async () => {

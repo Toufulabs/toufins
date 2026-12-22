@@ -25,4 +25,5 @@ export type {
   TransactionPage,
   TransactionRow,
   TransactionType,
+  UserRole,
 } from './models';

@@ -12,6 +12,7 @@ jest.mock('@/lib/config', () => ({
   get isApiConfigured() {
     return mockApiConfigured;
   },
+  isSafeHttpsUrl: (value: string) => value.startsWith('https://'),
 }));
 jest.mock('@/lib/app-info', () => ({ APP_VERSION: '1.3.13' }));
 jest.mock('@/services/app-release.service', () => ({ appReleaseService: { getLatest: jest.fn() } }));

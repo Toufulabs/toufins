@@ -2,6 +2,7 @@ import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClie
 import { errorMessage } from '@/lib/errors';
 import { queryKeys } from '@/lib/query-keys';
 import { TRANSACTIONS_PAGE_SIZE, transactionsService } from '@/services/transactions.service';
+import { useAuthStore } from '@/stores/auth-store';
 import { showToast } from '@/stores/toast-store';
 import type { TransactionFilter, TransactionInput } from '@/types';
 
@@ -12,36 +13,42 @@ interface TransactionQueryOptions {
 export const useTransactions = (
   filter: TransactionFilter = {},
   options: TransactionQueryOptions = {},
-) =>
-  useQuery({
-    queryKey: queryKeys.transactions.list(filter),
+) => {
+  const userId = useAuthStore((state) => state.user?.id ?? null);
+  return useQuery({
+    queryKey: queryKeys.transactions.list(userId, filter),
     queryFn: () => transactionsService.list(filter, { limit: TRANSACTIONS_PAGE_SIZE, offset: 0 }),
     select: (page) => page.items,
     placeholderData: keepPreviousData,
-    enabled: options.enabled ?? true,
+    enabled: Boolean(userId) && (options.enabled ?? true),
   });
+};
 
 export const useInfiniteTransactions = (
   filter: TransactionFilter = {},
   options: TransactionQueryOptions = {},
-) =>
-  useInfiniteQuery({
-    queryKey: queryKeys.transactions.infinite(filter),
+) => {
+  const userId = useAuthStore((state) => state.user?.id ?? null);
+  return useInfiniteQuery({
+    queryKey: queryKeys.transactions.infinite(userId, filter),
     queryFn: ({ pageParam }) =>
       transactionsService.list(filter, { limit: TRANSACTIONS_PAGE_SIZE, offset: pageParam }),
     initialPageParam: 0,
     getNextPageParam: (lastPage) =>
       lastPage.hasMore && lastPage.nextOffset !== null ? lastPage.nextOffset : undefined,
     placeholderData: keepPreviousData,
-    enabled: options.enabled ?? true,
+    enabled: Boolean(userId) && (options.enabled ?? true),
   });
+};
 
-export const useTransaction = (id: string | null) =>
-  useQuery({
-    queryKey: queryKeys.transactions.detail(id ?? ''),
+export const useTransaction = (id: string | null) => {
+  const userId = useAuthStore((state) => state.user?.id ?? null);
+  return useQuery({
+    queryKey: queryKeys.transactions.detail(userId, id ?? ''),
     queryFn: () => transactionsService.getById(id as string),
-    enabled: Boolean(id),
+    enabled: Boolean(userId) && Boolean(id),
   });
+};
 
 const useInvalidateTransactions = () => {
   const queryClient = useQueryClient();

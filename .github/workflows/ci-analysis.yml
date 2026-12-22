@@ -17,6 +17,8 @@ jobs:
   test-and-sonar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
     steps:
       - name: Checkout
@@ -43,6 +45,5 @@ jobs:
         run: npm run test:coverage
 
       - name: SonarQube Cloud scan
+        if: ${{ env.SONAR_TOKEN != '' }}
         uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

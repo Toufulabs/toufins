@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { memo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { hexToRgba } from '@/lib/utils/color';
 import { formatCurrency, formatDate } from '@/lib/utils/format';
@@ -7,10 +8,10 @@ import type { Category, Transaction } from '@/types';
 interface TransactionItemProps {
   transaction: Transaction;
   category?: Category;
-  onPress?: () => void;
+  onPress?: (transaction: Transaction) => void;
 }
 
-export const TransactionItem = ({ transaction, category, onPress }: TransactionItemProps) => {
+const TransactionItemBase = ({ transaction, category, onPress }: TransactionItemProps) => {
   const isIncome = transaction.type === 'income';
   const accent = isIncome ? '#16A34A' : (category?.color ?? '#64748B');
   const title =
@@ -21,7 +22,8 @@ export const TransactionItem = ({ transaction, category, onPress }: TransactionI
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={onPress}
+      accessibilityLabel={`${title}, ${category?.name ?? 'Tanpa kategori'}, ${isIncome ? 'pemasukan' : 'pengeluaran'} ${formatCurrency(transaction.amount)}`}
+      onPress={onPress ? () => onPress(transaction) : undefined}
       className="flex-row items-center gap-3 rounded-2xl px-1 py-3.5 active:bg-brand-50 dark:active:bg-slate-800/60"
     >
       <View
@@ -56,3 +58,5 @@ export const TransactionItem = ({ transaction, category, onPress }: TransactionI
     </Pressable>
   );
 };
+
+export const TransactionItem = memo(TransactionItemBase);
