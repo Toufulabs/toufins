@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo } from 'react';
 import { Image, Text, View } from 'react-native';
@@ -10,7 +11,6 @@ import {
   RecentTransactions,
   RecentTransactionsSkeleton,
 } from '@/components/dashboard/recent-transactions';
-import { StatCards, StatCardsSkeleton } from '@/components/dashboard/stat-cards';
 import { PeriodPicker } from '@/components/periods/period-picker';
 import { AppHeader } from '@/components/ui/app-header';
 import { Fab } from '@/components/ui/fab';
@@ -21,8 +21,10 @@ import { ErrorState } from '@/components/ui/states';
 import { useCurrentUser } from '@/hooks/use-auth';
 import { useCategories } from '@/hooks/use-categories';
 import { useActivePeriod, useMonthlySummary, useTotalSummary } from '@/hooks/use-summary';
+import { useIsDarkMode } from '@/hooks/use-theme';
 import { useTransactions } from '@/hooks/use-transactions';
 import { isSafeHttpsUrl } from '@/lib/config';
+import { getIconColors } from '@/lib/theme';
 import { formatMonthYear } from '@/lib/utils/format';
 import type { AuthUser, Transaction } from '@/types';
 
@@ -33,22 +35,22 @@ interface HeaderAvatarProps {
 const HeaderAvatar = ({ user }: HeaderAvatarProps) => {
   const initial = user?.displayName?.charAt(0)?.toUpperCase() ?? 'D';
 
-  if (user?.avatarUrl && isSafeHttpsUrl(user.avatarUrl)) {
-    return (
-      <Image
-        testID="dashboard-avatar"
-        source={{ uri: user.avatarUrl }}
-        className="h-10 w-10 rounded-full border border-brand-200 dark:border-slate-700"
-      />
-    );
-  }
-
   return (
-    <View
-      testID="dashboard-avatar-fallback"
-      className="h-10 w-10 items-center justify-center rounded-full border border-brand-200 bg-brand-100 dark:border-brand-300/40 dark:bg-brand-50/15"
-    >
-      <Text className="text-sm font-bold text-brand-700 dark:text-brand-300">{initial}</Text>
+    <View className="rounded-2xl border border-white/20 bg-white/15 p-1">
+      {user?.avatarUrl && isSafeHttpsUrl(user.avatarUrl) ? (
+        <Image
+          testID="dashboard-avatar"
+          source={{ uri: user.avatarUrl }}
+          className="h-10 w-10 rounded-full bg-white/10"
+        />
+      ) : (
+        <View
+          testID="dashboard-avatar-fallback"
+          className="h-10 w-10 items-center justify-center rounded-full bg-brand-100"
+        >
+          <Text className="text-sm font-extrabold text-brand-500">{initial}</Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -69,6 +71,7 @@ const DashboardScreen = () => {
     { enabled: Boolean(activePeriod?.id) },
   );
   const categoriesQuery = useCategories();
+  const colors = getIconColors(useIsDarkMode());
 
   const transactions = useMemo(() => transactionsQuery.data ?? [], [transactionsQuery.data]);
   const categories = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
@@ -90,21 +93,18 @@ const DashboardScreen = () => {
 
   if (isLoading) {
     return (
-      <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+      <View className="flex-1 bg-brand-500 dark:bg-slate-950">
         <AppHeader
           title="Toufins"
           subtitle="Ringkasan keuangan bulanan"
           right={<HeaderAvatar user={user} />}
         />
-        <ScreenScroll>
+        <ScreenScroll className="-mt-6 overflow-hidden rounded-t-[2rem]" contentClassName="pt-10">
           <View className="mb-5 flex-row gap-2 px-5">
             <Skeleton className="h-9 w-24 rounded-full" />
             <Skeleton className="h-9 w-24 rounded-full" />
           </View>
           <BalanceCardSkeleton />
-          <View className="mt-3">
-            <StatCardsSkeleton />
-          </View>
           <View className="mt-7 px-5">
             <SectionHeader title="Pengeluaran per Kategori" />
           </View>
@@ -120,32 +120,39 @@ const DashboardScreen = () => {
 
   if (isError || isSummaryError) {
     return (
-      <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+      <View className="flex-1 bg-brand-500 dark:bg-slate-950">
         <AppHeader
           title="Toufins"
           subtitle="Ringkasan keuangan bulanan"
           right={<HeaderAvatar user={user} />}
         />
-        <ErrorState
-          message="Gagal memuat ringkasan. Periksa koneksi internet Anda."
-          onRetry={() => {
-            void refetch();
-            void refetchSummary();
-          }}
-        />
+        <View className="-mt-6 flex-1 overflow-hidden rounded-t-[2rem] bg-white pt-10 dark:bg-slate-950">
+          <ErrorState
+            message="Gagal memuat ringkasan. Periksa koneksi internet Anda."
+            onRetry={() => {
+              void refetch();
+              void refetchSummary();
+            }}
+          />
+        </View>
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+    <View className="flex-1 bg-brand-500 dark:bg-slate-950">
       <AppHeader
         title={`Halo, ${user?.displayName.split(' ')[0] ?? 'Pengguna'}`}
         subtitle={formatMonthYear(new Date())}
         right={<HeaderAvatar user={user} />}
       />
 
-      <ScreenScroll refreshing={isRefreshing} onRefresh={handleRefresh}>
+      <ScreenScroll
+        className="-mt-6 overflow-hidden rounded-t-[2rem]"
+        contentClassName="pt-10"
+        refreshing={isRefreshing}
+        onRefresh={handleRefresh}
+      >
         <View className="mb-5">
           <PeriodPicker
             periods={periods}
@@ -167,21 +174,21 @@ const DashboardScreen = () => {
           />
         )}
 
-        <View className="mt-3">
-          {isSummaryLoading ? (
-            <StatCardsSkeleton />
-          ) : (
-            <StatCards totalIncome={summary.totalIncome} totalExpenses={summary.totalExpenses} />
-          )}
-        </View>
-
         <View className="mt-7 px-5">
           <SectionHeader title="Pengeluaran per Kategori" />
         </View>
         {isSummaryLoading ? <CategoryBreakdownSkeleton /> : <CategoryBreakdown summary={summary} />}
 
         <View className="mt-7 px-5">
-          <SectionHeader title="Transaksi Terakhir" />
+          <SectionHeader
+            title="Transaksi Terakhir"
+            action={
+              <View className="flex-row items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 dark:bg-slate-900">
+                <Ionicons name="swap-vertical-outline" size={13} color={colors.active} />
+                <Text className="text-xs font-bold text-brand-500 dark:text-brand-50">Terbaru</Text>
+              </View>
+            }
+          />
         </View>
         {transactionsQuery.isLoading || categoriesQuery.isLoading ? (
           <RecentTransactionsSkeleton />

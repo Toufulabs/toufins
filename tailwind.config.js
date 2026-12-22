@@ -5,6 +5,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        canvas: '#F8F9FB',
         brand: {
           50: '#EAF2F8',
           100: '#D9E7F4',

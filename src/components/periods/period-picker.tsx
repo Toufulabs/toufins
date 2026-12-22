@@ -72,13 +72,17 @@ export const PeriodPicker = ({ periods, activeId, onSelect }: PeriodPickerProps)
             accessibilityState={{ selected: isActive }}
             onPress={() => onSelect(period.id)}
             onLayout={(event) => handleChipLayout(period.id, event)}
-            className={`rounded-full px-4 py-2 ${
-              isActive ? 'bg-slate-900 dark:bg-slate-100' : 'bg-white dark:bg-slate-900'
+            className={`rounded-2xl border px-4 py-2 ${
+              isActive
+                ? 'border-brand-500 bg-brand-500 dark:border-accent dark:bg-accent'
+                : 'border-transparent bg-brand-50 dark:border-slate-800 dark:bg-slate-900'
             }`}
           >
             <Text
-              className={`text-sm font-semibold ${
-                isActive ? 'text-white dark:text-slate-900' : 'text-slate-600 dark:text-slate-300'
+              className={`text-sm ${
+                isActive
+                  ? 'font-bold text-white dark:text-brand-900'
+                  : 'font-semibold text-brand-500/75 dark:text-slate-300'
               }`}
             >
               {period.name}

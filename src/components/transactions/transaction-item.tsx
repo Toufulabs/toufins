@@ -24,7 +24,7 @@ const TransactionItemBase = ({ transaction, category, onPress }: TransactionItem
       accessibilityRole="button"
       accessibilityLabel={`${title}, ${category?.name ?? 'Tanpa kategori'}, ${isIncome ? 'pemasukan' : 'pengeluaran'} ${formatCurrency(transaction.amount)}`}
       onPress={onPress ? () => onPress(transaction) : undefined}
-      className="flex-row items-center gap-3 rounded-2xl px-1 py-3 active:bg-slate-50 dark:active:bg-slate-800/60"
+      className="flex-row items-center gap-3 rounded-2xl px-1 py-3.5 active:bg-brand-50 dark:active:bg-slate-800/60"
     >
       <View
         className="h-11 w-11 items-center justify-center rounded-2xl"
@@ -40,10 +40,7 @@ const TransactionItemBase = ({ transaction, category, onPress }: TransactionItem
       </View>
 
       <View className="flex-1">
-        <Text
-          numberOfLines={1}
-          className="text-[15px] font-semibold text-slate-900 dark:text-slate-100"
-        >
+        <Text numberOfLines={1} className="text-[15px] font-bold text-brand-500 dark:text-brand-50">
           {title}
         </Text>
         <Text numberOfLines={1} className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -52,7 +49,7 @@ const TransactionItemBase = ({ transaction, category, onPress }: TransactionItem
       </View>
 
       <Text
-        className="text-[15px] font-bold"
+        className="text-[15px] font-extrabold"
         style={{ color: isIncome ? '#16A34A' : '#DC2626' }}
       >
         {isIncome ? '+' : '-'}

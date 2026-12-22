@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Pressable, Text, View } from 'react-native';
+import { Keyboard, Pressable, Text, View } from 'react-native';
 
 interface SelectFieldProps {
   label?: string;
@@ -23,24 +23,27 @@ export const SelectField = ({
   return (
     <View>
       {label ? (
-        <Text className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <Text className="mb-1.5 text-[10px] font-extrabold tracking-[0.14em] text-brand-500/70 uppercase dark:text-slate-400">
           {label}
         </Text>
       ) : null}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        onPress={onPress}
-        className={`flex-row items-center gap-2 rounded-xl border bg-white px-4 py-3.5 active:bg-slate-50 dark:bg-slate-900 dark:active:bg-slate-800 ${
-          error ? 'border-red-400 dark:border-red-500' : 'border-slate-200 dark:border-slate-700'
+        onPress={() => {
+          Keyboard.dismiss();
+          onPress();
+        }}
+        className={`flex-row items-center gap-2 rounded-2xl border bg-white px-4 py-3.5 active:bg-brand-50 dark:bg-slate-900 dark:active:bg-slate-800 ${
+          error ? 'border-red-400 dark:border-red-500' : 'border-brand-100 dark:border-slate-700'
         }`}
       >
-        {icon ? <Ionicons name={icon} size={17} color="#64748B" /> : null}
+        {icon ? <Ionicons name={icon} size={17} color="#5A6C87" /> : null}
         <Text
           numberOfLines={1}
           className={`flex-1 text-base ${
             hasValue
-              ? 'text-slate-900 dark:text-slate-100'
+              ? 'font-semibold text-brand-500 dark:text-brand-50'
               : 'text-slate-400 dark:text-slate-500'
           }`}
         >

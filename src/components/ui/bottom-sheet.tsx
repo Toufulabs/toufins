@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
+  Keyboard,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -26,13 +27,7 @@ const OPEN_DURATION = 260;
 const CLOSE_DURATION = 200;
 const BACKDROP_OPACITY = 0.45;
 
-export const BottomSheet = ({
-  visible,
-  title,
-  subtitle,
-  onClose,
-  children,
-}: BottomSheetProps) => {
+export const BottomSheet = ({ visible, title, subtitle, onClose, children }: BottomSheetProps) => {
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
   const [progress] = useState(() => new Animated.Value(0));
@@ -44,6 +39,7 @@ export const BottomSheet = ({
 
   useEffect(() => {
     if (visible) {
+      Keyboard.dismiss();
       Animated.timing(progress, {
         toValue: 1,
         duration: OPEN_DURATION,
@@ -98,15 +94,15 @@ export const BottomSheet = ({
         <Pressable accessibilityLabel="Tutup" className="absolute inset-0" onPress={onClose} />
         <Animated.View
           style={{ transform: [{ translateY }], paddingBottom: Math.max(insets.bottom, 14) }}
-          className="max-h-[85%] rounded-t-4xl border-t border-slate-200/70 bg-white px-5 pt-2.5 dark:border-slate-800 dark:bg-slate-900"
+          className="max-h-[85%] rounded-t-[2rem] border-t border-brand-100 bg-white px-5 pt-2.5 dark:border-slate-800 dark:bg-slate-900"
         >
           <View className="mb-1 items-center py-1.5">
-            <View className="h-1 w-10 rounded-full bg-slate-200 dark:bg-slate-700" />
+            <View className="h-1.5 w-11 rounded-full bg-brand-100 dark:bg-slate-700" />
           </View>
           {title ? (
             <View className="mb-4 flex-row items-start justify-between">
               <View className="flex-1">
-                <Text className="text-base font-bold text-slate-900 dark:text-slate-100">
+                <Text className="text-lg font-extrabold tracking-tight text-brand-500 dark:text-brand-50">
                   {title}
                 </Text>
                 {subtitle ? (
@@ -119,7 +115,7 @@ export const BottomSheet = ({
                 accessibilityLabel="Tutup"
                 onPress={onClose}
                 hitSlop={8}
-                className="h-8 w-8 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800"
+                className="h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-slate-800"
               >
                 <Ionicons name="close" size={16} color="#64748B" />
               </Pressable>

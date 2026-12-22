@@ -18,9 +18,9 @@ interface RecentTransactionsProps {
 }
 
 export const RecentTransactionsSkeleton = ({ count = 4 }: { count?: number }) => (
-  <Card className="mx-5 px-3 py-2">
+  <View className="mx-5">
     <TransactionListSkeleton count={count} />
-  </Card>
+  </View>
 );
 
 const RecentTransactionsBase = ({
@@ -50,7 +50,7 @@ const RecentTransactionsBase = ({
   }
 
   return (
-    <Card className="mx-5 px-3 py-2">
+    <View className="mx-5">
       {latest.map((transaction) => (
         <TransactionItem
           key={transaction.id}
@@ -60,17 +60,17 @@ const RecentTransactionsBase = ({
         />
       ))}
 
-      <View className="mt-1 flex-row items-center justify-center gap-1 border-t border-slate-100 py-3 dark:border-slate-800">
+      <View className="mt-1 flex-row items-center justify-center gap-1 border-t border-brand-100 py-3 dark:border-slate-800">
         <Text
           accessibilityRole="button"
           onPress={onSeeAll}
-          className="text-sm font-semibold text-brand-600 dark:text-brand-300"
+          className="text-sm font-bold text-accent-700 dark:text-accent-300"
         >
           Lihat semua transaksi
         </Text>
-        <Ionicons name="arrow-forward" size={14} color={colors.active} />
+        <Ionicons name="arrow-forward" size={14} color={colors.accent} />
       </View>
-    </Card>
+    </View>
   );
 };
 

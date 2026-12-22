@@ -34,10 +34,10 @@ export const EmptyState = ({
   action,
 }: EmptyStateProps) => (
   <View className="items-center justify-center gap-3 px-6 py-12">
-    <View className="h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
-      <Ionicons name={icon} size={28} color="#94A3B8" />
+    <View className="h-16 w-16 items-center justify-center rounded-2xl bg-accent-50 dark:bg-slate-800">
+      <Ionicons name={icon} size={28} color="#FF8A36" />
     </View>
-    <Text className="text-center text-base font-semibold text-slate-700 dark:text-slate-200">
+    <Text className="text-center text-base font-extrabold text-brand-500 dark:text-brand-50">
       {title}
     </Text>
     {description ? (
@@ -56,7 +56,7 @@ interface ErrorStateProps {
 
 export const ErrorState = ({ message, onRetry }: ErrorStateProps) => (
   <View className="items-center justify-center gap-4 px-6 py-12">
-    <View className="h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-950/40">
+    <View className="h-16 w-16 items-center justify-center rounded-2xl bg-red-50 dark:bg-red-950/40">
       <Ionicons name="alert-circle-outline" size={30} color="#DC2626" />
     </View>
     <Text className="text-center text-sm leading-5 text-slate-600 dark:text-slate-300">

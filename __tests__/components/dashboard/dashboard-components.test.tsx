@@ -2,17 +2,19 @@ import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render } from '@testing-library/react-native';
 import { DonutChart } from '@/components/charts/donut-chart';
 import { BalanceCard, BalanceCardSkeleton } from '@/components/dashboard/balance-card';
-import { CategoryBreakdown, CategoryBreakdownSkeleton } from '@/components/dashboard/category-breakdown';
+import {
+  CategoryBreakdown,
+  CategoryBreakdownSkeleton,
+} from '@/components/dashboard/category-breakdown';
 import {
   RecentTransactions,
   RecentTransactionsSkeleton,
 } from '@/components/dashboard/recent-transactions';
-import { StatCards, StatCardsSkeleton } from '@/components/dashboard/stat-cards';
 import { makeCategory, makeSummary, makeTransaction } from '../../test-utils/fixtures';
 
 describe('BalanceCard', () => {
-  it('merender saldo positif dan total semua periode', async () => {
-    const { getByText } = await render(
+  it('menyembunyikan saldo secara default lalu bisa ditampilkan', async () => {
+    const { getByLabelText, getByText, queryByText } = await render(
       <BalanceCard
         balance={1500000}
         totalIncome={2000000}
@@ -22,23 +24,30 @@ describe('BalanceCard', () => {
       />,
     );
     expect(getByText('Sisa Saldo · Periode 1')).toBeTruthy();
+    expect(getByText('••••••')).toBeTruthy();
+    expect(queryByText('Rp1.500.000')).toBeNull();
+    expect(getByLabelText('Tampilkan saldo')).toBeTruthy();
+
+    await fireEvent.press(getByLabelText('Tampilkan saldo'));
     expect(getByText('Rp1.500.000')).toBeTruthy();
     expect(getByText('Rp2.000.000')).toBeTruthy();
     expect(getByText('Rp500.000')).toBeTruthy();
     expect(getByText('Rp3.000.000')).toBeTruthy();
+    expect(getByLabelText('Sembunyikan saldo')).toBeTruthy();
+
+    await fireEvent.press(getByLabelText('Sembunyikan saldo'));
+    expect(getByText('••••••')).toBeTruthy();
+    expect(queryByText('Rp1.500.000')).toBeNull();
   });
 
   it('merender saldo negatif, tanpa nama periode, dan placeholder total', async () => {
-    const { getByText } = await render(
-      <BalanceCard
-        balance={-5000}
-        totalIncome={0}
-        totalExpenses={5000}
-        periodName={null}
-      />,
+    const { getByLabelText, getByText } = await render(
+      <BalanceCard balance={-5000} totalIncome={0} totalExpenses={5000} periodName={null} />,
     );
     expect(getByText('Sisa Saldo')).toBeTruthy();
+    expect(getByText('••••••')).toBeTruthy();
     expect(getByText('—')).toBeTruthy();
+    await fireEvent.press(getByLabelText('Tampilkan saldo'));
     expect(getByText('-Rp5.000')).toBeTruthy();
   });
 
@@ -61,27 +70,15 @@ describe('BalanceCard', () => {
   });
 });
 
-describe('StatCards', () => {
-  it('merender pemasukan dan pengeluaran', async () => {
-    const { getByText } = await render(
-      <StatCards totalIncome={100000} totalExpenses={25000} />,
-    );
-    expect(getByText('Masuk')).toBeTruthy();
-    expect(getByText('Keluar')).toBeTruthy();
-    expect(getByText('Rp100.000')).toBeTruthy();
-    expect(getByText('Rp25.000')).toBeTruthy();
-  });
-
-  it('StatCardsSkeleton dirender', async () => {
-    const { toJSON } = await render(<StatCardsSkeleton />);
-    expect(toJSON()).toBeTruthy();
-  });
-});
-
 describe('DonutChart', () => {
   it('merender slice dan children', async () => {
     const { toJSON } = await render(
-      <DonutChart slices={[{ value: 60, color: '#F97316' }, { value: 40, color: '#3B82F6' }]}>
+      <DonutChart
+        slices={[
+          { value: 60, color: '#F97316' },
+          { value: 40, color: '#3B82F6' },
+        ]}
+      >
         <></>
       </DonutChart>,
     );
@@ -89,7 +86,9 @@ describe('DonutChart', () => {
   });
 
   it('menangani total nol', async () => {
-    const { toJSON } = await render(<DonutChart slices={[{ value: 0, color: '#000' }]} size={100} thickness={10} />);
+    const { toJSON } = await render(
+      <DonutChart slices={[{ value: 0, color: '#000' }]} size={100} thickness={10} />,
+    );
     expect(toJSON()).toBeTruthy();
   });
 });
@@ -123,7 +122,13 @@ describe('RecentTransactions', () => {
   const category = makeCategory();
   const transactions = [
     makeTransaction({ id: 't1', categoryId: 'cat-1', description: 'Makan siang' }),
-    makeTransaction({ id: 't2', categoryId: null, description: '', type: 'income', amount: 500000 }),
+    makeTransaction({
+      id: 't2',
+      categoryId: null,
+      description: '',
+      type: 'income',
+      amount: 500000,
+    }),
   ];
 
   it('menampilkan empty state saat kosong', async () => {
@@ -161,18 +166,18 @@ describe('RecentTransactions', () => {
     expect(toJSON()).toBeTruthy();
   });
 
-describe('RecentTransactions tanpa kategori', () => {
-  it('merender transaksi dengan categoryId null', async () => {
-    const item = makeTransaction({ id: 't9', categoryId: null, description: 'Tanpa kategori' });
-    const { getByText } = await render(
-      <RecentTransactions
-        transactions={[item]}
-        categories={[makeCategory()]}
-        onPressTransaction={jest.fn()}
-        onSeeAll={jest.fn()}
-      />,
-    );
-    expect(getByText('Tanpa kategori')).toBeTruthy();
+  describe('RecentTransactions tanpa kategori', () => {
+    it('merender transaksi dengan categoryId null', async () => {
+      const item = makeTransaction({ id: 't9', categoryId: null, description: 'Tanpa kategori' });
+      const { getByText } = await render(
+        <RecentTransactions
+          transactions={[item]}
+          categories={[makeCategory()]}
+          onPressTransaction={jest.fn()}
+          onSeeAll={jest.fn()}
+        />,
+      );
+      expect(getByText('Tanpa kategori')).toBeTruthy();
+    });
   });
-});
 });

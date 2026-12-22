@@ -29,6 +29,7 @@ Data pengguna disimpan dan dihitung oleh backend REST terpisah.
   dan tombol menuju halaman rilis.
 - **UI** mendukung mode gelap, loading skeleton, bottom sheet, toast, dan dialog konfirmasi.
 - **Rebrand Toufins**: nama, logo, ikon, splash, palet navy/oranye/ice, package Android/iOS, scheme `toufinsrn`, dan kunci penyimpanan sudah memakai identitas Toufins.
+- **Redesign UI**: gaya visual diperbarui mengikuti referensi kartu/blok warna tebal dengan palet Toufins tetap (navy, oranye, ice): header hero navy dengan bentuk dekoratif dan garis diagonal halus, label kecil di atas judul header, sheet konten putih membulat yang menumpuk header di semua tab, ringkasan arus kas putih dengan saldo besar + tombol sembunyikan saldo, pill persentase pemasukan/pengeluaran, kartu kategori horizontal berwarna, daftar transaksi polos, chip filter/periode pill lembut, kartu tema berikon di Pengaturan, daftar kategori/periode tanpa kartu berat, tipografi ekstra tebal, squircle ikon, dan komponen UI yang konsisten di terang dan gelap.
 
 ## Rilis & lisensi
 

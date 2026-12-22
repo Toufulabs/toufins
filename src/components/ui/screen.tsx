@@ -9,7 +9,7 @@ interface ScreenProps {
 }
 
 export const Screen = ({ children, className = '' }: ScreenProps) => (
-  <View className={`flex-1 bg-slate-50 dark:bg-slate-950 ${className}`}>{children}</View>
+  <View className={`flex-1 bg-white dark:bg-slate-950 ${className}`}>{children}</View>
 );
 
 interface ScreenScrollProps {
@@ -33,7 +33,7 @@ export const ScreenScroll = ({
 
   return (
     <ScrollView
-      className={`flex-1 bg-slate-50 dark:bg-slate-950 ${className}`}
+      className={`flex-1 bg-white dark:bg-slate-950 ${className}`}
       contentContainerClassName={`${hasTabBar ? 'pb-48' : 'pb-10'} ${contentClassName}`}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"

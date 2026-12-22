@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Keyboard, Pressable, Text, View } from 'react-native';
 import { useIsDarkMode } from '@/hooks/use-theme';
 import type { ReactNode } from 'react';
 
@@ -22,10 +22,10 @@ const CONTAINER_BY_VARIANT: Record<ButtonVariant, string> = {
   primary:
     'bg-brand-500 active:bg-brand-600 border border-brand-500 dark:bg-accent dark:active:bg-accent-600 dark:border-accent',
   secondary:
-    'bg-slate-100 active:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:active:bg-slate-700 dark:border-slate-700',
+    'bg-brand-50 active:bg-brand-100 border border-brand-100 dark:bg-slate-800 dark:active:bg-slate-700 dark:border-slate-700',
   outline:
-    'bg-transparent border border-slate-300 dark:border-slate-700 active:bg-slate-100 dark:active:bg-slate-800',
-  ghost: 'bg-transparent border border-transparent active:bg-slate-100 dark:active:bg-slate-800',
+    'bg-transparent border border-brand-200 dark:border-slate-700 active:bg-brand-50 dark:active:bg-slate-800',
+  ghost: 'bg-transparent border border-transparent active:bg-brand-50 dark:active:bg-slate-800',
   danger: 'bg-red-600 active:bg-red-700 border border-red-600',
   dangerOutline:
     'bg-red-50 active:bg-red-100 border border-red-200 dark:bg-red-950/40 dark:border-red-900',
@@ -33,17 +33,17 @@ const CONTAINER_BY_VARIANT: Record<ButtonVariant, string> = {
 
 const LABEL_BY_VARIANT: Record<ButtonVariant, string> = {
   primary: 'text-white dark:text-brand-900',
-  secondary: 'text-slate-900 dark:text-slate-100',
-  outline: 'text-slate-900 dark:text-slate-100',
-  ghost: 'text-brand-600 dark:text-brand-400',
+  secondary: 'text-brand-500 dark:text-slate-100',
+  outline: 'text-brand-500 dark:text-slate-100',
+  ghost: 'text-brand-500 dark:text-brand-300',
   danger: 'text-white',
   dangerOutline: 'text-red-600 dark:text-red-400',
 };
 
 const PADDING_BY_SIZE: Record<ButtonSize, string> = {
-  sm: 'px-3.5 py-2 rounded-lg',
-  md: 'px-4 py-3 rounded-xl',
-  lg: 'px-4 py-3 rounded-xl',
+  sm: 'px-4 py-2 rounded-xl',
+  md: 'px-4 py-3 rounded-2xl',
+  lg: 'px-5 py-3.5 rounded-2xl',
 };
 
 const TEXT_SIZE_BY_SIZE: Record<ButtonSize, string> = {
@@ -81,11 +81,14 @@ export const Button = ({
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, busy: isLoading }}
       disabled={isDisabled}
-      onPress={onPress}
+      onPress={() => {
+        Keyboard.dismiss();
+        onPress();
+      }}
       className={`flex-row items-center justify-center gap-1.5 ${PADDING_BY_SIZE[size]} ${CONTAINER_BY_VARIANT[variant]} ${fullWidth ? 'w-full' : ''} ${isDisabled ? 'opacity-60' : ''} ${className}`}
     >
       {isLoading ? <ActivityIndicator size="small" color={spinnerColor} /> : icon}
-      <Text className={`font-semibold ${TEXT_SIZE_BY_SIZE[size]} ${LABEL_BY_VARIANT[variant]}`}>
+      <Text className={`font-bold ${TEXT_SIZE_BY_SIZE[size]} ${LABEL_BY_VARIANT[variant]}`}>
         {label}
       </Text>
     </Pressable>
@@ -109,7 +112,7 @@ export const IconButton = ({
 }: IconButtonProps) => {
   const surface =
     variant === 'surface'
-      ? 'bg-slate-100 dark:bg-slate-800'
+      ? 'bg-white/15 active:bg-white/25'
       : variant === 'danger'
         ? 'bg-red-50 dark:bg-red-950/40'
         : 'bg-transparent';
@@ -120,7 +123,7 @@ export const IconButton = ({
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
       hitSlop={8}
-      className={`h-10 w-10 items-center justify-center rounded-full ${surface} ${className}`}
+      className={`h-11 w-11 items-center justify-center rounded-2xl ${surface} ${className}`}
     >
       <View>{icon}</View>
     </Pressable>

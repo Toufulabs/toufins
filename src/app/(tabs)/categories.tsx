@@ -26,22 +26,20 @@ const TAB_OPTIONS: { value: TabKey; label: string }[] = [
 ];
 
 const ListSkeleton = ({ rows }: { rows: number }) => (
-  <View className="gap-2.5 px-5">
+  <Card className="px-4">
     {Array.from({ length: rows }, (_, index) => (
-      <Card key={index} className="flex-row items-center gap-3 px-4 py-3">
+      <View key={index} className="flex-row items-center gap-3 py-3">
         <Skeleton className="h-11 w-11 rounded-2xl" />
         <View className="flex-1 gap-1.5">
           <Skeleton className="h-4 w-2/3" />
           <Skeleton className="h-3 w-1/3" />
         </View>
-        <Skeleton className="h-10 w-10 rounded-xl" />
-        <Skeleton className="h-10 w-10 rounded-xl" />
-      </Card>
+        <Skeleton className="h-9 w-9 rounded-xl" />
+        <Skeleton className="h-9 w-9 rounded-xl" />
+      </View>
     ))}
-  </View>
+  </Card>
 );
-
-const ItemSeparator = () => <View className="h-2.5" />;
 
 const CategoriesScreen = () => {
   const router = useRouter();
@@ -125,18 +123,15 @@ const CategoriesScreen = () => {
   }, [categoriesQuery, periodsQuery]);
 
   const renderItem = useCallback(
-    ({ item }: { item: ListItem }) => (
-      <Card className="mx-5 px-4">
-        {isCategories ? (
-          <CategoryItem
-            category={item as Category}
-            canDelete={isAdmin}
-            isDeleting={
-              deleteCategory.isPending && deleteCategory.variables === item.id
-            }
-            onEdit={openEditCategory}
-            onDelete={removeCategory}
-          />
+    ({ item }: { item: ListItem }) =>
+      isCategories ? (
+        <CategoryItem
+          category={item as Category}
+          canDelete={isAdmin}
+          isDeleting={deleteCategory.isPending && deleteCategory.variables === item.id}
+          onEdit={openEditCategory}
+          onDelete={removeCategory}
+        />
         ) : (
           <PeriodItem
             period={item as Period}
@@ -145,9 +140,7 @@ const CategoriesScreen = () => {
             onEdit={openEditPeriod}
             onDelete={removePeriod}
           />
-        )}
-      </Card>
-    ),
+      ),
     [
       deleteCategory.isPending,
       deleteCategory.variables,
@@ -177,7 +170,7 @@ const CategoriesScreen = () => {
       );
     }
     return (
-      <Card className="mx-5">
+      <Card>
         <EmptyState
           icon={isCategories ? 'pricetags-outline' : 'calendar-outline'}
           title={isCategories ? 'Belum ada kategori' : 'Belum ada periode'}
@@ -190,69 +183,69 @@ const CategoriesScreen = () => {
   };
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+    <View className="flex-1 bg-brand-500 dark:bg-slate-950">
       <AppHeader title="Kelola Data" subtitle="Kategori & periode transaksi" />
 
-      <View className="px-5">
-        <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
-      </View>
-
-      <View className="mt-5 flex-row items-center justify-between gap-3 px-5">
-        <View className="min-w-0 flex-1">
-          <Text className="text-base font-bold text-slate-900 dark:text-slate-100">
-            {isCategories ? 'Daftar Kategori' : 'Daftar Periode'}
-            <Text className="text-sm font-semibold text-slate-400">  {items.length}</Text>
-          </Text>
-          <Text className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            {isAdmin
-              ? 'Mode admin: tombol hapus tersedia.'
-              : 'Tombol hapus hanya untuk admin.'}
-          </Text>
+      <View className="-mt-6 flex-1 overflow-hidden rounded-t-[2rem] bg-white dark:bg-slate-950">
+        <View className="px-5 pt-10">
+          <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={isCategories ? 'Tambah kategori' : 'Tambah periode'}
-          onPress={isCategories ? openCreateCategory : openCreatePeriod}
-          className="shrink-0 flex-row items-center gap-1.5 rounded-full bg-accent px-4 py-2.5 active:bg-accent-600"
-        >
-          <Ionicons name="add" size={18} color="#172B4D" />
-          <Text className="text-sm font-semibold text-brand-900">Tambah</Text>
-        </Pressable>
-      </View>
 
-      <FlatList
-        data={activeQuery.isLoading || activeQuery.isError ? [] : items}
-        keyExtractor={(item) => item.id}
-        renderItem={renderItem}
-        ItemSeparatorComponent={ItemSeparator}
-        ListEmptyComponent={renderEmpty}
-        ListFooterComponent={
-          <View className="mx-5 mt-6 flex-row items-start gap-2 rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <Ionicons name="information-circle-outline" size={16} color="#94A3B8" />
-            <Text className="flex-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-              {isCategories
-                ? 'Kategori bawaan ditandai label Bawaan. Penghapusan hanya untuk admin dan tetap ditolak bila kategori masih dipakai transaksi.'
-                : 'Urutan periode menentukan posisi pada pilihan transaksi dan dashboard. Penghapusan hanya untuk admin.'}
+        <View className="mt-5 flex-row items-center justify-between gap-3 px-5">
+          <View className="min-w-0 flex-1">
+            <Text className="text-base font-extrabold text-brand-500 dark:text-brand-50">
+              {isCategories ? 'Daftar Kategori' : 'Daftar Periode'}
+              <Text className="text-sm font-semibold text-slate-400">  {items.length}</Text>
+            </Text>
+            <Text className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              {isAdmin
+                ? 'Mode admin: tombol hapus tersedia.'
+                : 'Tombol hapus hanya untuk admin.'}
             </Text>
           </View>
-        }
-        contentContainerClassName="pt-4 pb-32"
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        initialNumToRender={10}
-        maxToRenderPerBatch={10}
-        windowSize={7}
-        removeClippedSubviews
-        refreshControl={
-          <RefreshControl
-            refreshing={categoriesQuery.isRefetching || periodsQuery.isRefetching}
-            onRefresh={handleRefresh}
-            tintColor={refreshColor}
-            colors={[refreshColor]}
-          />
-        }
-      />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={isCategories ? 'Tambah kategori' : 'Tambah periode'}
+            onPress={isCategories ? openCreateCategory : openCreatePeriod}
+            className="shrink-0 flex-row items-center gap-1.5 rounded-full bg-accent px-4 py-2.5 active:bg-accent-600"
+          >
+            <Ionicons name="add" size={18} color="#172B4D" />
+            <Text className="text-sm font-semibold text-brand-900">Tambah</Text>
+          </Pressable>
+        </View>
 
+        <FlatList
+          data={activeQuery.isLoading || activeQuery.isError ? [] : items}
+          keyExtractor={(item) => item.id}
+          renderItem={renderItem}
+          ListEmptyComponent={renderEmpty}
+          ListFooterComponent={
+            <View className="mt-6 flex-row items-start gap-2 rounded-2xl bg-brand-50 p-3.5 dark:bg-slate-900">
+              <Ionicons name="information-circle-outline" size={16} color="#64748B" />
+              <Text className="flex-1 text-xs leading-5 text-brand-500/70 dark:text-slate-400">
+                {isCategories
+                  ? 'Kategori bawaan ditandai label Bawaan. Penghapusan hanya untuk admin dan tetap ditolak bila kategori masih dipakai transaksi.'
+                  : 'Urutan periode menentukan posisi pada pilihan transaksi dan dashboard. Penghapusan hanya untuk admin.'}
+              </Text>
+            </View>
+          }
+          contentContainerClassName="px-5 pt-2 pb-40"
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          windowSize={7}
+          removeClippedSubviews
+          refreshControl={
+            <RefreshControl
+              refreshing={categoriesQuery.isRefetching || periodsQuery.isRefetching}
+              onRefresh={handleRefresh}
+              tintColor={refreshColor}
+              colors={[refreshColor]}
+            />
+          }
+        />
+      </View>
     </View>
   );
 };
