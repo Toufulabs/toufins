@@ -1,16 +1,17 @@
-# Catatan Pengembangan Arusaku
+# Catatan Pengembangan Toufins
 
-Dokumen ringkas status produk dan fitur aplikasi Arusaku.
+Dokumen ringkas status produk dan fitur aplikasi Toufins.
 
 ## Ringkasan
 
-Arusaku adalah aplikasi mobile pencatat pemasukan dan pengeluaran bulanan dengan dukungan
+Toufins adalah aplikasi mobile pencatat pemasukan dan pengeluaran bulanan dengan dukungan
 beberapa periode. Aplikasi dibangun dengan Expo/React Native, TypeScript, dan NativeWind.
 Data pengguna disimpan dan dihitung oleh backend REST terpisah.
 
-- Nama aplikasi: Arusaku
-- Paket Android: `com.arusaku.app`
-- Skema tautan aplikasi: `arusakurn://`
+- Nama aplikasi: Toufins
+- Paket Android: `com.toufins.app`
+- Ikon & splash: tema navy Toufins dengan mark putih/oranye
+- Skema tautan aplikasi: `toufinsrn://`
 - Versi aplikasi mengikuti `package.json`
 
 ## Fitur saat ini
@@ -27,6 +28,7 @@ Data pengguna disimpan dan dihitung oleh backend REST terpisah.
 - **Notifikasi pembaruan aplikasi** saat rilis baru tersedia, lengkap dengan catatan rilis
   dan tombol menuju halaman rilis.
 - **UI** mendukung mode gelap, loading skeleton, bottom sheet, toast, dan dialog konfirmasi.
+- **Rebrand Toufins**: nama, logo, ikon, splash, palet navy/oranye/ice, package Android/iOS, scheme `toufinsrn`, dan kunci penyimpanan sudah memakai identitas Toufins.
 
 ## Rilis & lisensi
 

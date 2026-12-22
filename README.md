@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/images/Arusaku-Logo.png" alt="Arusaku" width="190" />
+<img src="assets/images/Toufins-Logo.png" alt="Toufins" width="190" />
 
-# Arusaku
+# Toufins
 
 **Catat, atur, dan pantau keuangan bulananmu rapi dan tanpa ribet.**
 
@@ -12,12 +12,12 @@
 [![NativeWind](https://img.shields.io/badge/NativeWind-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://www.nativewind.dev)
 ![Backend](https://img.shields.io/badge/Backend-Go%20%2B%20PostgreSQL-00ADD8?logo=go&logoColor=white)
 
-[![CI](https://github.com/Toufulabs/arusaku/actions/workflows/ci-analysis.yml/badge.svg?branch=development)](https://github.com/Toufulabs/arusaku/actions/workflows/ci-analysis.yml)
-[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=alert_status&branch=development)](https://sonarcloud.io/summary/new_code?id=Toufulabs_Arusaku&branch=development)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=coverage&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Arusaku&metric=coverage&branch=development)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=security_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Arusaku&metric=security_rating&branch=development)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=reliability_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Arusaku&metric=reliability_rating&branch=development)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Arusaku&metric=sqale_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Arusaku&metric=sqale_rating&branch=development)
+[![CI](https://github.com/Toufulabs/toufins/actions/workflows/ci-analysis.yml/badge.svg?branch=development)](https://github.com/Toufulabs/toufins/actions/workflows/ci-analysis.yml)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Toufins&metric=alert_status&branch=development)](https://sonarcloud.io/summary/new_code?id=Toufulabs_Toufins&branch=development)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Toufins&metric=coverage&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Toufins&metric=coverage&branch=development)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Toufins&metric=security_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Toufins&metric=security_rating&branch=development)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Toufins&metric=reliability_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Toufins&metric=reliability_rating&branch=development)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Toufulabs_Toufins&metric=sqale_rating&branch=development)](https://sonarcloud.io/component_measures?id=Toufulabs_Toufins&metric=sqale_rating&branch=development)
 
 </div>
 
