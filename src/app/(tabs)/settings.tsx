@@ -11,6 +11,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { useCurrentUser, useSignOut } from '@/hooks/use-auth';
 import { useThemeMode } from '@/hooks/use-theme';
 import { APP_VERSION } from '@/lib/app-info';
+import { isSafeHttpsUrl } from '@/lib/config';
 import { confirm } from '@/stores/confirm-store';
 import type { ThemeMode } from '@/types';
 
@@ -51,7 +52,7 @@ const SettingsScreen = () => {
           className="mx-5 active:opacity-80"
         >
           <Card className="flex-row items-center gap-4 p-5">
-            {user?.avatarUrl ? (
+            {user?.avatarUrl && isSafeHttpsUrl(user.avatarUrl) ? (
               <Image source={{ uri: user.avatarUrl }} className="w-16 h-16 rounded-full" />
             ) : (
               <View className="items-center justify-center w-16 h-16 rounded-full bg-brand-100 dark:bg-brand-50/15">

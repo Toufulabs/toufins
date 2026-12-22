@@ -20,7 +20,9 @@ export const useConfirmStore = create<ConfirmState>((set, get) => ({
   resolver: null,
   open: (options) =>
     new Promise<boolean>((resolve) => {
+      const previousResolver = get().resolver;
       set({ options, resolver: resolve });
+      previousResolver?.(false);
     }),
   resolve: (confirmed) => {
     const { resolver } = get();

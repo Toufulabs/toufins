@@ -234,6 +234,7 @@ describe('hook periode', () => {
 describe('hook transaksi', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    useAuthStore.setState({ user: makeUser(), isReady: true });
   });
 
   it('useTransactions, useTransaction', async () => {
@@ -251,6 +252,19 @@ describe('hook transaksi', () => {
     const detail = await renderHook(() => useTransaction('tx-1'), { wrapper: Wrapper });
     await waitFor(() => expect(detail.result.current.data).toEqual(transaction));
     expect(transactions.getById).toHaveBeenCalledWith('tx-1');
+  });
+
+  it('query transaksi nonaktif tanpa user', async () => {
+    useAuthStore.setState({ user: null });
+    const { Wrapper } = createQueryWrapper();
+    const list = await renderHook(() => useTransactions(), { wrapper: Wrapper });
+    const infinite = await renderHook(() => useInfiniteTransactions(), { wrapper: Wrapper });
+    const detail = await renderHook(() => useTransaction('tx-1'), { wrapper: Wrapper });
+    expect(list.result.current.fetchStatus).toBe('idle');
+    expect(infinite.result.current.fetchStatus).toBe('idle');
+    expect(detail.result.current.fetchStatus).toBe('idle');
+    expect(transactions.list).not.toHaveBeenCalled();
+    expect(transactions.getById).not.toHaveBeenCalled();
   });
 
   it('mutasi transaksi sukses dan error', async () => {
@@ -388,6 +402,7 @@ describe('hook dengan userId null dan argumen default', () => {
   });
 
   it('useTransactions tanpa argumen memakai default', async () => {
+    useAuthStore.setState({ user: makeUser(), isReady: true });
     transactions.list.mockResolvedValue(txPage());
     const { Wrapper } = createQueryWrapper();
     const { result } = await renderHook(() => useTransactions(), { wrapper: Wrapper });
@@ -399,6 +414,7 @@ describe('hook dengan userId null dan argumen default', () => {
   });
 
   it('useInfiniteTransactions memuat halaman berikutnya dengan offset', async () => {
+    useAuthStore.setState({ user: makeUser(), isReady: true });
     const secondTx = makeTransaction({ id: 'tx-2', description: 'Kopi' });
     transactions.list
       .mockResolvedValueOnce(txPage([transaction], { hasMore: true, nextOffset: 10 }))
@@ -429,6 +445,7 @@ describe('hook dengan userId null dan argumen default', () => {
   });
 
   it('useInfiniteTransactions tanpa argumen memakai default', async () => {
+    useAuthStore.setState({ user: makeUser(), isReady: true });
     transactions.list.mockReset();
     transactions.list.mockResolvedValue(txPage([], { hasMore: true, nextOffset: null }));
     const { Wrapper } = createQueryWrapper();

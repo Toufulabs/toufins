@@ -26,14 +26,16 @@ export const queryKeys = {
   },
   summary: {
     all: ['summary'] as const,
-    detail: (periodId: string | null) => ['summary', periodId] as const,
+    detail: (userId: string | null, periodId: string | null) =>
+      ['summary', userId, periodId] as const,
   },
   transactions: {
     all: ['transactions'] as const,
-    list: (filter: TransactionFilter) =>
-      ['transactions', 'list', ...transactionFilterKey(filter)] as const,
-    infinite: (filter: TransactionFilter) =>
-      ['transactions', 'infinite', ...transactionFilterKey(filter)] as const,
-    detail: (id: string) => ['transactions', 'detail', id] as const,
+    list: (userId: string | null, filter: TransactionFilter) =>
+      ['transactions', 'list', userId, ...transactionFilterKey(filter)] as const,
+    infinite: (userId: string | null, filter: TransactionFilter) =>
+      ['transactions', 'infinite', userId, ...transactionFilterKey(filter)] as const,
+    detail: (userId: string | null, id: string) =>
+      ['transactions', 'detail', userId, id] as const,
   },
 } as const;

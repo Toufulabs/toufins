@@ -1,7 +1,7 @@
 import * as WebBrowser from 'expo-web-browser';
 import { apiClient } from '@/lib/api/client';
 import { getOAuthCallbackUrl } from '@/lib/auth-redirect';
-import { AppConfig } from '@/lib/config';
+import { AppConfig, isApiConfiguredWith } from '@/lib/config';
 import { ApiError } from '@/lib/errors';
 import { tokenStore } from '@/lib/token-store';
 import type { AuthUser, ProfileInput } from '@/types';
@@ -46,9 +46,10 @@ const exchangeLoginCode = (code: string): Promise<AuthUser> => {
       emitAuthChange(data.user);
       return data.user;
     })
-    .catch((error: unknown) => {
-      pendingExchange = null;
-      throw error;
+    .finally(() => {
+      if (pendingExchange?.promise === promise) {
+        pendingExchange = null;
+      }
     });
 
   pendingExchange = { code, promise };
@@ -57,7 +58,7 @@ const exchangeLoginCode = (code: string): Promise<AuthUser> => {
 
 const signInWithGoogle = async (): Promise<AuthUser> => {
   const baseUrl = AppConfig.apiBaseUrl.replace(/\/$/, '');
-  if (!baseUrl) {
+  if (!isApiConfiguredWith(baseUrl)) {
     throw new ApiError('Alamat server API belum diatur.', 500, 'api_not_configured');
   }
 
@@ -125,6 +126,7 @@ const getCurrentUser = async (): Promise<AuthUser | null> => {
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       await tokenStore.clear();
+      emitAuthChange(null);
       return null;
     }
     throw error;

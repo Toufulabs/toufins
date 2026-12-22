@@ -26,6 +26,14 @@ describe('isApiConfiguredWith', () => {
 
   it('menolak http publik dan kredensial di URL', () => {
     expect(isApiConfiguredWith('http://api.example.com')).toBe(false);
+    expect(isApiConfiguredWith('http://192.168.1.10:5000')).toBe(true);
+    expect(isApiConfiguredWith('http://192.168.evil.example.com')).toBe(false);
+    expect(isApiConfiguredWith('http://172.32.0.1:5000')).toBe(false);
+    expect(isApiConfiguredWith('http://192.168.1.x:5000')).toBe(false);
+    expect(isApiConfiguredWith('http://10.0.0.5:5000')).toBe(true);
+    expect(isApiConfiguredWith('http://127.0.0.1:5000')).toBe(true);
+    expect(isApiConfiguredWith('http://172.16.0.1:5000')).toBe(true);
+    expect(isApiConfiguredWith('http://8.8.8.8:5000')).toBe(false);
     expect(isApiConfiguredWith('https://user:pass@api.example.com')).toBe(false);
     expect(isApiConfiguredWith('https://api.example.com')).toBe(true);
   });

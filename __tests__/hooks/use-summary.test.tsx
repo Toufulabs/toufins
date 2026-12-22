@@ -3,8 +3,9 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { usePeriods } from '@/hooks/use-periods';
 import { useActivePeriod, useMonthlySummary, useTotalSummary } from '@/hooks/use-summary';
 import { summaryService } from '@/services/summary.service';
+import { useAuthStore } from '@/stores/auth-store';
 import { useSelectedPeriodStore } from '@/stores/selected-period-store';
-import { makePeriod } from '../test-utils/fixtures';
+import { makePeriod, makeUser } from '../test-utils/fixtures';
 import { createQueryWrapper } from '../test-utils/query-wrapper';
 
 jest.mock('@/hooks/use-periods', () => ({ usePeriods: jest.fn() }));
@@ -31,7 +32,7 @@ describe('useActivePeriod', () => {
     useSelectedPeriodStore.setState({ periodId: null });
   });
 
-  it('memilih periode pertama dan menyimpannya', async () => {
+  it('memilih periode pertama sebagai turunan tanpa menulis store', async () => {
     const refetch = jest.fn();
     mockPeriods.mockReturnValue({
       data: [period1, period2],
@@ -43,7 +44,7 @@ describe('useActivePeriod', () => {
     const { result } = await renderHook(() => useActivePeriod());
     expect(result.current.activePeriod).toEqual(period1);
     expect(result.current.periods).toHaveLength(2);
-    expect(useSelectedPeriodStore.getState().periodId).toBe('period-1');
+    expect(useSelectedPeriodStore.getState().periodId).toBeNull();
     expect(result.current.isLoading).toBe(false);
     expect(result.current.isError).toBe(false);
 
@@ -66,6 +67,7 @@ describe('useActivePeriod', () => {
 describe('useMonthlySummary', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    useAuthStore.setState({ user: makeUser(), isReady: true });
   });
 
   it('mengambil ringkasan periode dari backend', async () => {
@@ -97,6 +99,14 @@ describe('useMonthlySummary', () => {
     });
   });
 
+  it('nonaktif tanpa user', async () => {
+    useAuthStore.setState({ user: null });
+    const { Wrapper: wrapper } = createQueryWrapper();
+    const { result } = await renderHook(() => useMonthlySummary('period-1'), { wrapper });
+    expect(result.current.isLoading).toBe(false);
+    expect(getSummary).not.toHaveBeenCalled();
+  });
+
   it('meneruskan status error', async () => {
     getSummary.mockRejectedValue(new Error('gagal'));
     const { Wrapper: wrapper } = createQueryWrapper();
@@ -109,6 +119,7 @@ describe('useMonthlySummary', () => {
 describe('useTotalSummary', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    useAuthStore.setState({ user: makeUser(), isReady: true });
   });
 
   it('mengambil total semua periode dari backend', async () => {

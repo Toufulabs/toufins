@@ -22,6 +22,12 @@ type ActiveSheet = 'period' | 'category' | 'type' | null;
 
 const ItemSeparator = () => <View className="h-px bg-slate-100 dark:bg-slate-800" />;
 
+const TYPE_OPTIONS = [
+  { value: null, label: 'Semua Tipe' },
+  { value: 'expense', label: 'Pengeluaran' },
+  { value: 'income', label: 'Pemasukan' },
+];
+
 const TYPE_LABEL: Record<TransactionType, string> = {
   income: 'Pemasukan',
   expense: 'Pengeluaran',
@@ -56,21 +62,42 @@ const TransactionsScreen = () => {
     [transactionsQuery.data],
   );
   const categories = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
-  const periods = periodsQuery.data ?? [];
+  const periods = useMemo(() => periodsQuery.data ?? [], [periodsQuery.data]);
   const categoryById = useMemo(
     () => new Map(categories.map((category) => [category.id, category])),
     [categories],
   );
 
-  const totalAmount = transactions.reduce(
-    (sum, transaction) => sum + (transaction.type === 'income' ? transaction.amount : -transaction.amount),
-    0,
+  const totalAmount = useMemo(
+    () =>
+      transactions.reduce(
+        (sum, transaction) =>
+          sum + (transaction.type === 'income' ? transaction.amount : -transaction.amount),
+        0,
+      ),
+    [transactions],
+  );
+  const periodOptions = useMemo(
+    () => [
+      { value: null, label: 'Semua Periode' },
+      ...periods.map((period) => ({ value: period.id, label: period.name })),
+    ],
+    [periods],
+  );
+  const categoryOptions = useMemo(
+    () => [
+      { value: null, label: 'Semua Kategori' },
+      ...categories.map((category) => ({ value: category.id, label: category.name })),
+    ],
+    [categories],
   );
 
   const periodLabel = periods.find((period) => period.id === periodId)?.name ?? 'Periode';
   const categoryLabel =
     categories.find((category) => category.id === categoryId)?.name ?? 'Kategori';
   const typeLabel = type ? TYPE_LABEL[type] : 'Tipe';
+
+  const closeSheet = useCallback(() => setActiveSheet(null), []);
 
   const openTransaction = useCallback(
     (transaction: Transaction) =>
@@ -206,35 +233,28 @@ const TransactionsScreen = () => {
       <OptionSheet
         visible={activeSheet === 'period'}
         title="Filter Periode"
-        options={[{ value: null, label: 'Semua Periode' }, ...periods.map((period) => ({ value: period.id, label: period.name }))]}
+        options={periodOptions}
         selectedValue={periodId}
         onSelect={setPeriodId}
-        onClose={() => setActiveSheet(null)}
+        onClose={closeSheet}
       />
 
       <OptionSheet
         visible={activeSheet === 'category'}
         title="Filter Kategori"
-        options={[
-          { value: null, label: 'Semua Kategori' },
-          ...categories.map((category) => ({ value: category.id, label: category.name })),
-        ]}
+        options={categoryOptions}
         selectedValue={categoryId}
         onSelect={setCategoryId}
-        onClose={() => setActiveSheet(null)}
+        onClose={closeSheet}
       />
 
       <OptionSheet
         visible={activeSheet === 'type'}
         title="Filter Tipe"
-        options={[
-          { value: null, label: 'Semua Tipe' },
-          { value: 'expense', label: 'Pengeluaran' },
-          { value: 'income', label: 'Pemasukan' },
-        ]}
+        options={TYPE_OPTIONS}
         selectedValue={type}
         onSelect={(value) => setType(value as TransactionType | null)}
-        onClose={() => setActiveSheet(null)}
+        onClose={closeSheet}
       />
     </Screen>
   );

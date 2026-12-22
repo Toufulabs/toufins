@@ -15,9 +15,10 @@ describe('queryKeys', () => {
   });
 
   it('membuat key transaksi dengan default filter', () => {
-    expect(queryKeys.transactions.list({})).toEqual([
+    expect(queryKeys.transactions.list('user-1', {})).toEqual([
       'transactions',
       'list',
+      'user-1',
       null,
       null,
       null,
@@ -28,23 +29,30 @@ describe('queryKeys', () => {
 
   it('memakai nilai filter dan trim search', () => {
     expect(
-      queryKeys.transactions.list({
+      queryKeys.transactions.list('user-1', {
         periodId: 'p1',
         categoryId: 'c1',
         type: 'income',
         search: '  kopi  ',
         ascending: true,
       }),
-    ).toEqual(['transactions', 'list', 'p1', 'c1', 'income', 'kopi', true]);
-    expect(queryKeys.transactions.infinite({ periodId: 'p1', ascending: true })).toEqual([
+    ).toEqual(['transactions', 'list', 'user-1', 'p1', 'c1', 'income', 'kopi', true]);
+    expect(queryKeys.transactions.infinite('user-1', { periodId: 'p1', ascending: true })).toEqual([
       'transactions',
       'infinite',
+      'user-1',
       'p1',
       null,
       null,
       '',
       true,
     ]);
-    expect(queryKeys.transactions.detail('t1')).toEqual(['transactions', 'detail', 't1']);
+    expect(queryKeys.transactions.detail('user-1', 't1')).toEqual([
+      'transactions',
+      'detail',
+      'user-1',
+      't1',
+    ]);
+    expect(queryKeys.summary.detail('user-1', 'p1')).toEqual(['summary', 'user-1', 'p1']);
   });
 });

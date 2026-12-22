@@ -10,6 +10,10 @@ export interface StoredTokens {
   refreshToken: string;
 }
 
+const SECURE_STORE_OPTIONS = {
+  keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+};
+
 let cachedTokens: StoredTokens | null | undefined;
 let loadPromise: Promise<StoredTokens | null> | null = null;
 
@@ -53,8 +57,8 @@ const readStoredTokens = async (): Promise<StoredTokens | null> => {
   const tokens = { accessToken, refreshToken };
   if (secure) {
     await Promise.all([
-      SecureStore.setItemAsync(ACCESS_TOKEN_KEY, accessToken),
-      SecureStore.setItemAsync(REFRESH_TOKEN_KEY, refreshToken),
+      SecureStore.setItemAsync(ACCESS_TOKEN_KEY, accessToken, SECURE_STORE_OPTIONS),
+      SecureStore.setItemAsync(REFRESH_TOKEN_KEY, refreshToken, SECURE_STORE_OPTIONS),
     ]);
     await clearLegacyTokens();
   }
@@ -86,8 +90,8 @@ const setTokens = async (tokens: StoredTokens): Promise<void> => {
   }
   if (await isSecureStoreAvailable()) {
     await Promise.all([
-      SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken),
-      SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken),
+      SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken, SECURE_STORE_OPTIONS),
+      SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken, SECURE_STORE_OPTIONS),
     ]);
     await clearLegacyTokens();
   } else {
