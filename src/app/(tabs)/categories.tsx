@@ -69,8 +69,7 @@ const CategoriesScreen = () => {
     if (!confirmed) return;
     try {
       await deleteCategory.mutateAsync(category.id);
-    } catch {
-    }
+    } catch {}
   };
 
   const openCreatePeriod = () => {
@@ -91,8 +90,7 @@ const CategoriesScreen = () => {
     if (!confirmed) return;
     try {
       await deletePeriod.mutateAsync(period.id);
-    } catch {
-    }
+    } catch {}
   };
 
   const handleRefresh = () => {
@@ -122,7 +120,7 @@ const CategoriesScreen = () => {
       );
     }
     return (
-      <Card className="mx-5 px-4">
+      <View className="mx-5">
         {categories.map((category) => (
           <CategoryItem
             key={category.id}
@@ -131,7 +129,7 @@ const CategoriesScreen = () => {
             onDelete={() => void removeCategory(category)}
           />
         ))}
-      </Card>
+      </View>
     );
   };
 
@@ -139,10 +137,7 @@ const CategoriesScreen = () => {
     if (periodsQuery.isLoading) return <ListSkeleton rows={3} />;
     if (periodsQuery.isError) {
       return (
-        <ErrorState
-          message="Gagal memuat periode."
-          onRetry={() => void periodsQuery.refetch()}
-        />
+        <ErrorState message="Gagal memuat periode." onRetry={() => void periodsQuery.refetch()} />
       );
     }
     if (periods.length === 0) {
@@ -157,7 +152,7 @@ const CategoriesScreen = () => {
       );
     }
     return (
-      <Card className="mx-5 px-4">
+      <View className="mx-5">
         {periods.map((period) => (
           <PeriodItem
             key={period.id}
@@ -166,28 +161,28 @@ const CategoriesScreen = () => {
             onDelete={() => void removePeriod(period)}
           />
         ))}
-      </Card>
+      </View>
     );
   };
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+    <View className="flex-1 bg-brand-500 dark:bg-slate-950">
       <AppHeader title="Kelola Data" subtitle="Kategori & periode transaksi" />
 
-      <View className="px-5">
-        <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
-      </View>
-
       <ScreenScroll
-        contentClassName="pt-4"
+        className="-mt-6 overflow-hidden rounded-t-[2rem]"
+        contentClassName="pt-10"
         refreshing={categoriesQuery.isRefetching || periodsQuery.isRefetching}
         onRefresh={handleRefresh}
       >
+        <View className="px-5 pb-4">
+          <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
+        </View>
         {tab === 'categories' ? renderCategories() : renderPeriods()}
 
-        <View className="mx-5 mt-6 flex-row items-start gap-2 rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <Ionicons name="information-circle-outline" size={16} color="#94A3B8" />
-          <Text className="flex-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <View className="mx-5 mt-6 flex-row items-start gap-2 rounded-2xl bg-brand-50 p-3.5 dark:bg-slate-900">
+          <Ionicons name="information-circle-outline" size={16} color="#64748B" />
+          <Text className="flex-1 text-xs leading-5 text-brand-500/70 dark:text-slate-400">
             {tab === 'categories'
               ? 'Kategori bawaan sistem hanya bisa diubah namanya. Kategori milik Anda bisa dihapus selama belum dipakai transaksi.'
               : 'Urutan periode menentukan posisi pada pilihan transaksi dan dashboard.'}

@@ -15,7 +15,7 @@ export const CategoryItem = ({ category, onEdit, onDelete }: CategoryItemProps) 
   const accent = isIncome ? '#16A34A' : category.color;
 
   return (
-    <View className="flex-row items-center gap-3 py-3">
+    <View className="flex-row items-center gap-3 border-b border-brand-100 py-3 dark:border-slate-800">
       <View
         className="h-11 w-11 items-center justify-center rounded-2xl"
         style={{ backgroundColor: hexToRgba(accent, 0.14) }}
@@ -25,23 +25,16 @@ export const CategoryItem = ({ category, onEdit, onDelete }: CategoryItemProps) 
         </Text>
       </View>
 
-      <Pressable
-        accessibilityRole="button"
-        onPress={onEdit}
-        className="flex-1 active:opacity-70"
-      >
-        <View className="flex-row items-center gap-2">
-          <Text
-            numberOfLines={1}
-            className="text-[15px] font-semibold text-slate-900 dark:text-slate-100"
-          >
-            {category.name}
+      <Pressable accessibilityRole="button" onPress={onEdit} className="flex-1 active:opacity-70">
+        <Text numberOfLines={1} className="text-[15px] font-bold text-brand-500 dark:text-brand-50">
+          {category.name}
+        </Text>
+        <View className="mt-1 flex-row items-center gap-2">
+          <Text className="text-xs text-slate-500 dark:text-slate-400">
+            {isIncome ? 'Pemasukan' : 'Pengeluaran'}
           </Text>
           {category.isSystem ? <Badge label="Bawaan" tone="neutral" /> : null}
         </View>
-        <Text className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-          {isIncome ? 'Pemasukan' : 'Pengeluaran'}
-        </Text>
       </Pressable>
 
       <Pressable
@@ -49,7 +42,7 @@ export const CategoryItem = ({ category, onEdit, onDelete }: CategoryItemProps) 
         accessibilityLabel={`Edit ${category.name}`}
         onPress={onEdit}
         hitSlop={6}
-        className="h-9 w-9 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800"
+        className="h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-slate-800"
       >
         <Ionicons name="pencil" size={15} color="#475569" />
       </Pressable>
