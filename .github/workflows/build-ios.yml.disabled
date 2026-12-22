@@ -117,7 +117,7 @@
               -exportPath "$RUNNER_TEMP/export" \
               -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
 
-            mv "$RUNNER_TEMP/export/"*.ipa "$GITHUB_WORKSPACE/dist/arusaku-${GITHUB_REF_NAME}.ipa"
+            mv "$RUNNER_TEMP/export/"*.ipa "$GITHUB_WORKSPACE/dist/toufins-${GITHUB_REF_NAME}.ipa"
           else
             echo "IOS_CERTIFICATE_BASE64 kosong -> membuat unsigned IPA"
             xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphoneos \
@@ -126,7 +126,7 @@
 
             mkdir -p "$RUNNER_TEMP/export/Payload"
             cp -R "$RUNNER_TEMP/App.xcarchive/Products/Applications/"*.app "$RUNNER_TEMP/export/Payload/"
-            (cd "$RUNNER_TEMP/export" && zip -qr "$GITHUB_WORKSPACE/dist/arusaku-${GITHUB_REF_NAME}-unsigned.ipa" Payload)
+            (cd "$RUNNER_TEMP/export" && zip -qr "$GITHUB_WORKSPACE/dist/toufins-${GITHUB_REF_NAME}-unsigned.ipa" Payload)
           fi
 
           ls -lh "$GITHUB_WORKSPACE/dist"

@@ -28,7 +28,7 @@ jobs:
             exit 0
           fi
 
-          LANDING_URL="https://arusaku.toufulabs.web.id/#unduh"
+          LANDING_URL="https://toufins.toufulabs.web.id/#unduh"
           LOGO_URL="https://raw.githubusercontent.com/${REPO}/${TAG}/assets/images/logo.png"
           NOTES_FILE="docs/release-notes/${TAG}.md"
           NOTES=""
@@ -37,7 +37,7 @@ jobs:
           fi
 
           HAS_APK=false
-          if [ -f "dist/arusaku-${TAG}.apk" ]; then HAS_APK=true; fi
+          if [ -f "dist/toufins-${TAG}.apk" ]; then HAS_APK=true; fi
 
           PAYLOAD=$(jq -n \
             --arg tag "$TAG" \
@@ -51,18 +51,18 @@ jobs:
             {
               content: "@everyone",
               allowed_mentions: { parse: ["everyone"] },
-              username: "Arusaku",
+              username: "Toufins",
               avatar_url: $logo,
               embeds: [{
                 author: { name: "RILIS BARU", url: $landing },
-                title: ("Arusaku " + $tag),
+                title: ("Toufins " + $tag),
                 url: $landing,
                 description: (
                   "**Rilis " + $tag + " sudah dipublikasikan untuk Android.**\n" +
-                  "> Unduh APK terbaru melalui situs resmi Arusaku.\n\n" +
-                  ("**[ Unduh di Arusaku ](" + $landing + ")**")
+                  "> Unduh APK terbaru melalui situs resmi Toufins.\n\n" +
+                  ("**[ Unduh di Toufins ](" + $landing + ")**")
                 ),
-                color: 1096065,
+                color: 16747062,
                 fields: [
                   { name: "VERSI", value: ("`" + $tag + "`"), inline: true },
                   (if $hasApk then { name: "ANDROID", value: "`APK`", inline: true } else empty end),
@@ -73,7 +73,7 @@ jobs:
                   } else empty end)
                 ],
                 thumbnail: { url: $logo },
-                footer: { text: ("Arusaku · " + $repo), icon_url: $logo },
+                footer: { text: ("Toufins · " + $repo), icon_url: $logo },
                 timestamp: $ts
               }]
             }')
