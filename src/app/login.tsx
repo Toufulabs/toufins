@@ -1,11 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { Image, ScrollView, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import logoDark from '@/assets/images/logo.png';
-import logoLight from '@/assets/images/Toufins-Logo.png';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, useSignIn } from '@/hooks/use-auth';
 import { useIsDarkMode } from '@/hooks/use-theme';
@@ -21,49 +19,70 @@ const LoginScreen = () => {
   const signIn = useSignIn();
   const user = useCurrentUser();
   const isDark = useIsDarkMode();
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     if (user) router.replace('/dashboard');
   }, [user, router]);
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-950">
-      <LinearGradient
-        colors={isDark ? ['#172B4D', '#0B1120', '#0B1120'] : ['#EAF2F8', '#F8F9FB', '#F8F9FB']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 0.4, y: 1 }}
-        style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
-      />
-      <SafeAreaView className="flex-1">
-        <ScrollView
-          contentContainerClassName="flex-grow justify-center px-7 py-10"
-          showsVerticalScrollIndicator={false}
+    <View className="flex-1 bg-white dark:bg-slate-950">
+      <ScrollView
+        contentContainerClassName="flex-grow"
+        bounces={false}
+        showsVerticalScrollIndicator={false}
+      >
+        <View
+          className="relative overflow-hidden bg-brand-500 px-7 pb-20 dark:bg-brand-600"
+          style={{ paddingTop: insets.top + 40 }}
         >
-          <View className="items-center">
-            <Image
-              source={isDark ? logoDark : logoLight}
-              style={{ width: 144, height: 144 }}
-              resizeMode="contain"
-            />
-            <Text className="mt-4 text-center text-sm leading-6 text-slate-600 dark:text-slate-300">
-              Catat, atur, dan pantau keuangan bulananmu dengan mudah dan rapi.
+          <View
+            pointerEvents="none"
+            className="absolute -top-12 -right-14 h-56 w-56 rounded-full bg-accent"
+          />
+          <View
+            pointerEvents="none"
+            className="absolute top-28 -left-16 h-44 w-44 rounded-full bg-brand-50/10"
+          />
+          <View
+            pointerEvents="none"
+            className="absolute top-14 right-10 h-20 w-20 rotate-12 rounded-[1.5rem] bg-accent/80"
+          />
+          <View className="relative">
+            <View className="h-24 w-24 items-center justify-center rounded-[1.75rem] border border-white/15 bg-white/10">
+              <Image source={logoDark} style={{ width: 76, height: 76 }} resizeMode="contain" />
+            </View>
+            <Text className="mt-5 text-[38px] font-extrabold tracking-tight text-white">
+              toufins<Text className="text-accent">.</Text>
+            </Text>
+            <Text className="mt-1 text-sm font-semibold text-brand-50/85">
+              Keuangan rapi, hidup lebih tenang.
             </Text>
           </View>
+        </View>
 
-          <View className="mt-9 gap-3">
+        <View className="-mt-8 flex-1 rounded-t-[2rem] bg-white px-6 pt-7 pb-12 dark:bg-slate-950">
+          <Text className="text-[26px] leading-[1.15] font-extrabold tracking-tight text-brand-500 dark:text-brand-50">
+            Kelola uang bulanan, tanpa ribet.
+          </Text>
+          <Text className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+            Catat, atur, dan pantau keuangan bulananmu dengan mudah dan rapi.
+          </Text>
+
+          <View className="mt-7 gap-4">
             {FEATURES.map((feature) => (
               <View key={feature.label} className="flex-row items-center gap-3">
-                <View className="h-9 w-9 items-center justify-center rounded-xl bg-white dark:bg-slate-900">
-                  <Ionicons name={feature.icon} size={17} color={isDark ? '#FF8A36' : '#172B4D'} />
+                <View className="h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 dark:bg-slate-900">
+                  <Ionicons name={feature.icon} size={19} color={isDark ? '#FF8A36' : '#172B4D'} />
                 </View>
-                <Text className="flex-1 text-sm text-slate-700 dark:text-slate-300">
+                <Text className="flex-1 text-sm leading-5 font-semibold text-brand-500 dark:text-brand-50">
                   {feature.label}
                 </Text>
               </View>
             ))}
           </View>
 
-          <View className="mt-10 gap-3">
+          <View className="mt-8 gap-3">
             <Button
               label={signIn.isPending ? 'Sedang masuk...' : 'Masuk dengan Google'}
               onPress={() => signIn.mutate()}
@@ -75,8 +94,12 @@ const LoginScreen = () => {
               }
             />
           </View>
-        </ScrollView>
-      </SafeAreaView>
+
+          <Text className="mt-5 text-center text-xs font-medium text-slate-500 dark:text-slate-400">
+            Dikembangkan oleh Komunitas Toufulabs
+          </Text>
+        </View>
+      </ScrollView>
     </View>
   );
 };
