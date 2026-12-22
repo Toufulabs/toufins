@@ -15,7 +15,7 @@ export const usePreferencesStore = create<PreferencesState>()(
       setThemeMode: (themeMode) => set({ themeMode }),
     }),
     {
-      name: 'arusaku.preferences',
+      name: 'toufins.preferences',
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ themeMode: state.themeMode }),
     },

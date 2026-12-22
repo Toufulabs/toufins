@@ -1,6 +1,6 @@
 {
-  "name": "arusaku-rn",
-  "version": "1.6.17",
+  "name": "toufins-rn",
+  "version": "1.6.18",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",

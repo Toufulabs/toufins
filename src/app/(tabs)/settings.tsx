@@ -65,7 +65,7 @@ const SettingsScreen = () => {
                 numberOfLines={1}
                 className="text-base font-bold text-slate-900 dark:text-slate-100"
               >
-                {user?.displayName ?? 'Pengguna Arusaku'}
+                {user?.displayName ?? 'Pengguna Toufins'}
               </Text>
               <Text numberOfLines={1} className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                 {user?.email && user.email.length > 0 ? user.email : 'Belum masuk dengan Google'}

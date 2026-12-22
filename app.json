@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "Arusaku",
-    "slug": "arusaku-rn",
-    "version": "1.6.17",
+    "name": "Toufins",
+    "slug": "toufins-rn",
+    "version": "1.6.18",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "arusakurn",
+    "scheme": "toufinsrn",
     "userInterfaceStyle": "automatic",
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0A281E",
+        "backgroundColor": "#0A265F",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.arusaku.app"
+      "package": "com.toufins.app"
     },
     "ios": {
-      "bundleIdentifier": "com.arusaku.app",
+      "bundleIdentifier": "com.toufins.app",
       "supportsTablet": false
     },
     "web": {
@@ -29,7 +29,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0A281E",
+          "backgroundColor": "#0A265F",
           "image": "./assets/images/logo.png",
           "imageWidth": 160
         }

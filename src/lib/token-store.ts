@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const ACCESS_TOKEN_KEY = 'arusaku.accessToken';
-const REFRESH_TOKEN_KEY = 'arusaku.refreshToken';
+const ACCESS_TOKEN_KEY = 'toufins.accessToken';
+const REFRESH_TOKEN_KEY = 'toufins.refreshToken';
 
 export interface StoredTokens {
   accessToken: string;

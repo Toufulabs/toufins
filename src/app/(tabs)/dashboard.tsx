@@ -81,7 +81,7 @@ const DashboardScreen = () => {
     return (
       <View className="flex-1 bg-slate-50 dark:bg-slate-950">
         <AppHeader
-          title="Arusaku"
+          title="Toufins"
           subtitle="Ringkasan keuangan bulanan"
           right={<HeaderAvatar user={user} />}
         />
@@ -111,7 +111,7 @@ const DashboardScreen = () => {
     return (
       <View className="flex-1 bg-slate-50 dark:bg-slate-950">
         <AppHeader
-          title="Arusaku"
+          title="Toufins"
           subtitle="Ringkasan keuangan bulanan"
           right={<HeaderAvatar user={user} />}
         />

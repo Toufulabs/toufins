@@ -14,7 +14,7 @@ export const useUpdateStore = create<UpdateState>()(
       dismiss: (dismissedVersion) => set({ dismissedVersion }),
     }),
     {
-      name: 'arusaku.update',
+      name: 'toufins.update',
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({ dismissedVersion: state.dismissedVersion }),
     },

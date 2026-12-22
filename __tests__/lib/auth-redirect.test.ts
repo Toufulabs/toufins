@@ -9,7 +9,7 @@ jest.mock('expo-constants', () => ({
 }));
 
 jest.mock('expo-linking', () => ({
-  createURL: jest.fn(() => 'arusakurn://auth/callback'),
+  createURL: jest.fn(() => 'toufinsrn://auth/callback'),
 }));
 
 const constants = Constants as unknown as {
@@ -36,13 +36,13 @@ describe('getOAuthCallbackUrl', () => {
   });
 
   it('memakai Linking.createURL di production', () => {
-    expect(getOAuthCallbackUrl()).toBe('arusakurn://auth/callback');
+    expect(getOAuthCallbackUrl()).toBe('toufinsrn://auth/callback');
     expect(Linking.createURL).toHaveBeenCalledWith('auth/callback');
   });
 
   it('memakai Linking.createURL bila Expo Go tanpa host', () => {
     constants.expoGoConfig = {};
     constants.expoConfig = null;
-    expect(getOAuthCallbackUrl()).toBe('arusakurn://auth/callback');
+    expect(getOAuthCallbackUrl()).toBe('toufinsrn://auth/callback');
   });
 });
