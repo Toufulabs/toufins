@@ -53,7 +53,7 @@ export const RecentTransactions = ({
           key={transaction.id}
           transaction={transaction}
           category={transaction.categoryId ? categoryById.get(transaction.categoryId) : undefined}
-          onPress={() => onPressTransaction(transaction)}
+          onPress={onPressTransaction}
         />
       ))}
 

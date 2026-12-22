@@ -18,4 +18,10 @@ describe('tokenStore', () => {
     expect(await tokenStore.getAccessToken()).toBeNull();
     expect(await tokenStore.getRefreshToken()).toBeNull();
   });
+
+  it('menolak token kosong', async () => {
+    await expect(
+      tokenStore.setTokens({ accessToken: '', refreshToken: 'refresh-1' }),
+    ).rejects.toThrow('Token tidak valid.');
+  });
 });

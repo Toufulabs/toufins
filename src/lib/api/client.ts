@@ -32,21 +32,29 @@ const parseErrorPayload = async (response: Response): Promise<ApiErrorPayload> =
   }
 };
 
-const refreshAccessToken = async (): Promise<string | null> => {
+let refreshPromise: Promise<string | null> | null = null;
+
+const performRefresh = async (): Promise<string | null> => {
   const refreshToken = await tokenStore.getRefreshToken();
   if (!refreshToken) return null;
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), AppConfig.requestTimeoutMs);
   try {
     const response = await fetch(buildUrl('/api/v1/auth/refresh'), {
       method: 'POST',
       headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken }),
+      signal: controller.signal,
     });
     if (!response.ok) {
-      await tokenStore.clear();
+      if (response.status === 400 || response.status === 401 || response.status === 403) {
+        await tokenStore.clear();
+      }
       return null;
     }
-    const data = (await response.json()) as TokenResponse;
+    const data = (await response.json()) as Partial<TokenResponse>;
+    if (!data.accessToken || !data.refreshToken) return null;
     await tokenStore.setTokens({
       accessToken: data.accessToken,
       refreshToken: data.refreshToken,
@@ -54,7 +62,16 @@ const refreshAccessToken = async (): Promise<string | null> => {
     return data.accessToken;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timeout);
   }
+};
+
+const refreshAccessToken = (): Promise<string | null> => {
+  refreshPromise ??= performRefresh().finally(() => {
+    refreshPromise = null;
+  });
+  return refreshPromise;
 };
 
 const request = async <T>(path: string, options: ApiRequestOptions = {}): Promise<T> => {
@@ -70,7 +87,9 @@ const request = async <T>(path: string, options: ApiRequestOptions = {}): Promis
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  signal?.addEventListener('abort', () => controller.abort());
+  const abortFromSignal = () => controller.abort();
+  if (signal?.aborted) controller.abort();
+  else signal?.addEventListener('abort', abortFromSignal, { once: true });
 
   const requestHeaders: Record<string, string> = {
     Accept: 'application/json',
@@ -118,6 +137,7 @@ const request = async <T>(path: string, options: ApiRequestOptions = {}): Promis
     throw new ApiError(NETWORK_ERROR_MESSAGE, 0, 'network');
   } finally {
     clearTimeout(timeout);
+    signal?.removeEventListener('abort', abortFromSignal);
   }
 };
 
