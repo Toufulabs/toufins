@@ -26,7 +26,7 @@ export const readableTextColor = (hex: string): string => {
   const green = Number.parseInt(normalized.slice(2, 4), 16) / 255;
   const blue = Number.parseInt(normalized.slice(4, 6), 16) / 255;
   const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-  return luminance > 0.6 ? '#0F172A' : '#FFFFFF';
+  return luminance > 0.6 ? '#172B4D' : '#FFFFFF';
 };
 
 export const autoColorFor = (name: string): string => {

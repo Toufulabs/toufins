@@ -73,7 +73,7 @@ export const AppTabBar = ({ state, navigateToTab, insets }: BottomTabBarProps) =
             <Ionicons
               name={isFocused ? meta.activeIcon : meta.icon}
               size={18}
-              color={isFocused ? '#059669' : '#94A3B8'}
+              color={isFocused ? '#172B4D' : '#94A3B8'}
             />
             <Text
               className={`text-[10px] ${

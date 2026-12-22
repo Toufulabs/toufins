@@ -61,7 +61,7 @@ export const RecentTransactions = ({
         >
           Lihat semua transaksi
         </Text>
-        <Ionicons name="arrow-forward" size={14} color="#059669" />
+        <Ionicons name="arrow-forward" size={14} color="#172B4D" />
       </View>
     </Card>
   );

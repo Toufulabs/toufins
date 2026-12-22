@@ -53,7 +53,7 @@ export const OptionSheet = ({
             </Text>
             {isSelected ? (
               <View>
-                <Ionicons name="checkmark-circle" size={20} color="#10B981" />
+                <Ionicons name="checkmark-circle" size={20} color="#172B4D" />
               </View>
             ) : null}
           </Pressable>

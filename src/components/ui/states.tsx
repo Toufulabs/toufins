@@ -9,7 +9,7 @@ interface LoadingStateProps {
 
 export const LoadingState = ({ message = 'Memuat data...' }: LoadingStateProps) => (
   <View className="flex-1 items-center justify-center gap-3 py-16">
-    <ActivityIndicator size="large" color="#10B981" />
+    <ActivityIndicator size="large" color="#172B4D" />
     <Text className="text-sm text-slate-500 dark:text-slate-400">{message}</Text>
   </View>
 );

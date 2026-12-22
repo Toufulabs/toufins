@@ -19,7 +19,7 @@ export const FilterChip = ({ label, icon, isActive = false, onPress }: FilterChi
     }`}
   >
     {icon ? (
-      <Ionicons name={icon} size={12} color={isActive ? '#059669' : '#94A3B8'} />
+      <Ionicons name={icon} size={12} color={isActive ? '#172B4D' : '#94A3B8'} />
     ) : null}
     <Text
       className={`text-[13px] font-medium ${
@@ -29,7 +29,7 @@ export const FilterChip = ({ label, icon, isActive = false, onPress }: FilterChi
       {label}
     </Text>
     <View>
-      <Ionicons name="chevron-down" size={12} color={isActive ? '#059669' : '#94A3B8'} />
+      <Ionicons name="chevron-down" size={12} color={isActive ? '#172B4D' : '#94A3B8'} />
     </View>
   </Pressable>
 );

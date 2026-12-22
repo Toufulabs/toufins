@@ -42,10 +42,10 @@ export const Fab = ({ onPress, label, icon = 'add', accessibilityLabel }: FabPro
         accessibilityLabel={accessibilityLabel}
         onPress={onPress}
         style={CardShadow}
-        className="flex-row items-center gap-2 rounded-full bg-brand-500 px-5 py-3.5 active:bg-brand-600"
+        className="flex-row items-center gap-2 rounded-full bg-accent active:bg-accent-600 px-5 py-3.5"
       >
-        <Ionicons name={icon} size={20} color="#FFFFFF" />
-        {label ? <Text className="text-sm font-semibold text-white">{label}</Text> : null}
+        <Ionicons name={icon} size={20} color="#172B4D" />
+        {label ? <Text className="text-sm font-semibold text-brand-900">{label}</Text> : null}
       </Pressable>
     </Animated.View>
   );

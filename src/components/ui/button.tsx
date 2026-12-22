@@ -73,7 +73,7 @@ export const Button = ({
       {isLoading ? (
         <ActivityIndicator
           size="small"
-          color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#10B981'}
+          color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#172B4D'}
         />
       ) : (
         icon

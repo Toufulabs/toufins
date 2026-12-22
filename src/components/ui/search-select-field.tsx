@@ -104,7 +104,7 @@ export const SearchSelectField = ({
                       {option.label}
                     </Text>
                     {isSelected ? (
-                      <Ionicons name="checkmark-circle" size={20} color="#10B981" />
+                      <Ionicons name="checkmark-circle" size={20} color="#172B4D" />
                     ) : null}
                   </Pressable>
                 );

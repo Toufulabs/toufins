@@ -34,7 +34,7 @@ export const ScreenScroll = ({
     keyboardShouldPersistTaps="handled"
     refreshControl={
       onRefresh ? (
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10B981" />
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#172B4D" />
       ) : undefined
     }
   >

@@ -4,7 +4,8 @@ import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { Image, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import logo from '@/assets/images/logo.png';
+import logoDark from '@/assets/images/logo.png';
+import logoLight from '@/assets/images/Toufins-Logo.png';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, useSignIn } from '@/hooks/use-auth';
 import { useIsDarkMode } from '@/hooks/use-theme';
@@ -28,7 +29,7 @@ const LoginScreen = () => {
   return (
     <View className="flex-1 bg-slate-50 dark:bg-slate-950">
       <LinearGradient
-        colors={isDark ? ['#064E3B', '#0B1120', '#0B1120'] : ['#D1FAE5', '#ECFDF5', '#F8FAFC']}
+        colors={isDark ? ['#172B4D', '#0B1120', '#0B1120'] : ['#EAF2F8', '#F8F9FB', '#F8F9FB']}
         start={{ x: 0, y: 0 }}
         end={{ x: 0.4, y: 1 }}
         style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
@@ -39,7 +40,7 @@ const LoginScreen = () => {
           showsVerticalScrollIndicator={false}
         >
           <View className="items-center">
-            <Image source={logo} style={{ width: 144, height: 144 }} resizeMode="contain" />
+            <Image source={isDark ? logoDark : logoLight} style={{ width: 144, height: 144 }} resizeMode="contain" />
             <Text className="mt-4 text-center text-sm leading-6 text-slate-600 dark:text-slate-300">
               Catat, atur, dan pantau keuangan bulananmu dengan mudah dan rapi.
             </Text>
@@ -49,7 +50,7 @@ const LoginScreen = () => {
             {FEATURES.map((feature) => (
               <View key={feature.label} className="flex-row items-center gap-3">
                 <View className="h-9 w-9 items-center justify-center rounded-xl bg-white dark:bg-slate-900">
-                  <Ionicons name={feature.icon} size={17} color="#059669" />
+                  <Ionicons name={feature.icon} size={17} color="#172B4D" />
                 </View>
                 <Text className="flex-1 text-sm text-slate-700 dark:text-slate-300">
                   {feature.label}

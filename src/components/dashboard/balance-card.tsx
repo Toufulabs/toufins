@@ -44,7 +44,7 @@ export const BalanceCard = ({
   return (
     <View className="mx-5 overflow-hidden rounded-4xl">
       <LinearGradient
-        colors={isNegative ? ['#B91C1C', '#7F1D1D'] : ['#059669', '#064E3B']}
+        colors={isNegative ? ['#B91C1C', '#7F1D1D'] : ['#172B4D', '#0A265F']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={{ paddingHorizontal: 24, paddingTop: 20, paddingBottom: 24 }}
@@ -58,7 +58,7 @@ export const BalanceCard = ({
           pointerEvents="none"
         />
 
-        <Text className="text-xs font-semibold uppercase tracking-wider text-emerald-50">
+        <Text className="text-xs font-semibold uppercase tracking-wider text-brand-50">
           Sisa Saldo {periodName ? `· ${periodName}` : ''}
         </Text>
         <Text className="mt-2 text-3xl font-extrabold tracking-tight text-white">

@@ -4,8 +4,8 @@ import { autoColorFor, hexToRgba, readableTextColor } from '@/lib/utils/color';
 
 describe('hexToRgba', () => {
   it('mengubah hex 6 digit', () => {
-    expect(hexToRgba('#10B981', 0.5)).toBe('rgba(16, 185, 129, 0.5)');
-    expect(hexToRgba('10B981')).toBe('rgba(16, 185, 129, 1)');
+    expect(hexToRgba('#FF8A36', 0.5)).toBe('rgba(255, 138, 54, 0.5)');
+    expect(hexToRgba('FF8A36')).toBe('rgba(255, 138, 54, 1)');
   });
 
   it('mengubah hex 3 digit', () => {
@@ -13,7 +13,7 @@ describe('hexToRgba', () => {
   });
 
   it('membuang dua digit pertama pada hex 8 digit', () => {
-    expect(hexToRgba('#FF10B981')).toBe('rgba(16, 185, 129, 1)');
+    expect(hexToRgba('#FFFF8A36')).toBe('rgba(255, 138, 54, 1)');
   });
 
   it('melempar warna default untuk hex tidak valid', () => {
@@ -24,17 +24,17 @@ describe('hexToRgba', () => {
 
 describe('readableTextColor', () => {
   it('memilih teks gelap untuk warna terang', () => {
-    expect(readableTextColor('#FFFFFF')).toBe('#0F172A');
-    expect(readableTextColor('#FBC338')).toBe('#0F172A');
+    expect(readableTextColor('#FFFFFF')).toBe('#172B4D');
+    expect(readableTextColor('#FBC338')).toBe('#172B4D');
   });
 
   it('memilih teks putih untuk warna gelap', () => {
-    expect(readableTextColor('#0F172A')).toBe('#FFFFFF');
-    expect(readableTextColor('#10B981')).toBe('#FFFFFF');
+    expect(readableTextColor('#172B4D')).toBe('#FFFFFF');
+    expect(readableTextColor('#0A265F')).toBe('#FFFFFF');
   });
 
   it('menangani hex 8 digit dan tidak valid', () => {
-    expect(readableTextColor('#FF0F172A')).toBe('#FFFFFF');
+    expect(readableTextColor('#FF172B4D')).toBe('#FFFFFF');
     expect(readableTextColor('xyz')).toBe('#FFFFFF');
   });
 });
