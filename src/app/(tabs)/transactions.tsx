@@ -9,7 +9,6 @@ import { IconButton } from '@/components/ui/button';
 import { Fab } from '@/components/ui/fab';
 import { FilterChip } from '@/components/ui/filter-chip';
 import { OptionSheet } from '@/components/ui/option-sheet';
-import { Screen } from '@/components/ui/screen';
 import { EmptyState, ErrorState } from '@/components/ui/states';
 import { TextField } from '@/components/ui/text-field';
 import { useCategories } from '@/hooks/use-categories';
@@ -58,7 +57,8 @@ const TransactionsScreen = () => {
   const categoryById = new Map(categories.map((category) => [category.id, category]));
 
   const totalAmount = transactions.reduce(
-    (sum, transaction) => sum + (transaction.type === 'income' ? transaction.amount : -transaction.amount),
+    (sum, transaction) =>
+      sum + (transaction.type === 'income' ? transaction.amount : -transaction.amount),
     0,
   );
 
@@ -71,7 +71,7 @@ const TransactionsScreen = () => {
     router.push({ pathname: '/transaction/[id]', params: { id: transaction.id } });
 
   return (
-    <Screen>
+    <View className="flex-1 bg-brand-500 dark:bg-slate-950">
       <AppHeader
         title="Transaksi"
         subtitle={
@@ -83,103 +83,107 @@ const TransactionsScreen = () => {
           <IconButton
             accessibilityLabel="Urutkan tanggal"
             onPress={() => setAscending((previous) => !previous)}
-            icon={<Ionicons name={ascending ? 'arrow-up' : 'arrow-down'} size={18} color="#64748B" />}
+            icon={
+              <Ionicons name={ascending ? 'arrow-up' : 'arrow-down'} size={19} color="#FFFFFF" />
+            }
           />
         }
       />
 
-      <View className="px-5">
-        <TextField
-          value={search}
-          onChangeText={setSearch}
-          placeholder="Cari deskripsi transaksi..."
-          leftAdornment={<Ionicons name="search" size={16} color="#94A3B8" />}
-          rightAdornment={
-            search.length > 0 ? (
-              <Pressable accessibilityLabel="Bersihkan pencarian" onPress={() => setSearch('')}>
-                <Ionicons name="close-circle" size={16} color="#94A3B8" />
-              </Pressable>
-            ) : null
-          }
-        />
-      </View>
-
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        className="mt-3 flex-grow-0"
-        contentContainerClassName="flex-row items-center gap-2 px-5"
-      >
-        <FilterChip
-          icon="calendar-outline"
-          label={periodLabel}
-          isActive={Boolean(periodId)}
-          onPress={() => setActiveSheet('period')}
-        />
-        <FilterChip
-          icon="pricetag-outline"
-          label={categoryLabel}
-          isActive={Boolean(categoryId)}
-          onPress={() => setActiveSheet('category')}
-        />
-        <FilterChip
-          icon="swap-vertical"
-          label={typeLabel}
-          isActive={Boolean(type)}
-          onPress={() => setActiveSheet('type')}
-        />
-      </ScrollView>
-
-      <View className="mt-2 flex-1">
-        {transactionsQuery.isLoading ? (
-          <View className="px-5 pt-2">
-            <TransactionListSkeleton count={7} />
-          </View>
-        ) : transactionsQuery.isError ? (
-          <ErrorState
-            message="Gagal memuat transaksi. Periksa koneksi internet Anda."
-            onRetry={() => void transactionsQuery.refetch()}
-          />
-        ) : (
-          <FlatList
-            testID="transactions-list"
-            data={transactions}
-            keyExtractor={(item) => item.id}
-            contentContainerClassName="px-5 pb-48 pt-2"
-            ItemSeparatorComponent={() => (
-              <View className="h-px bg-slate-100 dark:bg-slate-800" />
-            )}
-            ListEmptyComponent={
-              <EmptyState
-                icon="receipt-outline"
-                title="Belum ada transaksi"
-                description="Ubah filter atau tambahkan transaksi baru."
-              />
+      <View className="-mt-6 flex-1 overflow-hidden rounded-t-[2rem] bg-white dark:bg-slate-950">
+        <View className="px-5 pt-10">
+          <TextField
+            value={search}
+            onChangeText={setSearch}
+            placeholder="Cari deskripsi transaksi..."
+            leftAdornment={<Ionicons name="search" size={16} color="#94A3B8" />}
+            rightAdornment={
+              search.length > 0 ? (
+                <Pressable accessibilityLabel="Bersihkan pencarian" onPress={() => setSearch('')}>
+                  <Ionicons name="close-circle" size={16} color="#94A3B8" />
+                </Pressable>
+              ) : null
             }
-            renderItem={({ item }) => (
-              <TransactionItem
-                transaction={item}
-                category={item.categoryId ? categoryById.get(item.categoryId) : undefined}
-                onPress={() => openTransaction(item)}
-              />
-            )}
-            onRefresh={() => void transactionsQuery.refetch()}
-            refreshing={transactionsQuery.isRefetching}
-            onEndReached={() => {
-              if (transactionsQuery.hasNextPage && !transactionsQuery.isFetchingNextPage) {
-                void transactionsQuery.fetchNextPage();
+          />
+        </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          className="mt-3 flex-grow-0"
+          contentContainerClassName="flex-row items-center gap-2 px-5"
+        >
+          <FilterChip
+            icon="calendar-outline"
+            label={periodLabel}
+            isActive={Boolean(periodId)}
+            onPress={() => setActiveSheet('period')}
+          />
+          <FilterChip
+            icon="pricetag-outline"
+            label={categoryLabel}
+            isActive={Boolean(categoryId)}
+            onPress={() => setActiveSheet('category')}
+          />
+          <FilterChip
+            icon="swap-vertical"
+            label={typeLabel}
+            isActive={Boolean(type)}
+            onPress={() => setActiveSheet('type')}
+          />
+        </ScrollView>
+
+        <View className="mt-2 flex-1">
+          {transactionsQuery.isLoading ? (
+            <View className="px-5 pt-2">
+              <TransactionListSkeleton count={7} />
+            </View>
+          ) : transactionsQuery.isError ? (
+            <ErrorState
+              message="Gagal memuat transaksi. Periksa koneksi internet Anda."
+              onRetry={() => void transactionsQuery.refetch()}
+            />
+          ) : (
+            <FlatList
+              testID="transactions-list"
+              data={transactions}
+              keyExtractor={(item) => item.id}
+              contentContainerClassName="px-5 pb-48 pt-2"
+              ItemSeparatorComponent={() => (
+                <View className="h-px bg-brand-100 dark:bg-slate-800" />
+              )}
+              ListEmptyComponent={
+                <EmptyState
+                  icon="receipt-outline"
+                  title="Belum ada transaksi"
+                  description="Ubah filter atau tambahkan transaksi baru."
+                />
               }
-            }}
-            onEndReachedThreshold={0.5}
-            ListFooterComponent={
-              transactionsQuery.isFetchingNextPage ? (
-                <View className="pt-2">
-                  <TransactionListSkeleton count={2} />
-                </View>
-              ) : undefined
-            }
-          />
-        )}
+              renderItem={({ item }) => (
+                <TransactionItem
+                  transaction={item}
+                  category={item.categoryId ? categoryById.get(item.categoryId) : undefined}
+                  onPress={() => openTransaction(item)}
+                />
+              )}
+              onRefresh={() => void transactionsQuery.refetch()}
+              refreshing={transactionsQuery.isRefetching}
+              onEndReached={() => {
+                if (transactionsQuery.hasNextPage && !transactionsQuery.isFetchingNextPage) {
+                  void transactionsQuery.fetchNextPage();
+                }
+              }}
+              onEndReachedThreshold={0.5}
+              ListFooterComponent={
+                transactionsQuery.isFetchingNextPage ? (
+                  <View className="pt-2">
+                    <TransactionListSkeleton count={2} />
+                  </View>
+                ) : undefined
+              }
+            />
+          )}
+        </View>
       </View>
 
       <Fab
@@ -191,7 +195,10 @@ const TransactionsScreen = () => {
       <OptionSheet
         visible={activeSheet === 'period'}
         title="Filter Periode"
-        options={[{ value: null, label: 'Semua Periode' }, ...periods.map((period) => ({ value: period.id, label: period.name }))]}
+        options={[
+          { value: null, label: 'Semua Periode' },
+          ...periods.map((period) => ({ value: period.id, label: period.name })),
+        ]}
         selectedValue={periodId}
         onSelect={setPeriodId}
         onClose={() => setActiveSheet(null)}
@@ -221,7 +228,7 @@ const TransactionsScreen = () => {
         onSelect={(value) => setType(value as TransactionType | null)}
         onClose={() => setActiveSheet(null)}
       />
-    </Screen>
+    </View>
   );
 };
 
