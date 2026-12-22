@@ -1,6 +1,6 @@
 {
   "name": "toufins-rn",
-  "version": "1.6.18",
+  "version": "1.7.17",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",

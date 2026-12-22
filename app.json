@@ -2,7 +2,7 @@
   "expo": {
     "name": "Toufins",
     "slug": "toufins-rn",
-    "version": "1.6.18",
+    "version": "1.7.17",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "toufinsrn",
