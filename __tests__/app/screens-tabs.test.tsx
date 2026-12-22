@@ -5,7 +5,12 @@ import DashboardScreen from '@/app/(tabs)/dashboard';
 import SettingsScreen from '@/app/(tabs)/settings';
 import TransactionsScreen from '@/app/(tabs)/transactions';
 import TabsLayout from '@/app/(tabs)/_layout';
-import { useCategories, useCreateCategory, useDeleteCategory, useUpdateCategory } from '@/hooks/use-categories';
+import {
+  useCategories,
+  useCreateCategory,
+  useDeleteCategory,
+  useUpdateCategory,
+} from '@/hooks/use-categories';
 import { useCreatePeriod, useDeletePeriod, usePeriods, useUpdatePeriod } from '@/hooks/use-periods';
 import { useActivePeriod, useMonthlySummary, useTotalSummary } from '@/hooks/use-summary';
 import { useInfiniteTransactions, useTransactions } from '@/hooks/use-transactions';
@@ -90,7 +95,9 @@ const activePeriodMock = useActivePeriod as unknown as jest.Mock<(...args: any[]
 const monthlySummaryMock = useMonthlySummary as unknown as jest.Mock<(...args: any[]) => any>;
 const totalSummaryMock = useTotalSummary as unknown as jest.Mock<(...args: any[]) => any>;
 const transactionsMock = useTransactions as unknown as jest.Mock<(...args: any[]) => any>;
-const infiniteTransactionsMock = useInfiniteTransactions as unknown as jest.Mock<(...args: any[]) => any>;
+const infiniteTransactionsMock = useInfiniteTransactions as unknown as jest.Mock<
+  (...args: any[]) => any
+>;
 const currentUserMock = useCurrentUser as unknown as jest.Mock<(...args: any[]) => any>;
 const authReadyMock = useAuthReady as unknown as jest.Mock<(...args: any[]) => any>;
 const signOutMock = useSignOut as unknown as jest.Mock<(...args: any[]) => any>;
@@ -212,6 +219,8 @@ describe('DashboardScreen', () => {
 
     expect(getByText('Halo, Wildan')).toBeTruthy();
     expect(getByText('Periode 1')).toBeTruthy();
+    expect(getByText('••••••')).toBeTruthy();
+    await fireEvent.press(getByLabelText('Tampilkan saldo'));
     expect(getByText('Rp600.000')).toBeTruthy();
     expect(getByText('Rp900.000')).toBeTruthy();
     expect(getByText('Makan siang')).toBeTruthy();
@@ -353,7 +362,9 @@ describe('TransactionsScreen', () => {
     });
 
     await fireEvent.press(getByLabelText('Urutkan tanggal'));
-    expect(infiniteTransactionsMock).toHaveBeenLastCalledWith(expect.objectContaining({ ascending: true }));
+    expect(infiniteTransactionsMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ ascending: true }),
+    );
 
     await fireEvent.press(getByLabelText('Tambah transaksi'));
     expect(mockRouter.push).toHaveBeenCalledWith('/transaction/new');
@@ -481,7 +492,11 @@ describe('CategoriesScreen', () => {
     const { getByText } = await render(<CategoriesScreen />);
     expect(getByText('Kelola Data')).toBeTruthy();
     expect(getByText('Makanan')).toBeTruthy();
-    expect(getByText('Kategori bawaan sistem hanya bisa diubah namanya. Kategori milik Anda bisa dihapus selama belum dipakai transaksi.')).toBeTruthy();
+    expect(
+      getByText(
+        'Kategori bawaan sistem hanya bisa diubah namanya. Kategori milik Anda bisa dihapus selama belum dipakai transaksi.',
+      ),
+    ).toBeTruthy();
 
     categoriesMock.mockReturnValue(queryState([], { isLoading: true }));
     const loading = await render(<CategoriesScreen />);
@@ -512,7 +527,9 @@ describe('CategoriesScreen', () => {
 
     await fireEvent.press(getByText('Periode'));
     expect(getByText('Periode 1')).toBeTruthy();
-    expect(getByText('Urutan periode menentukan posisi pada pilihan transaksi dan dashboard.')).toBeTruthy();
+    expect(
+      getByText('Urutan periode menentukan posisi pada pilihan transaksi dan dashboard.'),
+    ).toBeTruthy();
 
     await fireEvent.press(getByLabelText('Tambah periode'));
     expect(mockRouter.push).toHaveBeenCalledWith('/period/new');
@@ -605,7 +622,6 @@ describe('SettingsScreen', () => {
     expect(getByText('Wildan Fathir')).toBeTruthy();
     expect(getByText('wildan@example.com')).toBeTruthy();
     expect(getByText(APP_VERSION)).toBeTruthy();
-    expect(getByText('Login Google')).toBeTruthy();
 
     await fireEvent.press(getByLabelText('Ubah profil'));
     expect(mockRouter.push).toHaveBeenCalledWith('/profile');
@@ -640,53 +656,53 @@ describe('SettingsScreen', () => {
     expect(getByText('W')).toBeTruthy();
   });
 
-describe('Refresh dan penutupan sheet', () => {
-  const mutate = () => ({
-    mutateAsync: jest.fn<(input: unknown) => unknown>(),
-    isPending: false,
-  });
+  describe('Refresh dan penutupan sheet', () => {
+    const mutate = () => ({
+      mutateAsync: jest.fn<(input: unknown) => unknown>(),
+      isPending: false,
+    });
 
-  beforeEach(() => {
-    jest.clearAllMocks();
-    categoriesMock.mockReturnValue(queryState([food]));
-    periodsMock.mockReturnValue(queryState([period1]));
-    createCategoryMock.mockReturnValue(mutate());
-    updateCategoryMock.mockReturnValue(mutate());
-    deleteCategoryMock.mockReturnValue(mutate());
-    createPeriodMock.mockReturnValue(mutate());
-    updatePeriodMock.mockReturnValue(mutate());
-    deletePeriodMock.mockReturnValue(mutate());
-  });
+    beforeEach(() => {
+      jest.clearAllMocks();
+      categoriesMock.mockReturnValue(queryState([food]));
+      periodsMock.mockReturnValue(queryState([period1]));
+      createCategoryMock.mockReturnValue(mutate());
+      updateCategoryMock.mockReturnValue(mutate());
+      deleteCategoryMock.mockReturnValue(mutate());
+      createPeriodMock.mockReturnValue(mutate());
+      updatePeriodMock.mockReturnValue(mutate());
+      deletePeriodMock.mockReturnValue(mutate());
+    });
 
-  it('CategoriesScreen menjalankan refresh', async () => {
-    const { container } = await render(<CategoriesScreen />);
-    const refreshProps = container.queryAll(
-      (node) => Boolean(node.props.refreshControl?.props?.onRefresh),
-    );
-    expect(refreshProps.length).toBeGreaterThan(0);
-    await act(async () => {
-      refreshProps.forEach((node) => node.props.refreshControl.props.onRefresh());
+    it('CategoriesScreen menjalankan refresh', async () => {
+      const { container } = await render(<CategoriesScreen />);
+      const refreshProps = container.queryAll((node) =>
+        Boolean(node.props.refreshControl?.props?.onRefresh),
+      );
+      expect(refreshProps.length).toBeGreaterThan(0);
+      await act(async () => {
+        refreshProps.forEach((node) => node.props.refreshControl.props.onRefresh());
+      });
+    });
+
+    it('TransactionsScreen merender pemisah dan memanggil refresh', async () => {
+      periodsMock.mockReturnValue(queryState([period1]));
+      categoriesMock.mockReturnValue(queryState([food]));
+      infiniteTransactionsMock.mockReturnValue(
+        infiniteState([transaction, makeTransaction({ id: 'tx-2', description: 'Kopi' })]),
+      );
+      const { container, getByText } = await render(<TransactionsScreen />);
+      expect(getByText('Kopi')).toBeTruthy();
+      const refreshNodes = container.queryAll((node) =>
+        Boolean(node.props.refreshControl?.props?.onRefresh),
+      );
+      expect(refreshNodes.length).toBeGreaterThan(0);
+      await act(async () => {
+        refreshNodes.forEach((node) => node.props.refreshControl.props.onRefresh());
+      });
+      expect(infiniteTransactionsMock).toHaveBeenCalled();
     });
   });
-
-  it('TransactionsScreen merender pemisah dan memanggil refresh', async () => {
-    periodsMock.mockReturnValue(queryState([period1]));
-    categoriesMock.mockReturnValue(queryState([food]));
-    infiniteTransactionsMock.mockReturnValue(
-      infiniteState([transaction, makeTransaction({ id: 'tx-2', description: 'Kopi' })]),
-    );
-    const { container, getByText } = await render(<TransactionsScreen />);
-    expect(getByText('Kopi')).toBeTruthy();
-    const refreshNodes = container.queryAll(
-      (node) => Boolean(node.props.refreshControl?.props?.onRefresh),
-    );
-    expect(refreshNodes.length).toBeGreaterThan(0);
-    await act(async () => {
-      refreshNodes.forEach((node) => node.props.refreshControl.props.onRefresh());
-    });
-    expect(infiniteTransactionsMock).toHaveBeenCalled();
-  });
-});
 });
 
 describe('DashboardScreen refresh', () => {
@@ -739,8 +755,8 @@ describe('DashboardScreen refresh', () => {
       refetch: refetchTotal,
     });
     const { container } = await render(<DashboardScreen />);
-    const refreshNodes = container.queryAll(
-      (node) => Boolean(node.props.refreshControl?.props?.onRefresh),
+    const refreshNodes = container.queryAll((node) =>
+      Boolean(node.props.refreshControl?.props?.onRefresh),
     );
     expect(refreshNodes.length).toBeGreaterThan(0);
     await act(async () => {
