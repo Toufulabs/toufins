@@ -49,7 +49,11 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
   const [periodId, setPeriodId] = useState<string | null>(transaction?.periodId ?? null);
   const [categoryId, setCategoryId] = useState<string | null>(transaction?.categoryId ?? null);
   const [date, setDate] = useState<Date>(transaction?.transactionDate ?? new Date());
-  const [errors, setErrors] = useState<{ amount?: string; description?: string; category?: string }>({});
+  const [errors, setErrors] = useState<{
+    amount?: string;
+    description?: string;
+    category?: string;
+  }>({});
   const [activeSheet, setActiveSheet] = useState<'period' | 'category' | 'date' | null>(null);
 
   const categoriesForType = useMemo(
@@ -90,8 +94,7 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
         await createTransaction.mutateAsync(input);
       }
       router.back();
-    } catch {
-    }
+    } catch {}
   };
 
   const handleDelete = async (id: string) => {
@@ -106,14 +109,13 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
     try {
       await deleteTransaction.mutateAsync(id);
       router.back();
-    } catch {
-    }
+    } catch {}
   };
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+    <View className="flex-1 bg-white dark:bg-slate-950">
       <ScrollView
-        contentContainerClassName="gap-5 px-5 pb-12 pt-4"
+        contentContainerClassName="gap-5 px-5 pt-6 pb-12"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >

@@ -39,7 +39,7 @@ export const PeriodForm = ({
 
   return (
     <ScrollView
-      contentContainerClassName="gap-5 px-5 pb-12 pt-4"
+      contentContainerClassName="gap-5 px-5 pt-6 pb-12"
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
