@@ -18,6 +18,7 @@ module.exports = {
           900: '#0A265F',
         },
         accent: {
+          DEFAULT: '#FF8A36',
           50: '#FFF4EC',
           100: '#FFE3CF',
           200: '#FFC79F',

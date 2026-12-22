@@ -44,7 +44,7 @@ const HeaderAvatar = ({ user }: HeaderAvatarProps) => {
   return (
     <View
       testID="dashboard-avatar-fallback"
-      className="h-10 w-10 items-center justify-center rounded-full border border-brand-200 bg-brand-100 dark:border-brand-800 dark:bg-brand-900/40"
+      className="h-10 w-10 items-center justify-center rounded-full border border-brand-200 bg-brand-100 dark:border-brand-300/40 dark:bg-brand-50/15"
     >
       <Text className="text-sm font-bold text-brand-700 dark:text-brand-300">{initial}</Text>
     </View>
@@ -55,8 +55,12 @@ const DashboardScreen = () => {
   const router = useRouter();
   const user = useCurrentUser();
   const { periods, activePeriod, setPeriodId, isLoading, isError, refetch } = useActivePeriod();
-  const { summary, isLoading: isSummaryLoading, isError: isSummaryError, refetch: refetchSummary } =
-    useMonthlySummary(activePeriod?.id ?? null);
+  const {
+    summary,
+    isLoading: isSummaryLoading,
+    isError: isSummaryError,
+    refetch: refetchSummary,
+  } = useMonthlySummary(activePeriod?.id ?? null);
   const totalQuery = useTotalSummary();
   const transactionsQuery = useTransactions(
     { periodId: activePeriod?.id ?? null },
@@ -75,7 +79,8 @@ const DashboardScreen = () => {
     totalQuery.refetch();
   };
 
-  const openTransaction = (id: string) => router.push({ pathname: '/transaction/[id]', params: { id } });
+  const openTransaction = (id: string) =>
+    router.push({ pathname: '/transaction/[id]', params: { id } });
 
   if (isLoading) {
     return (
@@ -136,7 +141,11 @@ const DashboardScreen = () => {
 
       <ScreenScroll refreshing={isRefreshing} onRefresh={handleRefresh}>
         <View className="mb-5">
-          <PeriodPicker periods={periods} activeId={activePeriod?.id ?? null} onSelect={setPeriodId} />
+          <PeriodPicker
+            periods={periods}
+            activeId={activePeriod?.id ?? null}
+            onSelect={setPeriodId}
+          />
         </View>
 
         {isSummaryLoading ? (
@@ -147,9 +156,7 @@ const DashboardScreen = () => {
             totalIncome={summary.totalIncome}
             totalExpenses={summary.totalExpenses}
             periodName={activePeriod?.name ?? null}
-            allPeriodsBalance={
-              totalQuery.isError ? undefined : totalQuery.summary.remainingBalance
-            }
+            allPeriodsBalance={totalQuery.isError ? undefined : totalQuery.summary.remainingBalance}
             allPeriodsLoading={totalQuery.isLoading}
           />
         )}
@@ -165,11 +172,7 @@ const DashboardScreen = () => {
         <View className="mt-7 px-5">
           <SectionHeader title="Pengeluaran per Kategori" />
         </View>
-        {isSummaryLoading ? (
-          <CategoryBreakdownSkeleton />
-        ) : (
-          <CategoryBreakdown summary={summary} />
-        )}
+        {isSummaryLoading ? <CategoryBreakdownSkeleton /> : <CategoryBreakdown summary={summary} />}
 
         <View className="mt-7 px-5">
           <SectionHeader title="Transaksi Terakhir" />

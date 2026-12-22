@@ -4,6 +4,8 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { SelectField } from '@/components/ui/select-field';
 import { TextField } from '@/components/ui/text-field';
+import { useIsDarkMode } from '@/hooks/use-theme';
+import { getIconColors } from '@/lib/theme';
 
 export interface SearchSelectOption {
   value: string;
@@ -33,6 +35,7 @@ export const SearchSelectField = ({
   searchPlaceholder = 'Cari...',
   emptyText = 'Tidak ada pilihan yang cocok.',
 }: SearchSelectFieldProps) => {
+  const colors = getIconColors(useIsDarkMode());
   const [visible, setVisible] = useState(false);
   const [query, setQuery] = useState('');
   const normalized = query.trim().toLowerCase();
@@ -97,14 +100,14 @@ export const SearchSelectField = ({
                     <Text
                       className={`flex-1 pr-2 text-[15px] ${
                         isSelected
-                          ? 'font-semibold text-brand-600 dark:text-brand-400'
+                          ? 'font-semibold text-brand-600 dark:text-brand-300'
                           : 'text-slate-700 dark:text-slate-200'
                       }`}
                     >
                       {option.label}
                     </Text>
                     {isSelected ? (
-                      <Ionicons name="checkmark-circle" size={20} color="#172B4D" />
+                      <Ionicons name="checkmark-circle" size={20} color={colors.checkmark} />
                     ) : null}
                   </Pressable>
                 );

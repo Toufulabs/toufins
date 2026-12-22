@@ -102,7 +102,7 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
                   }}
                   className={`items-center rounded-xl py-2.5 ${
                     isSelected
-                      ? 'bg-brand-500'
+                      ? 'bg-brand-500 dark:bg-brand-300'
                       : isFuture
                         ? 'bg-slate-50 opacity-40 dark:bg-slate-800'
                         : 'bg-slate-100 dark:bg-slate-800'
@@ -110,7 +110,9 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
                 >
                   <Text
                     className={`text-sm font-semibold ${
-                      isSelected ? 'text-white' : 'text-slate-700 dark:text-slate-200'
+                      isSelected
+                        ? 'text-white dark:text-brand-900'
+                        : 'text-slate-700 dark:text-slate-200'
                     }`}
                   >
                     {year}
@@ -201,7 +203,7 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
                 }}
                 className={`h-10 w-10 items-center justify-center rounded-full ${
                   isSelected
-                    ? 'bg-brand-500'
+                    ? 'bg-brand-500 dark:bg-brand-300'
                     : isFuture
                       ? 'bg-transparent opacity-40'
                       : 'bg-transparent'
@@ -209,7 +211,9 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
               >
                 <Text
                   className={`text-sm ${
-                    isSelected ? 'font-bold text-white' : 'text-slate-700 dark:text-slate-200'
+                    isSelected
+                      ? 'font-bold text-white dark:text-brand-900'
+                      : 'text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   {day}

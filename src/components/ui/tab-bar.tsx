@@ -2,7 +2,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Pressable, Text } from 'react-native';
 import { useKeyboardVisible } from '@/hooks/use-keyboard-visible';
-import { CardShadow, TabBarBottomOffset, TabBarHeight } from '@/lib/theme';
+import { useIsDarkMode } from '@/hooks/use-theme';
+import { CardShadow, TabBarBottomOffset, TabBarHeight, getIconColors } from '@/lib/theme';
 import type { BottomTabBarProps } from 'expo-router/build/layouts/Tabs';
 
 interface TabMeta {
@@ -13,13 +14,22 @@ interface TabMeta {
 
 const TAB_META: Record<string, TabMeta> = {
   dashboard: { label: 'Beranda', icon: 'grid-outline', activeIcon: 'grid' },
-  transactions: { label: 'Transaksi', icon: 'receipt-outline', activeIcon: 'receipt' },
-  categories: { label: 'Kategori', icon: 'pricetags-outline', activeIcon: 'pricetags' },
+  transactions: {
+    label: 'Transaksi',
+    icon: 'receipt-outline',
+    activeIcon: 'receipt',
+  },
+  categories: {
+    label: 'Kategori',
+    icon: 'pricetags-outline',
+    activeIcon: 'pricetags',
+  },
   settings: { label: 'Akun', icon: 'settings-outline', activeIcon: 'settings' },
 };
 
 export const AppTabBar = ({ state, navigateToTab, insets }: BottomTabBarProps) => {
   const isKeyboardVisible = useKeyboardVisible();
+  const colors = getIconColors(useIsDarkMode());
   const [progress] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
@@ -67,18 +77,18 @@ export const AppTabBar = ({ state, navigateToTab, insets }: BottomTabBarProps) =
               if (!isFocused) navigateToTab(route.key);
             }}
             className={`flex-1 items-center justify-center gap-0.5 rounded-full py-1.5 ${
-              isFocused ? 'bg-brand-50 dark:bg-brand-900/40' : ''
+              isFocused ? 'bg-brand-50 dark:bg-brand-50/15' : ''
             }`}
           >
             <Ionicons
               name={isFocused ? meta.activeIcon : meta.icon}
               size={18}
-              color={isFocused ? '#172B4D' : '#94A3B8'}
+              color={isFocused ? colors.active : '#94A3B8'}
             />
             <Text
               className={`text-[10px] ${
                 isFocused
-                  ? 'font-semibold text-brand-700 dark:text-brand-300'
+                  ? 'font-semibold text-brand-700 dark:text-brand-50'
                   : 'font-medium text-slate-400'
               }`}
             >

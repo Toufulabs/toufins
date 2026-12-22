@@ -37,6 +37,25 @@ export const ChartColors = [
 export const TabBarHeight = 58;
 export const TabBarBottomOffset = 10;
 
+export const IconColors = {
+  light: {
+    active: '#172B4D',
+    checkmark: '#172B4D',
+    spinner: '#172B4D',
+    refresh: '#172B4D',
+    accent: '#FF8A36',
+  },
+  dark: {
+    active: '#FF8A36',
+    checkmark: '#FF8A36',
+    spinner: '#EAF2F8',
+    refresh: '#EAF2F8',
+    accent: '#FF8A36',
+  },
+} as const;
+
+export const getIconColors = (isDark: boolean) => (isDark ? IconColors.dark : IconColors.light);
+
 export const CardShadow = {
   shadowColor: '#172B4D',
   shadowOffset: { width: 0, height: 8 },

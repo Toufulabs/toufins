@@ -1,18 +1,24 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { Button } from '@/components/ui/button';
+import { useIsDarkMode } from '@/hooks/use-theme';
+import { getIconColors } from '@/lib/theme';
 import type { ReactNode } from 'react';
 
 interface LoadingStateProps {
   message?: string;
 }
 
-export const LoadingState = ({ message = 'Memuat data...' }: LoadingStateProps) => (
-  <View className="flex-1 items-center justify-center gap-3 py-16">
-    <ActivityIndicator size="large" color="#172B4D" />
-    <Text className="text-sm text-slate-500 dark:text-slate-400">{message}</Text>
-  </View>
-);
+export const LoadingState = ({ message = 'Memuat data...' }: LoadingStateProps) => {
+  const colors = getIconColors(useIsDarkMode());
+
+  return (
+    <View className="flex-1 items-center justify-center gap-3 py-16">
+      <ActivityIndicator size="large" color={colors.spinner} />
+      <Text className="text-sm text-slate-500 dark:text-slate-400">{message}</Text>
+    </View>
+  );
+};
 
 interface EmptyStateProps {
   title: string;

@@ -4,6 +4,8 @@ import { TransactionItem } from '@/components/transactions/transaction-item';
 import { TransactionListSkeleton } from '@/components/transactions/transaction-list-skeleton';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/states';
+import { useIsDarkMode } from '@/hooks/use-theme';
+import { getIconColors } from '@/lib/theme';
 import type { Category, Transaction } from '@/types';
 
 interface RecentTransactionsProps {
@@ -27,6 +29,8 @@ export const RecentTransactions = ({
   onSeeAll,
   limit = 5,
 }: RecentTransactionsProps) => {
+  const colors = getIconColors(useIsDarkMode());
+
   if (transactions.length === 0) {
     return (
       <Card className="mx-5">
@@ -57,11 +61,11 @@ export const RecentTransactions = ({
         <Text
           accessibilityRole="button"
           onPress={onSeeAll}
-          className="text-sm font-semibold text-brand-600 dark:text-brand-400"
+          className="text-sm font-semibold text-brand-600 dark:text-brand-300"
         >
           Lihat semua transaksi
         </Text>
-        <Ionicons name="arrow-forward" size={14} color="#172B4D" />
+        <Ionicons name="arrow-forward" size={14} color={colors.active} />
       </View>
     </Card>
   );

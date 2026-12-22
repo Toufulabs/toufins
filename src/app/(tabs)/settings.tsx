@@ -54,7 +54,7 @@ const SettingsScreen = () => {
             {user?.avatarUrl ? (
               <Image source={{ uri: user.avatarUrl }} className="w-16 h-16 rounded-full" />
             ) : (
-              <View className="items-center justify-center w-16 h-16 rounded-full bg-brand-100 dark:bg-brand-900/40">
+              <View className="items-center justify-center w-16 h-16 rounded-full bg-brand-100 dark:bg-brand-50/15">
                 <Text className="text-2xl font-bold text-brand-700 dark:text-brand-300">
                   {initial}
                 </Text>

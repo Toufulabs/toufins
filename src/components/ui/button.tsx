@@ -1,7 +1,9 @@
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { useIsDarkMode } from '@/hooks/use-theme';
 import type { ReactNode } from 'react';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'dangerOutline';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'dangerOutline';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps {
@@ -17,7 +19,8 @@ interface ButtonProps {
 }
 
 const CONTAINER_BY_VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-500 active:bg-brand-600 border border-brand-500',
+  primary:
+    'bg-brand-500 active:bg-brand-600 border border-brand-500 dark:bg-accent dark:active:bg-accent-600 dark:border-accent',
   secondary:
     'bg-slate-100 active:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:active:bg-slate-700 dark:border-slate-700',
   outline:
@@ -29,7 +32,7 @@ const CONTAINER_BY_VARIANT: Record<ButtonVariant, string> = {
 };
 
 const LABEL_BY_VARIANT: Record<ButtonVariant, string> = {
-  primary: 'text-white',
+  primary: 'text-white dark:text-brand-900',
   secondary: 'text-slate-900 dark:text-slate-100',
   outline: 'text-slate-900 dark:text-slate-100',
   ghost: 'text-brand-600 dark:text-brand-400',
@@ -60,7 +63,18 @@ export const Button = ({
   fullWidth = false,
   className = '',
 }: ButtonProps) => {
+  const isDark = useIsDarkMode();
   const isDisabled = disabled || isLoading;
+  const spinnerColor =
+    variant === 'primary'
+      ? isDark
+        ? '#172B4D'
+        : '#FFFFFF'
+      : variant === 'danger'
+        ? '#FFFFFF'
+        : isDark
+          ? '#EAF2F8'
+          : '#172B4D';
 
   return (
     <Pressable
@@ -70,14 +84,7 @@ export const Button = ({
       onPress={onPress}
       className={`flex-row items-center justify-center gap-1.5 ${PADDING_BY_SIZE[size]} ${CONTAINER_BY_VARIANT[variant]} ${fullWidth ? 'w-full' : ''} ${isDisabled ? 'opacity-60' : ''} ${className}`}
     >
-      {isLoading ? (
-        <ActivityIndicator
-          size="small"
-          color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#172B4D'}
-        />
-      ) : (
-        icon
-      )}
+      {isLoading ? <ActivityIndicator size="small" color={spinnerColor} /> : icon}
       <Text className={`font-semibold ${TEXT_SIZE_BY_SIZE[size]} ${LABEL_BY_VARIANT[variant]}`}>
         {label}
       </Text>

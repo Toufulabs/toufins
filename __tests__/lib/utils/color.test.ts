@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { ChartColors } from '@/lib/theme';
+import { ChartColors, getIconColors } from '@/lib/theme';
 import { autoColorFor, hexToRgba, readableTextColor } from '@/lib/utils/color';
 
 describe('hexToRgba', () => {
@@ -48,5 +48,12 @@ describe('autoColorFor', () => {
 
   it('membedakan nama berbeda', () => {
     expect(autoColorFor('Kopi')).not.toBe(autoColorFor('Transportasi'));
+  });
+});
+
+describe('getIconColors', () => {
+  it('mengembalikan warna ikon terang dan gelap', () => {
+    expect(getIconColors(false)).toEqual(expect.objectContaining({ active: '#172B4D' }));
+    expect(getIconColors(true)).toEqual(expect.objectContaining({ active: '#FF8A36' }));
   });
 });

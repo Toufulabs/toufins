@@ -102,16 +102,16 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
                 }}
                 className={`h-10 w-10 items-center justify-center rounded-full ${
                   isSelected
-                    ? 'bg-brand-500'
+                    ? 'bg-brand-500 dark:bg-brand-300'
                     : isToday
-                      ? 'bg-brand-50 dark:bg-brand-900/40'
+                      ? 'bg-brand-50 dark:bg-brand-50/15'
                       : 'bg-transparent'
                 }`}
               >
                 <Text
                   className={`text-sm ${
                     isSelected
-                      ? 'font-bold text-white'
+                      ? 'font-bold text-white dark:text-brand-900'
                       : isToday
                         ? 'font-semibold text-brand-700 dark:text-brand-300'
                         : 'text-slate-700 dark:text-slate-200'
