@@ -12,6 +12,7 @@ const release = {
   tag: 'v1.4.0',
   notes: '## Perubahan\n- **Fitur** baru\n- Perbaikan bug',
   releaseUrl: 'https://github.com/Toufulabs/toufins/releases/tag/v1.4.0',
+  apkUrl: 'https://github.com/Toufulabs/toufins/releases/download/v1.4.0/toufins-v1.4.0.apk',
   publishedAt: '2026-12-19T00:00:00Z',
 };
 
@@ -54,6 +55,50 @@ describe('UpdateDialog', () => {
       getByText('Catatan rilis belum tersedia. Buka halaman rilis GitHub untuk detailnya.'),
     ).toBeTruthy();
   });
+
+  it('menampilkan status mengunduh dengan dan tanpa persentase', async () => {
+    const { getByText, rerender } = await render(
+      <UpdateDialog
+        visible
+        currentVersion="1.3.13"
+        release={release}
+        onUpdate={jest.fn()}
+        onDismiss={jest.fn()}
+        isDownloading
+        downloadProgress={0.42}
+      />,
+    );
+    expect(getByText('Mengunduh... 42%')).toBeTruthy();
+
+    await rerender(
+      <UpdateDialog
+        visible
+        currentVersion="1.3.13"
+        release={release}
+        onUpdate={jest.fn()}
+        onDismiss={jest.fn()}
+        isDownloading
+        downloadProgress={null}
+      />,
+    );
+    expect(getByText('Mengunduh pembaruan...')).toBeTruthy();
+  });
+
+  it('menampilkan status membuka installer dan pesan gagal', async () => {
+    const { getByText } = await render(
+      <UpdateDialog
+        visible
+        currentVersion="1.3.13"
+        release={release}
+        onUpdate={jest.fn()}
+        onDismiss={jest.fn()}
+        isInstalling
+        downloadError="Pembaruan gagal diunduh. Coba lagi."
+      />,
+    );
+    expect(getByText('Membuka pemasang...')).toBeTruthy();
+    expect(getByText('Pembaruan gagal diunduh. Coba lagi.')).toBeTruthy();
+  });
 });
 
 describe('UpdateDialogHost', () => {
@@ -64,6 +109,10 @@ describe('UpdateDialogHost', () => {
       currentVersion: '1.3.13',
       dismiss: jest.fn(),
       update: jest.fn(),
+      isDownloading: false,
+      isInstalling: false,
+      downloadProgress: null,
+      downloadError: null,
     });
     const { toJSON } = await render(<UpdateDialogHost />);
     expect(toJSON()).toBeNull();
@@ -78,6 +127,10 @@ describe('UpdateDialogHost', () => {
       currentVersion: '1.3.13',
       dismiss,
       update,
+      isDownloading: false,
+      isInstalling: false,
+      downloadProgress: null,
+      downloadError: null,
     });
     const { getByText } = await render(<UpdateDialogHost />);
     await fireEvent.press(getByText('Update Sekarang'));

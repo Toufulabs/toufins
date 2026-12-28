@@ -8,6 +8,7 @@
     "scheme": "toufinsrn",
     "userInterfaceStyle": "automatic",
     "android": {
+      "permissions": ["android.permission.REQUEST_INSTALL_PACKAGES"],
       "adaptiveIcon": {
         "backgroundColor": "#0A265F",
         "foregroundImage": "./assets/images/android-icon-foreground.png"

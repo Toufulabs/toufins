@@ -131,6 +131,7 @@ export interface AppRelease {
   tag: string;
   notes: string;
   releaseUrl: string;
+  apkUrl?: string | null;
   publishedAt: string;
 }
 

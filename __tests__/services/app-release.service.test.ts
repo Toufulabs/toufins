@@ -15,6 +15,7 @@ describe('appReleaseService', () => {
       tag: 'v1.4.0',
       notes: '- Fitur baru',
       releaseUrl: 'https://github.com/Toufulabs/toufins/releases/tag/v1.4.0',
+      apkUrl: 'https://github.com/Toufulabs/toufins/releases/download/v1.4.0/toufins-v1.4.0.apk',
       publishedAt: '2026-12-19T00:00:00Z',
     };
     getMock.mockResolvedValue(release as never);

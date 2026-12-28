@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
+import { ProgressBar } from '@/components/ui/progress-bar';
+import { useIsDarkMode } from '@/hooks/use-theme';
+import { getIconColors } from '@/lib/theme';
 import type { AppRelease } from '@/types';
 
 const formatNotes = (raw: string): string =>
@@ -18,6 +21,10 @@ interface UpdateDialogProps {
   release: AppRelease;
   onUpdate: () => void;
   onDismiss: () => void;
+  isDownloading?: boolean;
+  isInstalling?: boolean;
+  downloadProgress?: number | null;
+  downloadError?: string | null;
 }
 
 export const UpdateDialog = ({
@@ -26,9 +33,22 @@ export const UpdateDialog = ({
   release,
   onUpdate,
   onDismiss,
+  isDownloading = false,
+  isInstalling = false,
+  downloadProgress = null,
+  downloadError = null,
 }: UpdateDialogProps) => {
   const { t } = useTranslation();
+  const colors = getIconColors(useIsDarkMode());
   const notes = formatNotes(release.notes);
+  const isBusy = isDownloading || isInstalling;
+  const updateLabel = isInstalling
+    ? t('ui.openingInstaller')
+    : isDownloading
+      ? downloadProgress === null
+        ? t('ui.downloading')
+        : t('ui.downloadingPercent', { percent: Math.round(downloadProgress * 100) })
+      : t('ui.updateNow');
 
   return (
     <BottomSheet
@@ -60,15 +80,38 @@ export const UpdateDialog = ({
           </ScrollView>
         </View>
 
+        {isDownloading && downloadProgress !== null ? (
+          <ProgressBar value={downloadProgress} color={colors.active} />
+        ) : null}
+
+        {downloadError ? (
+          <Text className="text-sm font-semibold text-red-600 dark:text-red-400">
+            {downloadError}
+          </Text>
+        ) : null}
+
         <View className="gap-2">
           <Button
-            label={t('ui.updateNow')}
+            label={updateLabel}
             size="lg"
             fullWidth
+            isLoading={isBusy}
+            disabled={isBusy}
             onPress={onUpdate}
-            icon={<Ionicons name="download-outline" size={18} color="#FFFFFF" />}
+            icon={
+              isBusy ? undefined : (
+                <Ionicons name="download-outline" size={18} color="#FFFFFF" />
+              )
+            }
           />
-          <Button label={t('ui.later')} variant="ghost" size="lg" fullWidth onPress={onDismiss} />
+          <Button
+            label={t('ui.later')}
+            variant="ghost"
+            size="lg"
+            fullWidth
+            disabled={isBusy}
+            onPress={onDismiss}
+          />
         </View>
       </View>
     </BottomSheet>

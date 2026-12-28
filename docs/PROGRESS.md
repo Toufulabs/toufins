@@ -25,8 +25,11 @@ Data pengguna disimpan dan dihitung oleh backend REST terpisah.
 - **Pengaturan** berisi kartu profil, tema terang/gelap/sistem, pilihan bahasa Indonesia/English, versi aplikasi, dan logout.
 - **Edit profil** untuk nama tampilan, nomor HP, tanggal lahir (lewat kalender), zona waktu,
   dan mata uang (pilihan lengkap dengan pencarian).
-- **Notifikasi pembaruan aplikasi** saat rilis baru tersedia, lengkap dengan catatan rilis
-  dan tombol menuju halaman rilis.
+- **Pembaruan aplikasi di dalam aplikasi (Android)**: saat rilis baru tersedia, pengguna bisa
+  mengunduh APK universal langsung dari dialog pembaruan dengan progres unduhan, lalu sistem
+  Android membuka layar pemasangan sehingga cukup konfirmasi Install/Update tanpa mencari file
+  manual. Backend menyertakan `apkUrl` dari aset rilis universal; bila tidak tersedia atau di
+  platform lain, tombol tetap membuka halaman rilis.
 - **UI** mendukung mode gelap, loading skeleton, bottom sheet, toast, dan dialog konfirmasi.
 - **Multi-bahasa**: dukungan Indonesia dan English memakai `i18next` + `react-i18next`; semua teks UI, validasi, toast, dialog, accessibility label, nama bulan/hari, serta format angka/mata uang mengikuti bahasa aktif. Bahasa disimpan di preferensi pengguna dan dipilih dari Pengaturan. Pesan mentah dari backend dan nama data pengguna tetap ditampilkan apa adanya.
 - **Rebrand Toufins**: nama, logo, ikon, splash, palet navy/oranye/ice, package Android/iOS, scheme `toufinsrn`, dan kunci penyimpanan sudah memakai identitas Toufins.
