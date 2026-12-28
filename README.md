@@ -48,6 +48,7 @@ Yang dibagikan secara publik dari repositori ini adalah **aplikasi hasil build**
 | Kelola transaksi      | Tambah, ubah, hapus, filter periode/kategori/tipe, pencarian    |
 | Kategori & periode    | Kategori bawaan sistem + milik pengguna, urutan periode sendiri |
 | Tampilan              | Tema terang, gelap, atau mengikuti perangkat                    |
+| Bahasa                | Indonesia dan English, bisa diganti dari Pengaturan             |
 
 ## Tech Stack
 
