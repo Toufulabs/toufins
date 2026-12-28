@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/ui/text-field';
@@ -17,6 +18,7 @@ export const PeriodForm = ({
   isSubmitting,
   onSubmit,
 }: PeriodFormProps) => {
+  const { t } = useTranslation();
   const [name, setName] = useState(period?.name ?? '');
   const [order, setOrder] = useState(String(period?.sortOrder ?? defaultSortOrder));
   const [errors, setErrors] = useState<{ name?: string; order?: string }>({});
@@ -26,8 +28,8 @@ export const PeriodForm = ({
     const parsedOrder = Number.parseInt(order.replace(/[^0-9]/g, ''), 10);
     const nextErrors: { name?: string; order?: string } = {};
 
-    if (trimmed.length === 0) nextErrors.name = 'Nama periode wajib diisi.';
-    if (Number.isNaN(parsedOrder)) nextErrors.order = 'Urutan harus berupa angka.';
+    if (trimmed.length === 0) nextErrors.name = t('period.nameRequired');
+    if (Number.isNaN(parsedOrder)) nextErrors.order = t('period.orderNumber');
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -44,19 +46,19 @@ export const PeriodForm = ({
       showsVerticalScrollIndicator={false}
     >
       <TextField
-        label="Nama periode"
+        label={t('period.nameLabel')}
         value={name}
         onChangeText={(text) => {
           setName(text);
           if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
         }}
-        placeholder="Contoh: Gajian Januari"
+        placeholder={t('period.namePlaceholder')}
         maxLength={32}
         autoFocus
         error={errors.name}
       />
       <TextField
-        label="Urutan"
+        label={t('period.orderLabel')}
         value={order}
         onChangeText={(text) => {
           setOrder(text);
@@ -65,10 +67,10 @@ export const PeriodForm = ({
         keyboardType="number-pad"
         placeholder="1"
         error={errors.order}
-        helper="Urutan menentukan posisi periode pada pilihan transaksi."
+        helper={t('period.orderHelper')}
       />
       <Button
-        label={period ? 'Simpan Perubahan' : 'Tambah Periode'}
+        label={period ? t('common.saveChanges') : t('period.addButton')}
         onPress={handleSubmit}
         isLoading={isSubmitting}
         fullWidth

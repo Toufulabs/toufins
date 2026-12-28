@@ -7,6 +7,7 @@ import { ConfirmDialogHost } from '@/components/ui/confirm-dialog-host';
 import { ToastHost } from '@/components/ui/toast-host';
 import { UpdateDialogHost } from '@/components/ui/update-dialog-host';
 import { useAuthBootstrap, useAuthReady } from '@/hooks/use-auth';
+import { useLanguageSync } from '@/hooks/use-language';
 import { useIsDarkMode, useThemeSync } from '@/hooks/use-theme';
 import { Palette } from '@/lib/theme';
 import { AppProviders } from '@/providers/app-providers';
@@ -17,6 +18,7 @@ SplashScreen.setOptions({ duration: 300, fade: true });
 const AppShell = () => {
   useAuthBootstrap();
   useThemeSync();
+  useLanguageSync();
   const isReady = useAuthReady();
   const isDark = useIsDarkMode();
 

@@ -1,15 +1,18 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Screen } from '@/components/ui/screen';
 import { LoadingState } from '@/components/ui/states';
 import { errorMessage as toMessage } from '@/lib/errors';
+import { translate } from '@/lib/i18n';
 import { authService } from '@/services/auth.service';
 
 const AuthCallbackScreen = () => {
   const router = useRouter();
   const params = useLocalSearchParams<{ code?: string; error_description?: string }>();
+  const { t } = useTranslation();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,7 +34,7 @@ const AuthCallbackScreen = () => {
       if (!params.code) {
         if (isMounted) {
           setErrorMessage(
-            'Tidak ada kode login pada URL callback. Coba masuk lagi dari halaman login.',
+            translate('authCallback.missingCode'),
           );
         }
         return;
@@ -56,7 +59,7 @@ const AuthCallbackScreen = () => {
   if (!errorMessage) {
     return (
       <Screen>
-        <LoadingState message="Menyelesaikan login..." />
+        <LoadingState message={t('authCallback.loading')} />
       </Screen>
     );
   }
@@ -65,12 +68,12 @@ const AuthCallbackScreen = () => {
     <Screen>
       <View className="flex-1 items-center justify-center gap-4 px-8">
         <Text className="text-center text-2xl font-bold text-slate-900 dark:text-slate-100">
-          Login gagal
+          {t('authCallback.failedTitle')}
         </Text>
         <Text className="text-center text-sm leading-6 text-slate-500 dark:text-slate-400">
           {errorMessage}
         </Text>
-        <Button label="Kembali ke Login" onPress={() => router.replace('/login')} />
+        <Button label={t('authCallback.backToLogin')} onPress={() => router.replace('/login')} />
       </View>
     </Screen>
   );

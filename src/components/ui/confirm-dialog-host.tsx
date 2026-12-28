@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { useConfirmStore } from '@/stores/confirm-store';
 
 export const ConfirmDialogHost = () => {
   const options = useConfirmStore((state) => state.options);
+  const { t } = useTranslation();
   const resolve = useConfirmStore((state) => state.resolve);
 
   const handleCancel = () => resolve(false);
@@ -26,7 +28,7 @@ export const ConfirmDialogHost = () => {
               className="flex-1 items-center rounded-2xl border border-slate-200 py-3 dark:border-slate-700"
             >
               <Text className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                {options?.cancelLabel ?? 'Batal'}
+                {options?.cancelLabel ?? t('common.cancel')}
               </Text>
             </Pressable>
             <Pressable
@@ -37,7 +39,7 @@ export const ConfirmDialogHost = () => {
               }`}
             >
               <Text className="text-sm font-semibold text-white">
-                {options?.confirmLabel ?? 'Ya'}
+                {options?.confirmLabel ?? t('common.yes')}
               </Text>
             </Pressable>
           </View>

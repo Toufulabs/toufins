@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { CategoryItem } from '@/components/categories/category-item';
 import { PeriodItem } from '@/components/periods/period-item';
@@ -17,11 +18,6 @@ import { confirm } from '@/stores/confirm-store';
 import type { Category, Period } from '@/types';
 
 type TabKey = 'categories' | 'periods';
-
-const TAB_OPTIONS: { value: TabKey; label: string }[] = [
-  { value: 'categories', label: 'Kategori' },
-  { value: 'periods', label: 'Periode' },
-];
 
 const ListSkeleton = ({ rows = 5 }: { rows?: number }) => (
   <Card className="mx-5 px-4">
@@ -41,7 +37,12 @@ const ListSkeleton = ({ rows = 5 }: { rows?: number }) => (
 
 const CategoriesScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const [tab, setTab] = useState<TabKey>('categories');
+  const tabOptions = [
+    { value: 'categories' as const, label: t('categories.tabCategories') },
+    { value: 'periods' as const, label: t('categories.tabPeriods') },
+  ];
 
   const categoriesQuery = useCategories();
   const periodsQuery = usePeriods();
@@ -61,9 +62,9 @@ const CategoriesScreen = () => {
 
   const removeCategory = async (category: Category) => {
     const confirmed = await confirm({
-      title: 'Hapus Kategori?',
-      message: `Kategori "${category.name}" akan dihapus. Kategori yang masih dipakai transaksi tidak dapat dihapus.`,
-      confirmLabel: 'Hapus',
+      title: t('categories.deleteCategoryTitle'),
+      message: t('categories.deleteCategoryMessage', { name: category.name }),
+      confirmLabel: t('common.delete'),
       destructive: true,
     });
     if (!confirmed) return;
@@ -82,9 +83,9 @@ const CategoriesScreen = () => {
 
   const removePeriod = async (period: Period) => {
     const confirmed = await confirm({
-      title: 'Hapus Periode?',
-      message: `Periode "${period.name}" akan dihapus. Periode yang masih dipakai transaksi tidak dapat dihapus.`,
-      confirmLabel: 'Hapus',
+      title: t('categories.deletePeriodTitle'),
+      message: t('categories.deletePeriodMessage', { name: period.name }),
+      confirmLabel: t('common.delete'),
       destructive: true,
     });
     if (!confirmed) return;
@@ -103,7 +104,7 @@ const CategoriesScreen = () => {
     if (categoriesQuery.isError) {
       return (
         <ErrorState
-          message="Gagal memuat kategori. Periksa koneksi internet Anda."
+          message={t('categories.loadError')}
           onRetry={() => void categoriesQuery.refetch()}
         />
       );
@@ -113,8 +114,8 @@ const CategoriesScreen = () => {
         <Card className="mx-5">
           <EmptyState
             icon="pricetags-outline"
-            title="Belum ada kategori"
-            description="Tambahkan kategori pertama Anda."
+            title={t('categories.emptyTitle')}
+            description={t('categories.emptyDescription')}
           />
         </Card>
       );
@@ -137,7 +138,7 @@ const CategoriesScreen = () => {
     if (periodsQuery.isLoading) return <ListSkeleton rows={3} />;
     if (periodsQuery.isError) {
       return (
-        <ErrorState message="Gagal memuat periode." onRetry={() => void periodsQuery.refetch()} />
+        <ErrorState message={t('categories.periodLoadError')} onRetry={() => void periodsQuery.refetch()} />
       );
     }
     if (periods.length === 0) {
@@ -145,8 +146,8 @@ const CategoriesScreen = () => {
         <Card className="mx-5">
           <EmptyState
             icon="calendar-outline"
-            title="Belum ada periode"
-            description="Tambahkan periode pertama Anda."
+            title={t('categories.periodEmptyTitle')}
+            description={t('categories.periodEmptyDescription')}
           />
         </Card>
       );
@@ -167,7 +168,7 @@ const CategoriesScreen = () => {
 
   return (
     <View className="flex-1 bg-brand-500 dark:bg-slate-950">
-      <AppHeader title="Kelola Data" subtitle="Kategori & periode transaksi" />
+      <AppHeader title={t('categories.headerTitle')} subtitle={t('categories.headerSubtitle')} />
 
       <ScreenScroll
         className="-mt-6 overflow-hidden rounded-t-[2rem]"
@@ -176,7 +177,7 @@ const CategoriesScreen = () => {
         onRefresh={handleRefresh}
       >
         <View className="px-5 pb-4">
-          <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
+          <SegmentedControl options={tabOptions} value={tab} onChange={setTab} />
         </View>
         {tab === 'categories' ? renderCategories() : renderPeriods()}
 
@@ -184,15 +185,15 @@ const CategoriesScreen = () => {
           <Ionicons name="information-circle-outline" size={16} color="#64748B" />
           <Text className="flex-1 text-xs leading-5 text-brand-500/70 dark:text-slate-400">
             {tab === 'categories'
-              ? 'Kategori bawaan sistem hanya bisa diubah namanya. Kategori milik Anda bisa dihapus selama belum dipakai transaksi.'
-              : 'Urutan periode menentukan posisi pada pilihan transaksi dan dashboard.'}
+              ? t('categories.infoCategories')
+              : t('categories.infoPeriods')}
           </Text>
         </View>
       </ScreenScroll>
 
       <Fab
-        accessibilityLabel={tab === 'categories' ? 'Tambah kategori' : 'Tambah periode'}
-        label={tab === 'categories' ? 'Kategori' : 'Periode'}
+        accessibilityLabel={tab === 'categories' ? t('categories.addCategory') : t('categories.addPeriod')}
+        label={tab === 'categories' ? t('categories.fabCategory') : t('categories.fabPeriod')}
         onPress={tab === 'categories' ? openCreateCategory : openCreatePeriod}
       />
     </View>

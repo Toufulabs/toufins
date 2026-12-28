@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { AmountField } from '@/components/ui/amount-field';
 import { Button } from '@/components/ui/button';
@@ -24,14 +25,14 @@ interface TransactionFormProps {
   transaction?: Transaction | null;
 }
 
-const TYPE_OPTIONS: { value: TransactionType; label: string }[] = [
-  { value: 'expense', label: 'Pengeluaran' },
-  { value: 'income', label: 'Pemasukan' },
-];
-
 export const TransactionForm = ({ transaction }: TransactionFormProps) => {
+  const { t } = useTranslation();
   const router = useRouter();
   const isEditing = Boolean(transaction);
+  const typeOptions = [
+    { value: 'expense' as const, label: t('transaction.typeExpense') },
+    { value: 'income' as const, label: t('transaction.typeIncome') },
+  ];
 
   const { activePeriod } = useActivePeriod();
   const periodsQuery = usePeriods();
@@ -68,9 +69,9 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
 
   const validate = (): boolean => {
     const nextErrors: typeof errors = {};
-    if (amount <= 0) nextErrors.amount = 'Jumlah harus lebih dari 0.';
-    if (description.trim().length < 2) nextErrors.description = 'Deskripsi minimal 2 karakter.';
-    if (!categoryId) nextErrors.category = 'Pilih kategori terlebih dahulu.';
+    if (amount <= 0) nextErrors.amount = t('transaction.amountRequired');
+    if (description.trim().length < 2) nextErrors.description = t('transaction.descriptionMin');
+    if (!categoryId) nextErrors.category = t('transaction.categoryRequired');
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -99,9 +100,9 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
 
   const handleDelete = async (id: string) => {
     const confirmed = await confirm({
-      title: 'Hapus Transaksi?',
-      message: 'Transaksi yang dihapus tidak dapat dikembalikan.',
-      confirmLabel: 'Hapus',
+      title: t('transaction.deleteTitle'),
+      message: t('transaction.deleteMessage'),
+      confirmLabel: t('common.delete'),
       destructive: true,
     });
     if (!confirmed) return;
@@ -120,7 +121,7 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
         showsVerticalScrollIndicator={false}
       >
         <SegmentedControl
-          options={TYPE_OPTIONS}
+          options={typeOptions}
           value={type}
           onChange={(nextType) => {
             setType(nextType);
@@ -132,48 +133,48 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
           value={amount}
           onChange={setAmount}
           error={errors.amount}
-          helper="Masukkan angka tanpa titik, pemisah ribuan otomatis."
+          helper={t('transaction.amountHelper')}
         />
 
         <TextField
-          label="Deskripsi"
+          label={t('transaction.descriptionLabel')}
           value={description}
           onChangeText={(text) => {
             setDescription(text);
             if (errors.description) setErrors((prev) => ({ ...prev, description: undefined }));
           }}
-          placeholder="Contoh: makan siang di kantin"
+          placeholder={t('transaction.descriptionPlaceholder')}
           maxLength={140}
           error={errors.description}
         />
 
         <SelectField
-          label="Periode"
+          label={t('transaction.periodLabel')}
           icon="calendar-outline"
           value={selectedPeriod?.name ?? null}
-          placeholder="Pilih periode"
+          placeholder={t('transaction.periodPlaceholder')}
           onPress={() => setActiveSheet('period')}
         />
 
         <SelectField
-          label="Kategori"
+          label={t('transaction.categoryLabel')}
           icon="pricetag-outline"
           value={selectedCategory?.name ?? null}
-          placeholder="Pilih kategori"
+          placeholder={t('transaction.categoryPlaceholder')}
           error={errors.category}
           onPress={() => setActiveSheet('category')}
         />
 
         <SelectField
-          label="Tanggal"
+          label={t('transaction.dateLabel')}
           icon="calendar-clear-outline"
           value={formatDate(date)}
-          placeholder="Pilih tanggal"
+          placeholder={t('transaction.datePlaceholder')}
           onPress={() => setActiveSheet('date')}
         />
 
         <Button
-          label={isEditing ? 'Simpan Perubahan' : 'Simpan Transaksi'}
+          label={isEditing ? t('common.saveChanges') : t('transaction.saveNew')}
           onPress={handleSubmit}
           isLoading={isSaving}
           size="lg"
@@ -183,7 +184,7 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
 
         {transaction ? (
           <Button
-            label="Hapus Transaksi"
+            label={t('transaction.deleteButton')}
             variant="ghost"
             onPress={() => handleDelete(transaction.id)}
             isLoading={deleteTransaction.isPending}
@@ -194,7 +195,7 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
 
       <OptionSheet
         visible={activeSheet === 'period'}
-        title="Pilih Periode"
+        title={t('transaction.choosePeriod')}
         options={periods.map((period) => ({ value: period.id, label: period.name }))}
         selectedValue={resolvedPeriodId}
         onSelect={setPeriodId}
@@ -203,7 +204,7 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
 
       <OptionSheet
         visible={activeSheet === 'category'}
-        title="Pilih Kategori"
+        title={t('transaction.chooseCategory')}
         options={categoriesForType.map((category) => ({
           value: category.id,
           label: category.name,

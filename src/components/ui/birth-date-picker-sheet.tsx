@@ -1,9 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
-import { DAY_NAMES, MONTH_NAMES, formatDate, parseDateOnly, toDateOnly } from '@/lib/utils/format';
+import { formatDate, getDayNames, getMonthNames, parseDateOnly, toDateOnly } from '@/lib/utils/format';
 
 interface BirthDatePickerSheetProps {
   visible: boolean;
@@ -21,6 +22,9 @@ interface CalendarProps {
 const DEFAULT_VIEW_DATE = '2000-01-01';
 
 const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
+  const { t } = useTranslation();
+  const monthNames = getMonthNames();
+  const dayNames = getDayNames();
   const initial = parseDateOnly(value ?? DEFAULT_VIEW_DATE);
   const [viewYear, setViewYear] = useState(initial.getFullYear());
   const [viewMonth, setViewMonth] = useState(initial.getMonth());
@@ -62,7 +66,7 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
       <>
         <View className="mb-4 flex-row items-center justify-between">
           <Pressable
-            accessibilityLabel="Dekade sebelumnya"
+            accessibilityLabel={t('ui.prevDecade')}
             disabled={!canPrevDecade}
             onPress={() => setViewYear(decadeStart - 10)}
             className={`h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 ${
@@ -75,7 +79,7 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
             {decadeStart} - {Math.min(decadeStart + 9, currentYear)}
           </Text>
           <Pressable
-            accessibilityLabel="Dekade berikutnya"
+            accessibilityLabel={t('ui.nextDecade')}
             disabled={!canNextDecade}
             onPress={() => setViewYear(decadeStart + 10)}
             className={`h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 ${
@@ -94,7 +98,7 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
               <View key={year} className="w-1/3 p-1">
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`Tahun ${year}`}
+                  accessibilityLabel={t('ui.year', { year })}
                   disabled={isFuture}
                   onPress={() => {
                     setViewYear(year);
@@ -125,14 +129,14 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
 
         <View className="mt-4 flex-row gap-2">
           <Button
-            label="Kembali ke kalender"
+            label={t('ui.backToCalendar')}
             variant="secondary"
             size="sm"
             onPress={() => setMode('calendar')}
           />
           {value ? (
             <Button
-              label="Kosongkan"
+              label={t('ui.clear')}
               variant="secondary"
               size="sm"
               onPress={() => {
@@ -150,19 +154,19 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
     <>
       <View className="mb-4 flex-row items-center justify-between">
         <Pressable
-          accessibilityLabel="Bulan sebelumnya"
+          accessibilityLabel={t('ui.prevMonth')}
           onPress={() => shiftMonth(-1)}
           className="h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800"
         >
           <Ionicons name="chevron-back" size={18} color="#64748B" />
         </Pressable>
-        <Pressable accessibilityLabel="Pilih tahun" onPress={() => setMode('years')}>
+        <Pressable accessibilityLabel={t('ui.chooseYear')} onPress={() => setMode('years')}>
           <Text className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            {MONTH_NAMES[viewMonth]} {viewYear}
+            {monthNames[viewMonth]} {viewYear}
           </Text>
         </Pressable>
         <Pressable
-          accessibilityLabel="Bulan berikutnya"
+          accessibilityLabel={t('ui.nextMonth')}
           onPress={() => shiftMonth(1)}
           className="h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800"
         >
@@ -171,7 +175,7 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
       </View>
 
       <View className="mb-1 flex-row">
-        {DAY_NAMES.map((day) => (
+        {dayNames.map((day) => (
           <Text
             key={day}
             className="flex-1 text-center text-[11px] font-semibold uppercase text-slate-400"
@@ -227,7 +231,7 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
       {value ? (
         <View className="mt-4 flex-row">
           <Button
-            label="Kosongkan"
+            label={t('ui.clear')}
             variant="secondary"
             size="sm"
             onPress={() => {
@@ -246,13 +250,17 @@ export const BirthDatePickerSheet = ({
   value,
   onSelect,
   onClose,
-}: BirthDatePickerSheetProps) => (
-  <BottomSheet
-    visible={visible}
-    title="Pilih Tanggal Lahir"
-    subtitle={value ? formatDate(value) : 'Belum dipilih'}
-    onClose={onClose}
-  >
-    <Calendar key={value ?? 'empty'} value={value} onSelect={onSelect} onClose={onClose} />
-  </BottomSheet>
-);
+}: BirthDatePickerSheetProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <BottomSheet
+      visible={visible}
+      title={t('ui.chooseBirthDate')}
+      subtitle={value ? formatDate(value) : t('ui.notSelected')}
+      onClose={onClose}
+    >
+      <Calendar key={value ?? 'empty'} value={value} onSelect={onSelect} onClose={onClose} />
+    </BottomSheet>
+  );
+};

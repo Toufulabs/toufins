@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { PeriodForm } from '@/components/periods/period-form';
 import { AppHeader } from '@/components/ui/app-header';
 import { Screen } from '@/components/ui/screen';
@@ -8,6 +9,7 @@ import type { Period, PeriodInput } from '@/types';
 
 const EditPeriodScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const periodsQuery = usePeriods();
   const updatePeriod = useUpdatePeriod();
@@ -22,11 +24,11 @@ const EditPeriodScreen = () => {
   };
 
   const renderBody = () => {
-    if (periodsQuery.isLoading) return <LoadingState message="Memuat periode..." />;
+    if (periodsQuery.isLoading) return <LoadingState message={t('period.loading')} />;
     if (periodsQuery.isError || !period) {
       return (
         <ErrorState
-          message="Periode tidak ditemukan atau gagal dimuat."
+          message={t('period.notFound')}
           onRetry={() => void periodsQuery.refetch()}
         />
       );
@@ -44,8 +46,8 @@ const EditPeriodScreen = () => {
   return (
     <Screen>
       <AppHeader
-        title="Edit Periode"
-        subtitle="Periode dipakai untuk mengelompokkan transaksi."
+        title={t('period.editTitle')}
+        subtitle={t('period.subtitle')}
         onBack={() => router.back()}
       />
       {renderBody()}

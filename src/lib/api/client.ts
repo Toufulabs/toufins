@@ -1,5 +1,6 @@
 import { AppConfig } from '@/lib/config';
-import { ApiError, NETWORK_ERROR_MESSAGE, OFFLINE_MESSAGE, apiErrorFromPayload } from '@/lib/errors';
+import { ApiError, apiErrorFromPayload } from '@/lib/errors';
+import { translate } from '@/lib/i18n';
 import { tokenStore } from '@/lib/token-store';
 import type { ApiRequestOptions, ApiErrorPayload, HttpMethod, QueryParams } from '@/types';
 
@@ -113,9 +114,9 @@ const request = async <T>(path: string, options: ApiRequestOptions = {}): Promis
   } catch (error) {
     if (error instanceof ApiError) throw error;
     if (error instanceof Error && error.name === 'AbortError') {
-      throw new ApiError(OFFLINE_MESSAGE, 408, 'timeout');
+      throw new ApiError(translate('errors.offline'), 408, 'timeout');
     }
-    throw new ApiError(NETWORK_ERROR_MESSAGE, 0, 'network');
+    throw new ApiError(translate('errors.network'), 0, 'network');
   } finally {
     clearTimeout(timeout);
   }

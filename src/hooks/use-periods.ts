@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { errorMessage } from '@/lib/errors';
+import { translate } from '@/lib/i18n';
 import { queryKeys } from '@/lib/query-keys';
 import { periodsService } from '@/services/periods.service';
 import { useAuthStore } from '@/stores/auth-store';
@@ -34,7 +35,7 @@ export const useCreatePeriod = () => {
     mutationFn: (input: PeriodInput) => periodsService.create(input),
     onSuccess: async (period: Period) => {
       await invalidate();
-      showToast(`Periode "${period.name}" ditambahkan.`, 'success');
+      showToast(translate('toast.periodAdded', { name: period.name }), 'success');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });
@@ -48,7 +49,7 @@ export const useUpdatePeriod = () => {
       periodsService.update(id, input),
     onSuccess: async () => {
       await invalidate();
-      showToast('Periode berhasil diperbarui.', 'success');
+      showToast(translate('toast.periodUpdated'), 'success');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });
@@ -61,7 +62,7 @@ export const useDeletePeriod = () => {
     mutationFn: (id: string) => periodsService.remove(id),
     onSuccess: async () => {
       await invalidate();
-      showToast('Periode dihapus.', 'success');
+      showToast(translate('toast.periodDeleted'), 'success');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });

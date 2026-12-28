@@ -93,7 +93,7 @@ describe('useConfirmStore', () => {
 
 describe('usePreferencesStore', () => {
   beforeEach(() => {
-    usePreferencesStore.setState({ themeMode: 'system' });
+    usePreferencesStore.setState({ themeMode: 'system', language: 'id' });
   });
 
   it('mengganti tema', () => {
@@ -104,11 +104,24 @@ describe('usePreferencesStore', () => {
     expect(usePreferencesStore.getState().themeMode).toBe('light');
   });
 
-  it('menyimpan hanya themeMode ke storage', async () => {
+  it('mengganti bahasa', () => {
+    expect(usePreferencesStore.getState().language).toBe('id');
+    usePreferencesStore.getState().setLanguage('en');
+    expect(usePreferencesStore.getState().language).toBe('en');
+    usePreferencesStore.getState().setLanguage('id');
+    expect(usePreferencesStore.getState().language).toBe('id');
+  });
+
+  it('menyimpan themeMode dan language ke storage', async () => {
     jest.useFakeTimers();
     expect(
-      usePreferencesStore.persist.getOptions().partialize?.({ themeMode: 'dark', setThemeMode: jest.fn() }),
-    ).toEqual({ themeMode: 'dark' });
+      usePreferencesStore.persist.getOptions().partialize?.({
+        themeMode: 'dark',
+        language: 'en',
+        setThemeMode: jest.fn(),
+        setLanguage: jest.fn(),
+      }),
+    ).toEqual({ themeMode: 'dark', language: 'en' });
     jest.useRealTimers();
   });
 

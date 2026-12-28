@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, ScrollView, View } from 'react-native';
 import { TransactionItem } from '@/components/transactions/transaction-item';
 import { TransactionListSkeleton } from '@/components/transactions/transaction-list-skeleton';
@@ -19,13 +20,9 @@ import type { Transaction, TransactionType } from '@/types';
 
 type ActiveSheet = 'period' | 'category' | 'type' | null;
 
-const TYPE_LABEL: Record<TransactionType, string> = {
-  income: 'Pemasukan',
-  expense: 'Pengeluaran',
-};
-
 const TransactionsScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const periodsQuery = usePeriods();
   const categoriesQuery = useCategories();
 
@@ -62,10 +59,15 @@ const TransactionsScreen = () => {
     0,
   );
 
-  const periodLabel = periods.find((period) => period.id === periodId)?.name ?? 'Periode';
+  const periodLabel =
+    periods.find((period) => period.id === periodId)?.name ?? t('transaction.periodLabel');
   const categoryLabel =
-    categories.find((category) => category.id === categoryId)?.name ?? 'Kategori';
-  const typeLabel = type ? TYPE_LABEL[type] : 'Tipe';
+    categories.find((category) => category.id === categoryId)?.name ?? t('transaction.categoryLabel');
+  const typeLabel = type
+    ? type === 'income'
+      ? t('transaction.typeIncome')
+      : t('transaction.typeExpense')
+    : t('transaction.typeLabel');
 
   const openTransaction = (transaction: Transaction) =>
     router.push({ pathname: '/transaction/[id]', params: { id: transaction.id } });
@@ -73,15 +75,18 @@ const TransactionsScreen = () => {
   return (
     <View className="flex-1 bg-brand-500 dark:bg-slate-950">
       <AppHeader
-        title="Transaksi"
+        title={t('transactions.title')}
         subtitle={
           transactionsQuery.isLoading
-            ? 'Memuat transaksi...'
-            : `${transactions.length} transaksi · ${formatCurrency(totalAmount)}`
+            ? t('transactions.loading')
+            : t('transactions.count', {
+                count: transactions.length,
+                amount: formatCurrency(totalAmount),
+              })
         }
         right={
           <IconButton
-            accessibilityLabel="Urutkan tanggal"
+            accessibilityLabel={t('transactions.sortDate')}
             onPress={() => setAscending((previous) => !previous)}
             icon={
               <Ionicons name={ascending ? 'arrow-up' : 'arrow-down'} size={19} color="#FFFFFF" />
@@ -95,11 +100,11 @@ const TransactionsScreen = () => {
           <TextField
             value={search}
             onChangeText={setSearch}
-            placeholder="Cari deskripsi transaksi..."
+            placeholder={t('transactions.searchPlaceholder')}
             leftAdornment={<Ionicons name="search" size={16} color="#94A3B8" />}
             rightAdornment={
               search.length > 0 ? (
-                <Pressable accessibilityLabel="Bersihkan pencarian" onPress={() => setSearch('')}>
+                <Pressable accessibilityLabel={t('transactions.clearSearch')} onPress={() => setSearch('')}>
                   <Ionicons name="close-circle" size={16} color="#94A3B8" />
                 </Pressable>
               ) : null
@@ -140,7 +145,7 @@ const TransactionsScreen = () => {
             </View>
           ) : transactionsQuery.isError ? (
             <ErrorState
-              message="Gagal memuat transaksi. Periksa koneksi internet Anda."
+              message={t('transactions.loadError')}
               onRetry={() => void transactionsQuery.refetch()}
             />
           ) : (
@@ -155,8 +160,8 @@ const TransactionsScreen = () => {
               ListEmptyComponent={
                 <EmptyState
                   icon="receipt-outline"
-                  title="Belum ada transaksi"
-                  description="Ubah filter atau tambahkan transaksi baru."
+                  title={t('transactions.emptyTitle')}
+                  description={t('transactions.emptyDescription')}
                 />
               }
               renderItem={({ item }) => (
@@ -187,16 +192,16 @@ const TransactionsScreen = () => {
       </View>
 
       <Fab
-        accessibilityLabel="Tambah transaksi"
-        label="Transaksi"
+        accessibilityLabel={t('dashboard.addTransaction')}
+        label={t('dashboard.fabTransaction')}
         onPress={() => router.push('/transaction/new')}
       />
 
       <OptionSheet
         visible={activeSheet === 'period'}
-        title="Filter Periode"
+        title={t('transactions.filterPeriod')}
         options={[
-          { value: null, label: 'Semua Periode' },
+          { value: null, label: t('transactions.allPeriods') },
           ...periods.map((period) => ({ value: period.id, label: period.name })),
         ]}
         selectedValue={periodId}
@@ -206,9 +211,9 @@ const TransactionsScreen = () => {
 
       <OptionSheet
         visible={activeSheet === 'category'}
-        title="Filter Kategori"
+        title={t('transactions.filterCategory')}
         options={[
-          { value: null, label: 'Semua Kategori' },
+          { value: null, label: t('transactions.allCategories') },
           ...categories.map((category) => ({ value: category.id, label: category.name })),
         ]}
         selectedValue={categoryId}
@@ -218,11 +223,11 @@ const TransactionsScreen = () => {
 
       <OptionSheet
         visible={activeSheet === 'type'}
-        title="Filter Tipe"
+        title={t('transactions.filterType')}
         options={[
-          { value: null, label: 'Semua Tipe' },
-          { value: 'expense', label: 'Pengeluaran' },
-          { value: 'income', label: 'Pemasukan' },
+          { value: null, label: t('transactions.allTypes') },
+          { value: 'expense', label: t('transaction.typeExpense') },
+          { value: 'income', label: t('transaction.typeIncome') },
         ]}
         selectedValue={type}
         onSelect={(value) => setType(value as TransactionType | null)}

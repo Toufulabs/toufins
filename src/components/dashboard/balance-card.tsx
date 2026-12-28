@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useIsDarkMode } from '@/hooks/use-theme';
@@ -49,6 +50,7 @@ export const BalanceCard = ({
 }: BalanceCardProps) => {
   const [hidden, setHidden] = useState(true);
   const colors = getIconColors(useIsDarkMode());
+  const { t } = useTranslation();
   const isNegative = balance < 0;
   const totalFlow = totalIncome + totalExpenses;
   const incomeShare = totalFlow === 0 ? 0 : percentageOfTotal(totalIncome, totalFlow);
@@ -60,7 +62,7 @@ export const BalanceCard = ({
       <View className="flex-row items-start justify-between gap-3">
         <View className="flex-1">
           <Text className="text-[11px] font-semibold tracking-[0.06em] text-slate-500 uppercase dark:text-slate-400">
-            Sisa Saldo {periodName ? `· ${periodName}` : ''}
+            {t('balance.remaining')} {periodName ? `· ${periodName}` : ''}
           </Text>
           <View className="mt-2 flex-row items-center gap-2">
             <Text
@@ -73,7 +75,7 @@ export const BalanceCard = ({
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={hidden ? 'Tampilkan saldo' : 'Sembunyikan saldo'}
+              accessibilityLabel={hidden ? t('balance.show') : t('balance.hide')}
               onPress={() => setHidden((previous) => !previous)}
               hitSlop={6}
               className="h-10 w-10 items-center justify-center rounded-2xl bg-brand-50 active:bg-brand-100 dark:bg-slate-900"
@@ -91,7 +93,7 @@ export const BalanceCard = ({
       <View className="mt-5 flex-row gap-5">
         <View className="flex-1">
           <Text className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-            Pemasukan
+            {t('balance.income')}
           </Text>
           <Text className="mt-1 text-[17px] font-extrabold tracking-tight text-brand-500 dark:text-brand-50">
             {formatCurrency(totalIncome)}
@@ -104,7 +106,7 @@ export const BalanceCard = ({
         </View>
         <View className="flex-1">
           <Text className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-            Pengeluaran
+            {t('balance.expense')}
           </Text>
           <Text className="mt-1 text-[17px] font-extrabold tracking-tight text-brand-500 dark:text-brand-50">
             {formatCurrency(totalExpenses)}
@@ -119,7 +121,7 @@ export const BalanceCard = ({
 
       <View className="mt-5 flex-row items-center justify-between border-t border-brand-100 pt-3 dark:border-slate-800">
         <Text className="text-[10px] font-bold tracking-[0.12em] text-slate-500 uppercase dark:text-slate-400">
-          Total semua periode
+          {t('balance.totalAllPeriods')}
         </Text>
         {allPeriodsLoading ? (
           <View className="h-4 w-24 rounded-md bg-brand-50 dark:bg-slate-800" />

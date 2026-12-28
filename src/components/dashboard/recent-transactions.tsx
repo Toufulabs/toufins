@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { TransactionItem } from '@/components/transactions/transaction-item';
 import { TransactionListSkeleton } from '@/components/transactions/transaction-list-skeleton';
@@ -29,6 +30,7 @@ export const RecentTransactions = ({
   onSeeAll,
   limit = 5,
 }: RecentTransactionsProps) => {
+  const { t } = useTranslation();
   const colors = getIconColors(useIsDarkMode());
 
   if (transactions.length === 0) {
@@ -36,8 +38,8 @@ export const RecentTransactions = ({
       <Card className="mx-5">
         <EmptyState
           icon="receipt-outline"
-          title="Belum ada transaksi"
-          description="Transaksi yang Anda catat akan muncul di sini."
+          title={t('recent.emptyTitle')}
+          description={t('recent.emptyDescription')}
         />
       </Card>
     );
@@ -63,7 +65,7 @@ export const RecentTransactions = ({
           onPress={onSeeAll}
           className="text-sm font-bold text-accent-700 dark:text-accent-300"
         >
-          Lihat semua transaksi
+          {t('recent.seeAll')}
         </Text>
         <Ionicons name="arrow-forward" size={14} color={colors.accent} />
       </View>

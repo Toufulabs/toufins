@@ -17,7 +17,9 @@ import { useInfiniteTransactions, useTransactions } from '@/hooks/use-transactio
 import { useCurrentUser, useAuthReady, useSignOut } from '@/hooks/use-auth';
 import { useIsDarkMode, useThemeMode } from '@/hooks/use-theme';
 import { APP_VERSION } from '@/lib/app-info';
+import { i18n } from '@/lib/i18n';
 import { confirm } from '@/stores/confirm-store';
+import { usePreferencesStore } from '@/stores/preferences-store';
 import {
   makeCategory,
   makePeriod,
@@ -408,6 +410,14 @@ describe('TransactionsScreen', () => {
 
     await waitFor(() => expect(getAllByText('Pemasukan')).toHaveLength(1));
     await fireEvent.press(getByText('Pemasukan'));
+    const expenseOptions = getAllByText('Pengeluaran');
+    await fireEvent.press(expenseOptions[expenseOptions.length - 1]);
+    expect(infiniteTransactionsMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ type: 'expense' }),
+    );
+
+    await waitFor(() => expect(getAllByText('Pengeluaran')).toHaveLength(1));
+    await fireEvent.press(getByText('Pengeluaran'));
     await fireEvent.press(getByText('Semua Tipe'));
     expect(infiniteTransactionsMock).toHaveBeenLastCalledWith(
       expect.objectContaining({ type: null }),
@@ -603,8 +613,10 @@ describe('CategoriesScreen', () => {
 });
 
 describe('SettingsScreen', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     jest.clearAllMocks();
+    usePreferencesStore.setState({ language: 'id', themeMode: 'system' });
+    await i18n.changeLanguage('id');
     currentUserMock.mockReturnValue(user);
     themeModeMock.mockReturnValue({ themeMode: 'system', setThemeMode: jest.fn() });
     signOutMock.mockReturnValue({ mutate: jest.fn(), isPending: false });
@@ -631,6 +643,16 @@ describe('SettingsScreen', () => {
 
     await fireEvent.press(getByText('Keluar'));
     await waitFor(() => expect(mutate).toHaveBeenCalled());
+  });
+
+  it('mengganti bahasa aplikasi', async () => {
+    const { getByText } = await render(<SettingsScreen />);
+    await fireEvent.press(getByText('English'));
+    expect(getByText('Settings')).toBeTruthy();
+    expect(usePreferencesStore.getState().language).toBe('en');
+    await fireEvent.press(getByText('Indonesian'));
+    expect(getByText('Pengaturan')).toBeTruthy();
+    expect(usePreferencesStore.getState().language).toBe('id');
   });
 
   it('merender fallback tanpa user dan membatalkan keluar', async () => {

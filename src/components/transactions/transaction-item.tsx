@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { hexToRgba } from '@/lib/utils/color';
 import { formatCurrency, formatDate } from '@/lib/utils/format';
@@ -11,12 +12,13 @@ interface TransactionItemProps {
 }
 
 export const TransactionItem = ({ transaction, category, onPress }: TransactionItemProps) => {
+  const { t } = useTranslation();
   const isIncome = transaction.type === 'income';
   const accent = isIncome ? '#16A34A' : (category?.color ?? '#64748B');
   const title =
     transaction.description.length > 0
       ? transaction.description
-      : (category?.name ?? 'Tanpa kategori');
+      : (category?.name ?? t('common.noCategory'));
 
   return (
     <Pressable
@@ -42,7 +44,7 @@ export const TransactionItem = ({ transaction, category, onPress }: TransactionI
           {title}
         </Text>
         <Text numberOfLines={1} className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-          {category?.name ?? 'Tanpa kategori'} · {formatDate(transaction.transactionDate)}
+          {category?.name ?? t('common.noCategory')} · {formatDate(transaction.transactionDate)}
         </Text>
       </View>
 

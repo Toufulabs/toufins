@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { SelectField } from '@/components/ui/select-field';
@@ -32,10 +33,13 @@ export const SearchSelectField = ({
   onChange,
   icon,
   error,
-  searchPlaceholder = 'Cari...',
-  emptyText = 'Tidak ada pilihan yang cocok.',
+  searchPlaceholder,
+  emptyText,
 }: SearchSelectFieldProps) => {
+  const { t } = useTranslation();
   const colors = getIconColors(useIsDarkMode());
+  const resolvedSearchPlaceholder = searchPlaceholder ?? t('ui.searchPlaceholder');
+  const resolvedEmptyText = emptyText ?? t('ui.searchEmpty');
   const [visible, setVisible] = useState(false);
   const [query, setQuery] = useState('');
   const normalized = query.trim().toLowerCase();
@@ -69,7 +73,7 @@ export const SearchSelectField = ({
           <TextField
             value={query}
             onChangeText={setQuery}
-            placeholder={searchPlaceholder}
+            placeholder={resolvedSearchPlaceholder}
             autoCorrect={false}
             autoCapitalize="none"
             leftAdornment={<Ionicons name="search-outline" size={16} color="#94A3B8" />}
@@ -81,7 +85,7 @@ export const SearchSelectField = ({
           >
             {filtered.length === 0 ? (
               <Text className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
-                {emptyText}
+                {resolvedEmptyText}
               </Text>
             ) : (
               filtered.map((option, index) => {

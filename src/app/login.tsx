@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import logoDark from '@/assets/images/logo.png';
@@ -9,9 +10,9 @@ import { useCurrentUser, useSignIn } from '@/hooks/use-auth';
 import { useIsDarkMode } from '@/hooks/use-theme';
 
 const FEATURES = [
-  { icon: 'wallet-outline', label: 'Catat pemasukan & pengeluaran harian' },
-  { icon: 'pie-chart-outline', label: 'Ringkasan otomatis per periode' },
-  { icon: 'cloud-done-outline', label: 'Tersinkron dengan akun Google Anda' },
+  { icon: 'wallet-outline', labelKey: 'login.feature1' },
+  { icon: 'pie-chart-outline', labelKey: 'login.feature2' },
+  { icon: 'cloud-done-outline', labelKey: 'login.feature3' },
 ] as const;
 
 const LoginScreen = () => {
@@ -20,6 +21,7 @@ const LoginScreen = () => {
   const user = useCurrentUser();
   const isDark = useIsDarkMode();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (user) router.replace('/dashboard');
@@ -56,27 +58,27 @@ const LoginScreen = () => {
               toufins<Text className="text-accent">.</Text>
             </Text>
             <Text className="mt-1 text-sm font-semibold text-brand-50/85">
-              Keuangan rapi, hidup lebih tenang.
+              {t('login.tagline')}
             </Text>
           </View>
         </View>
 
         <View className="-mt-8 flex-1 rounded-t-[2rem] bg-white px-6 pt-7 pb-12 dark:bg-slate-950">
           <Text className="text-[26px] leading-[1.15] font-extrabold tracking-tight text-brand-500 dark:text-brand-50">
-            Kelola uang bulanan, tanpa ribet.
+            {t('login.headline')}
           </Text>
           <Text className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-            Catat, atur, dan pantau keuangan bulananmu dengan mudah dan rapi.
+            {t('login.description')}
           </Text>
 
           <View className="mt-7 gap-4">
             {FEATURES.map((feature) => (
-              <View key={feature.label} className="flex-row items-center gap-3">
+              <View key={feature.labelKey} className="flex-row items-center gap-3">
                 <View className="h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 dark:bg-slate-900">
                   <Ionicons name={feature.icon} size={19} color={isDark ? '#FF8A36' : '#172B4D'} />
                 </View>
                 <Text className="flex-1 text-sm leading-5 font-semibold text-brand-500 dark:text-brand-50">
-                  {feature.label}
+                  {t(feature.labelKey)}
                 </Text>
               </View>
             ))}
@@ -84,7 +86,7 @@ const LoginScreen = () => {
 
           <View className="mt-8 gap-3">
             <Button
-              label={signIn.isPending ? 'Sedang masuk...' : 'Masuk dengan Google'}
+              label={signIn.isPending ? t('login.signingIn') : t('login.signInGoogle')}
               onPress={() => signIn.mutate()}
               isLoading={signIn.isPending}
               size="lg"
@@ -96,7 +98,7 @@ const LoginScreen = () => {
           </View>
 
           <Text className="mt-5 text-center text-xs font-medium text-slate-500 dark:text-slate-400">
-            Dikembangkan oleh Komunitas Toufulabs
+            {t('login.credit')}
           </Text>
         </View>
       </ScrollView>

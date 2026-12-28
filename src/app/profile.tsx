@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { ProfileForm } from '@/components/profile/profile-form';
 import { AppHeader } from '@/components/ui/app-header';
 import { Screen } from '@/components/ui/screen';
@@ -8,6 +9,7 @@ import type { ProfileInput } from '@/types';
 
 const ProfileScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const user = useCurrentUser();
   const updateProfile = useUpdateProfile();
   const currencyOptions = useCurrencyOptions();
@@ -23,8 +25,8 @@ const ProfileScreen = () => {
   return (
     <Screen>
       <AppHeader
-        title="Ubah Profil"
-        subtitle="Perbarui data profil Anda."
+        title={t('profile.title')}
+        subtitle={t('profile.subtitle')}
         onBack={() => router.back()}
       />
       <ProfileForm

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { errorMessage } from '@/lib/errors';
+import { translate } from '@/lib/i18n';
 import { queryKeys } from '@/lib/query-keys';
 import { categoriesService } from '@/services/categories.service';
 import { useAuthStore } from '@/stores/auth-store';
@@ -34,7 +35,7 @@ export const useCreateCategory = () => {
     mutationFn: (input: CategoryInput) => categoriesService.create(input),
     onSuccess: async (category) => {
       await invalidate();
-      showToast(`Kategori "${category.name}" ditambahkan.`, 'success');
+      showToast(translate('toast.categoryAdded', { name: category.name }), 'success');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });
@@ -48,7 +49,7 @@ export const useUpdateCategory = () => {
       categoriesService.update(id, input),
     onSuccess: async () => {
       await invalidate();
-      showToast('Kategori berhasil diperbarui.', 'success');
+      showToast(translate('toast.categoryUpdated'), 'success');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });
@@ -61,7 +62,7 @@ export const useDeleteCategory = () => {
     mutationFn: (id: string) => categoriesService.remove(id),
     onSuccess: async () => {
       await invalidate();
-      showToast('Kategori dihapus.', 'success');
+      showToast(translate('toast.categoryDeleted'), 'success');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });

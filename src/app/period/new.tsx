@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { PeriodForm } from '@/components/periods/period-form';
 import { AppHeader } from '@/components/ui/app-header';
 import { Screen } from '@/components/ui/screen';
@@ -7,6 +8,7 @@ import type { PeriodInput } from '@/types';
 
 const NewPeriodScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const periodsQuery = usePeriods();
   const createPeriod = useCreatePeriod();
   const periods = periodsQuery.data ?? [];
@@ -22,8 +24,8 @@ const NewPeriodScreen = () => {
   return (
     <Screen>
       <AppHeader
-        title="Periode Baru"
-        subtitle="Periode dipakai untuk mengelompokkan transaksi."
+        title={t('period.newTitle')}
+        subtitle={t('period.subtitle')}
         onBack={() => router.back()}
       />
       <PeriodForm

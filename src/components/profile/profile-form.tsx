@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
 import { BirthDatePickerSheet } from '@/components/ui/birth-date-picker-sheet';
 import { Button } from '@/components/ui/button';
@@ -33,6 +34,7 @@ export const ProfileForm = ({
   isSubmitting,
   onSubmit,
 }: ProfileFormProps) => {
+  const { t } = useTranslation();
   const [name, setName] = useState(initialDisplayName);
   const [phoneNumber, setPhoneNumber] = useState(initialPhoneNumber);
   const [birthDate, setBirthDate] = useState(initialBirthDate);
@@ -45,17 +47,17 @@ export const ProfileForm = ({
   const handleSubmit = () => {
     const trimmedName = name.trim();
     if (trimmedName.length === 0) {
-      setNameError('Nama wajib diisi.');
+      setNameError(t('profile.nameRequired'));
       return;
     }
     if (trimmedName.length > 80) {
-      setNameError('Nama maksimal 80 karakter.');
+      setNameError(t('profile.nameMax'));
       return;
     }
 
     const compactPhone = phoneNumber.trim().replace(/[\s-]/g, '');
     if (compactPhone.length > 0 && !PHONE_PATTERN.test(compactPhone)) {
-      setPhoneError('Nomor HP tidak valid.');
+      setPhoneError(t('profile.phoneInvalid'));
       return;
     }
 
@@ -76,21 +78,21 @@ export const ProfileForm = ({
         showsVerticalScrollIndicator={false}
       >
         <TextField
-          label="Nama tampilan"
+          label={t('profile.nameLabel')}
           value={name}
           onChangeText={(text) => {
             setName(text);
             setNameError(null);
           }}
-          placeholder="Contoh: Wildan"
+          placeholder={t('profile.namePlaceholder')}
           maxLength={80}
           autoFocus
-          helper="Nama ini tampil di beranda dan pengaturan."
+          helper={t('profile.nameHelper')}
           error={nameError}
         />
 
         <TextField
-          label="Nomor HP"
+          label={t('profile.phoneLabel')}
           value={phoneNumber}
           onChangeText={(text) => {
             setPhoneNumber(text);
@@ -98,45 +100,45 @@ export const ProfileForm = ({
           }}
           placeholder="08123456789"
           keyboardType="phone-pad"
-          helper="Opsional. 8-15 digit, boleh diawali +."
+          helper={t('profile.phoneHelper')}
           error={phoneError}
         />
 
         <View className="gap-1">
           <SelectField
-            label="Tanggal lahir"
+            label={t('profile.birthDateLabel')}
             value={birthDate ? formatDate(birthDate) : null}
-            placeholder="Pilih tanggal lahir"
+            placeholder={t('profile.birthDatePlaceholder')}
             icon="calendar-outline"
             onPress={() => setBirthPickerVisible(true)}
           />
           <Text className="text-[11px] text-slate-500 dark:text-slate-400">
-            Opsional. Pilih lewat kalender.
+            {t('profile.birthDateHelper')}
           </Text>
         </View>
 
         <SearchSelectField
-          label="Zona waktu"
+          label={t('profile.timezoneLabel')}
           value={timezone}
-          placeholder="Pilih zona waktu"
+          placeholder={t('profile.timezonePlaceholder')}
           icon="time-outline"
           options={TIMEZONE_OPTIONS}
           onChange={setTimezone}
-          searchPlaceholder="Cari zona waktu..."
+          searchPlaceholder={t('profile.timezoneSearch')}
         />
 
         <SearchSelectField
-          label="Mata uang"
+          label={t('profile.currencyLabel')}
           value={currency}
-          placeholder="Pilih mata uang"
+          placeholder={t('profile.currencyPlaceholder')}
           icon="cash-outline"
           options={currencyOptions}
           onChange={setCurrency}
-          searchPlaceholder="Cari mata uang..."
+          searchPlaceholder={t('profile.currencySearch')}
         />
 
         <Button
-          label="Simpan Perubahan"
+          label={t('common.saveChanges')}
           onPress={handleSubmit}
           isLoading={isSubmitting}
           fullWidth

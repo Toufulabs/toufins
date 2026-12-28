@@ -1,3 +1,4 @@
+import { translate } from '@/lib/i18n';
 import type { ApiErrorPayload, ApiErrorResponse } from '@/types';
 
 export class ApiError extends Error {
@@ -19,12 +20,12 @@ export const NETWORK_ERROR_MESSAGE =
   'Gagal terhubung ke server. Periksa koneksi internet Anda.';
 export const OFFLINE_MESSAGE = 'Permintaan dibatalkan karena waktu habis.';
 
-const DEFAULT_PG_MESSAGES: Record<string, string> = {
-  '23505': 'Data sudah ada. Periksa kembali.',
-  '23503': 'Data terkait masih dipakai dan tidak dapat dihapus.',
-  '42501': 'Anda tidak memiliki izin untuk aksi ini.',
-  '23514': 'Data tidak valid. Periksa kembali isian Anda.',
-  '22P02': 'Format data tidak dikenali server.',
+const DEFAULT_PG_MESSAGES: Record<string, 'errors.duplicate' | 'errors.referenced' | 'errors.forbidden' | 'errors.invalidData' | 'errors.invalidFormat'> = {
+  '23505': 'errors.duplicate',
+  '23503': 'errors.referenced',
+  '42501': 'errors.forbidden',
+  '23514': 'errors.invalidData',
+  '22P02': 'errors.invalidFormat',
 };
 
 interface ErrorLike {
@@ -47,19 +48,29 @@ export const toApiError = (
     return new ApiError(overrideMessages[code], candidate.status ?? 400, code, candidate.details);
   }
   if (code && DEFAULT_PG_MESSAGES[code]) {
-    return new ApiError(DEFAULT_PG_MESSAGES[code], candidate.status ?? 400, code, candidate.details);
+    return new ApiError(
+      translate(DEFAULT_PG_MESSAGES[code]),
+      candidate.status ?? 400,
+      code,
+      candidate.details,
+    );
   }
 
   const message = candidate.message?.trim();
   if (message) return new ApiError(message, candidate.status ?? 400, code, candidate.details);
 
-  return new ApiError(GENERIC_ERROR_MESSAGE, candidate.status ?? 0, code, candidate.details);
+  return new ApiError(
+    translate('errors.generic'),
+    candidate.status ?? 0,
+    code,
+    candidate.details,
+  );
 };
 
 export const errorMessage = (error: unknown): string => {
   if (error instanceof ApiError) return error.message;
   if (error instanceof Error && error.message) return error.message;
-  return GENERIC_ERROR_MESSAGE;
+  return translate('errors.generic');
 };
 
 export const apiErrorFromPayload = (
@@ -67,7 +78,7 @@ export const apiErrorFromPayload = (
   status: number,
 ): ApiError => {
   const envelope = (payload as ApiErrorResponse).error;
-  const message = envelope?.message ?? payload.message ?? GENERIC_ERROR_MESSAGE;
+  const message = envelope?.message ?? payload.message ?? translate('errors.generic');
   const code = envelope?.code ?? payload.code;
   const details = envelope?.details ?? payload.details;
   return new ApiError(message, status, code, details);

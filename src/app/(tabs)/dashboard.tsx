@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { Image, Text, View } from 'react-native';
 import { BalanceCard, BalanceCardSkeleton } from '@/components/dashboard/balance-card';
 import {
@@ -55,6 +56,7 @@ const HeaderAvatar = ({ user }: HeaderAvatarProps) => {
 
 const DashboardScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const user = useCurrentUser();
   const { periods, activePeriod, setPeriodId, isLoading, isError, refetch } = useActivePeriod();
   const {
@@ -90,7 +92,7 @@ const DashboardScreen = () => {
       <View className="flex-1 bg-brand-500 dark:bg-slate-950">
         <AppHeader
           title="Toufins"
-          subtitle="Ringkasan keuangan bulanan"
+          subtitle={t('dashboard.subtitle')}
           right={<HeaderAvatar user={user} />}
         />
         <ScreenScroll className="-mt-6 overflow-hidden rounded-t-[2rem]" contentClassName="pt-10">
@@ -100,11 +102,11 @@ const DashboardScreen = () => {
           </View>
           <BalanceCardSkeleton />
           <View className="mt-7 px-5">
-            <SectionHeader title="Pengeluaran per Kategori" />
+            <SectionHeader title={t('dashboard.expenseByCategory')} />
           </View>
           <CategoryBreakdownSkeleton />
           <View className="mt-7 px-5">
-            <SectionHeader title="Transaksi Terakhir" />
+            <SectionHeader title={t('dashboard.recentTransactions')} />
           </View>
           <RecentTransactionsSkeleton />
         </ScreenScroll>
@@ -117,12 +119,12 @@ const DashboardScreen = () => {
       <View className="flex-1 bg-brand-500 dark:bg-slate-950">
         <AppHeader
           title="Toufins"
-          subtitle="Ringkasan keuangan bulanan"
+          subtitle={t('dashboard.subtitle')}
           right={<HeaderAvatar user={user} />}
         />
         <View className="-mt-6 flex-1 overflow-hidden rounded-t-[2rem] bg-white pt-10 dark:bg-slate-950">
           <ErrorState
-            message="Gagal memuat ringkasan. Periksa koneksi internet Anda."
+            message={t('dashboard.loadError')}
             onRetry={() => {
               void refetch();
               void refetchSummary();
@@ -136,7 +138,9 @@ const DashboardScreen = () => {
   return (
     <View className="flex-1 bg-brand-500 dark:bg-slate-950">
       <AppHeader
-        title={`Halo, ${user?.displayName.split(' ')[0] ?? 'Pengguna'}`}
+        title={t('dashboard.greeting', {
+          name: user?.displayName.split(' ')[0] ?? t('common.currentUser'),
+        })}
         subtitle={formatMonthYear(new Date())}
         right={<HeaderAvatar user={user} />}
       />
@@ -169,17 +173,17 @@ const DashboardScreen = () => {
         )}
 
         <View className="mt-7 px-5">
-          <SectionHeader title="Pengeluaran per Kategori" />
+          <SectionHeader title={t('dashboard.expenseByCategory')} />
         </View>
         {isSummaryLoading ? <CategoryBreakdownSkeleton /> : <CategoryBreakdown summary={summary} />}
 
         <View className="mt-7 px-5">
           <SectionHeader
-            title="Transaksi Terakhir"
+            title={t('dashboard.recentTransactions')}
             action={
               <View className="flex-row items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 dark:bg-slate-900">
                 <Ionicons name="swap-vertical-outline" size={13} color={colors.active} />
-                <Text className="text-xs font-bold text-brand-500 dark:text-brand-50">Terbaru</Text>
+                <Text className="text-xs font-bold text-brand-500 dark:text-brand-50">{t('dashboard.latest')}</Text>
               </View>
             }
           />
@@ -197,8 +201,8 @@ const DashboardScreen = () => {
       </ScreenScroll>
 
       <Fab
-        accessibilityLabel="Tambah transaksi"
-        label="Transaksi"
+        accessibilityLabel={t('dashboard.addTransaction')}
+        label={t('dashboard.fabTransaction')}
         onPress={() => router.push('/transaction/new')}
       />
     </View>

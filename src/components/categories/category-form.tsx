@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { SegmentedControl } from '@/components/ui/segmented-control';
@@ -12,12 +13,12 @@ interface CategoryFormProps {
   onSubmit: (input: CategoryInput) => void;
 }
 
-const TYPE_OPTIONS: { value: TransactionType; label: string }[] = [
-  { value: 'expense', label: 'Pengeluaran' },
-  { value: 'income', label: 'Pemasukan' },
-];
-
 export const CategoryForm = ({ category, isSubmitting, onSubmit }: CategoryFormProps) => {
+  const { t } = useTranslation();
+  const typeOptions = [
+    { value: 'expense' as const, label: t('transaction.typeExpense') },
+    { value: 'income' as const, label: t('transaction.typeIncome') },
+  ];
   const [name, setName] = useState(category?.name ?? '');
   const [type, setType] = useState<TransactionType>(category?.type ?? 'expense');
   const [error, setError] = useState<string | null>(null);
@@ -25,11 +26,11 @@ export const CategoryForm = ({ category, isSubmitting, onSubmit }: CategoryFormP
   const handleSubmit = () => {
     const trimmed = name.trim();
     if (trimmed.length === 0) {
-      setError('Nama kategori wajib diisi.');
+      setError(t('category.nameRequired'));
       return;
     }
     if (trimmed.length > 32) {
-      setError('Nama kategori maksimal 32 karakter.');
+      setError(t('category.nameMax'));
       return;
     }
     onSubmit({
@@ -47,13 +48,13 @@ export const CategoryForm = ({ category, isSubmitting, onSubmit }: CategoryFormP
       showsVerticalScrollIndicator={false}
     >
       <TextField
-        label="Nama kategori"
+        label={t('category.nameLabel')}
         value={name}
         onChangeText={(text) => {
           setName(text);
           if (error) setError(null);
         }}
-        placeholder="Contoh: Kopi"
+        placeholder={t('category.namePlaceholder')}
         maxLength={32}
         autoFocus
         error={error}
@@ -62,14 +63,14 @@ export const CategoryForm = ({ category, isSubmitting, onSubmit }: CategoryFormP
       {category ? null : (
         <View>
           <Text className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Tipe
+            {t('category.typeLabel')}
           </Text>
-          <SegmentedControl options={TYPE_OPTIONS} value={type} onChange={setType} />
+          <SegmentedControl options={typeOptions} value={type} onChange={setType} />
         </View>
       )}
 
       <Button
-        label={category ? 'Simpan Perubahan' : 'Tambah Kategori'}
+        label={category ? t('common.saveChanges') : t('category.addButton')}
         onPress={handleSubmit}
         isLoading={isSubmitting}
         fullWidth

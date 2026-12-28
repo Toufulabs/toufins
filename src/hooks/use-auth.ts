@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { errorMessage } from '@/lib/errors';
+import { translate } from '@/lib/i18n';
 import { authService } from '@/services/auth.service';
 import { useAuthStore } from '@/stores/auth-store';
 import { useSelectedPeriodStore } from '@/stores/selected-period-store';
@@ -52,7 +53,7 @@ export const useSignIn = () => {
     onSuccess: (user) => {
       queryClient.clear();
       setUser(user);
-      showToast(`Selamat datang, ${user.displayName}!`, 'success');
+      showToast(translate('toast.welcome', { name: user.displayName }), 'success');
     },
     onError: (error: unknown) => {
       const code = (error as { code?: string } | null)?.code;
@@ -73,7 +74,7 @@ export const useSignOut = () => {
       queryClient.clear();
       setUser(null);
       resetPeriod();
-      showToast('Anda telah keluar.', 'info');
+      showToast(translate('toast.signedOut'), 'info');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });
@@ -86,7 +87,7 @@ export const useUpdateProfile = () => {
     mutationFn: (input: ProfileInput) => authService.updateProfile(input),
     onSuccess: (user) => {
       setUser(user);
-      showToast('Profil berhasil diperbarui.', 'success');
+      showToast(translate('toast.profileUpdated'), 'success');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });

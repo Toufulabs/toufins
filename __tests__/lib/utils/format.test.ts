@@ -1,4 +1,5 @@
-import { describe, expect, it } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
+import { i18n } from '@/lib/i18n';
 import {
   formatAmountInput,
   formatCompactCurrency,
@@ -95,5 +96,33 @@ describe('utilitas kecil', () => {
   it('formatPercent memakai koma desimal', () => {
     expect(formatPercent(0.398)).toBe('39,8%');
     expect(formatPercent(0)).toBe('0,0%');
+  });
+});
+
+describe('format bahasa Inggris', () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage('en');
+  });
+
+  afterEach(async () => {
+    await i18n.changeLanguage('id');
+  });
+
+  it('memformat mata uang dan angka dengan pemisah Inggris', () => {
+    expect(formatCurrency(1234567)).toBe('Rp1,234,567');
+    expect(formatCurrency(-1234567.4)).toBe('-Rp1,234,567');
+    expect(formatCompactCurrency(2_500_000_000)).toBe('Rp2.5 B');
+    expect(formatCompactCurrency(-1_250_000)).toBe('-Rp1.3 M');
+    expect(formatCompactCurrency(15_400)).toBe('Rp15 K');
+    expect(formatCompactCurrency(9_999)).toBe('Rp9,999');
+    expect(formatAmountInput('1234')).toBe('1,234');
+    expect(formatPercent(0.398)).toBe('39.8%');
+  });
+
+  it('memformat tanggal dengan nama bulan dan hari Inggris', () => {
+    expect(formatDate('2026-12-15')).toBe('15 Dec 2026');
+    expect(formatMonthYear('2026-12-15')).toBe('December 2026');
+    expect(formatDayDate('2026-12-15')).toBe('Tue, 15 Dec 2026');
+    expect(formatDayDate(new Date(2026, 11, 20))).toBe('Sun, 20 Dec 2026');
   });
 });

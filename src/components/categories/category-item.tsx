@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { Badge } from '@/components/ui/badge';
 import { hexToRgba } from '@/lib/utils/color';
@@ -11,6 +12,7 @@ interface CategoryItemProps {
 }
 
 export const CategoryItem = ({ category, onEdit, onDelete }: CategoryItemProps) => {
+  const { t } = useTranslation();
   const isIncome = category.type === 'income';
   const accent = isIncome ? '#16A34A' : category.color;
 
@@ -31,15 +33,15 @@ export const CategoryItem = ({ category, onEdit, onDelete }: CategoryItemProps) 
         </Text>
         <View className="mt-1 flex-row items-center gap-2">
           <Text className="text-xs text-slate-500 dark:text-slate-400">
-            {isIncome ? 'Pemasukan' : 'Pengeluaran'}
+            {isIncome ? t('transaction.typeIncome') : t('transaction.typeExpense')}
           </Text>
-          {category.isSystem ? <Badge label="Bawaan" tone="neutral" /> : null}
+          {category.isSystem ? <Badge label={t('category.systemBadge')} tone="neutral" /> : null}
         </View>
       </Pressable>
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Edit ${category.name}`}
+        accessibilityLabel={t('category.editA11y', { name: category.name })}
         onPress={onEdit}
         hitSlop={6}
         className="h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-slate-800"
@@ -52,7 +54,7 @@ export const CategoryItem = ({ category, onEdit, onDelete }: CategoryItemProps) 
       ) : (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Hapus ${category.name}`}
+          accessibilityLabel={t('category.deleteA11y', { name: category.name })}
           onPress={onDelete}
           hitSlop={6}
           className="h-9 w-9 items-center justify-center rounded-full bg-red-50 dark:bg-red-950/40"

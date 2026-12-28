@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
@@ -26,19 +27,20 @@ export const UpdateDialog = ({
   onUpdate,
   onDismiss,
 }: UpdateDialogProps) => {
+  const { t } = useTranslation();
   const notes = formatNotes(release.notes);
 
   return (
     <BottomSheet
       visible={visible}
-      title="Pembaruan tersedia"
-      subtitle={`Versi ${release.version} sudah dirilis`}
+      title={t('ui.updateTitle')}
+      subtitle={t('ui.updateSubtitle', { version: release.version })}
       onClose={onDismiss}
     >
       <View className="gap-4">
         <View className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
           <Text className="text-xs font-semibold tracking-wide uppercase text-slate-500 dark:text-slate-400">
-            Versi terpasang
+            {t('ui.installedVersion')}
           </Text>
           <Text className="mt-1 text-base font-bold text-slate-900 dark:text-slate-100">
             {currentVersion}
@@ -47,26 +49,26 @@ export const UpdateDialog = ({
 
         <View>
           <Text className="text-xs font-semibold tracking-wide uppercase text-slate-500 dark:text-slate-400">
-            Catatan rilis
+            {t('ui.releaseNotes')}
           </Text>
           <ScrollView className="mt-2 max-h-52">
             <Text className="text-sm leading-6 text-slate-700 dark:text-slate-300">
               {notes.length > 0
                 ? notes
-                : 'Catatan rilis belum tersedia. Buka halaman rilis GitHub untuk detailnya.'}
+                : t('ui.noReleaseNotes')}
             </Text>
           </ScrollView>
         </View>
 
         <View className="gap-2">
           <Button
-            label="Update Sekarang"
+            label={t('ui.updateNow')}
             size="lg"
             fullWidth
             onPress={onUpdate}
             icon={<Ionicons name="download-outline" size={18} color="#FFFFFF" />}
           />
-          <Button label="Nanti" variant="ghost" size="lg" fullWidth onPress={onDismiss} />
+          <Button label={t('ui.later')} variant="ghost" size="lg" fullWidth onPress={onDismiss} />
         </View>
       </View>
     </BottomSheet>

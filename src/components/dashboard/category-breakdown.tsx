@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View } from 'react-native';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -33,13 +34,14 @@ export const CategoryBreakdownSkeleton = () => (
 );
 
 export const CategoryBreakdown = ({ summary }: CategoryBreakdownProps) => {
+  const { t } = useTranslation();
   if (summary.totalExpenses === 0) {
     return (
       <Card className="mx-5">
         <EmptyState
           icon="pie-chart-outline"
-          title="Belum ada pengeluaran"
-          description="Tambahkan transaksi pada periode ini untuk melihat rincian kategori."
+          title={t('breakdown.emptyTitle')}
+          description={t('breakdown.emptyDescription')}
         />
       </Card>
     );
@@ -58,7 +60,7 @@ export const CategoryBreakdown = ({ summary }: CategoryBreakdownProps) => {
         </View>
         <View className="mt-5">
           <Text className="text-[10px] font-bold tracking-[0.08em] text-brand-50/75 uppercase">
-            Total keluar
+            {t('breakdown.totalOut')}
           </Text>
           <Text className="mt-1 text-base font-extrabold text-white">
             {formatCurrency(summary.totalExpenses)}

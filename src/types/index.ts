@@ -13,6 +13,7 @@ export type {
   CategoryExpense,
   CategoryInput,
   CategoryRow,
+  Language,
   MonthlySummary,
   Period,
   PeriodInput,

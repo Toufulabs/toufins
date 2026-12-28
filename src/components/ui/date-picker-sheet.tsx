@@ -1,9 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
-import { DAY_NAMES, MONTH_NAMES, formatDate, toDateOnly } from '@/lib/utils/format';
+import { formatDate, getDayNames, getMonthNames, toDateOnly } from '@/lib/utils/format';
 
 interface DatePickerSheetProps {
   visible: boolean;
@@ -19,6 +20,9 @@ interface CalendarProps {
 }
 
 const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
+  const { t } = useTranslation();
+  const monthNames = getMonthNames();
+  const dayNames = getDayNames();
   const [viewYear, setViewYear] = useState(value.getFullYear());
   const [viewMonth, setViewMonth] = useState(value.getMonth());
 
@@ -53,17 +57,17 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
     <>
       <View className="mb-4 flex-row items-center justify-between">
         <Pressable
-          accessibilityLabel="Bulan sebelumnya"
+          accessibilityLabel={t('ui.prevMonth')}
           onPress={() => shiftMonth(-1)}
           className="h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800"
         >
           <Ionicons name="chevron-back" size={18} color="#64748B" />
         </Pressable>
         <Text className="text-base font-semibold text-slate-900 dark:text-slate-100">
-          {MONTH_NAMES[viewMonth]} {viewYear}
+          {monthNames[viewMonth]} {viewYear}
         </Text>
         <Pressable
-          accessibilityLabel="Bulan berikutnya"
+          accessibilityLabel={t('ui.nextMonth')}
           onPress={() => shiftMonth(1)}
           className="h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800"
         >
@@ -72,7 +76,7 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
       </View>
 
       <View className="mb-1 flex-row">
-        {DAY_NAMES.map((day) => (
+        {dayNames.map((day) => (
           <Text
             key={day}
             className="flex-1 text-center text-[11px] font-semibold uppercase text-slate-400"
@@ -126,20 +130,24 @@ const Calendar = ({ value, onSelect, onClose }: CalendarProps) => {
       </View>
 
       <View className="mt-4 flex-row gap-2">
-        <Button label="Hari ini" variant="secondary" size="sm" onPress={() => pickQuick(0)} />
-        <Button label="Kemarin" variant="secondary" size="sm" onPress={() => pickQuick(1)} />
+        <Button label={t('ui.today')} variant="secondary" size="sm" onPress={() => pickQuick(0)} />
+        <Button label={t('ui.yesterday')} variant="secondary" size="sm" onPress={() => pickQuick(1)} />
       </View>
     </>
   );
 };
 
-export const DatePickerSheet = ({ visible, value, onSelect, onClose }: DatePickerSheetProps) => (
-  <BottomSheet
-    visible={visible}
-    title="Pilih Tanggal"
-    subtitle={formatDate(value)}
-    onClose={onClose}
-  >
-    <Calendar key={formatDate(value)} value={value} onSelect={onSelect} onClose={onClose} />
-  </BottomSheet>
-);
+export const DatePickerSheet = ({ visible, value, onSelect, onClose }: DatePickerSheetProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <BottomSheet
+      visible={visible}
+      title={t('ui.chooseDate')}
+      subtitle={formatDate(value)}
+      onClose={onClose}
+    >
+      <Calendar key={formatDate(value)} value={value} onSelect={onSelect} onClose={onClose} />
+    </BottomSheet>
+  );
+};

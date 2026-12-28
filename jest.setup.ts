@@ -1,3 +1,4 @@
+import '@/lib/i18n';
 import { jest } from '@jest/globals';
 import mockAsyncStorage from '@react-native-async-storage/async-storage/jest/async-storage-mock';
 import type { ReactNode } from 'react';

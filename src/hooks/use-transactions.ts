@@ -1,5 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { errorMessage } from '@/lib/errors';
+import { translate } from '@/lib/i18n';
 import { queryKeys } from '@/lib/query-keys';
 import { TRANSACTIONS_PAGE_SIZE, transactionsService } from '@/services/transactions.service';
 import { showToast } from '@/stores/toast-store';
@@ -61,9 +62,10 @@ export const useCreateTransaction = () => {
       transactionsService.create(input),
     onSuccess: async () => {
       await invalidate();
-      showToast('Transaksi tersimpan.', 'success');
+      showToast(translate('toast.transactionSaved'), 'success');
     },
-    onError: (error: unknown) => showToast(`Gagal menyimpan: ${errorMessage(error)}`, 'error'),
+    onError: (error: unknown) =>
+      showToast(translate('toast.saveFailed', { message: errorMessage(error) }), 'error'),
   });
 };
 
@@ -75,9 +77,10 @@ export const useUpdateTransaction = () => {
       transactionsService.update(id, input),
     onSuccess: async () => {
       await invalidate();
-      showToast('Perubahan transaksi tersimpan.', 'success');
+      showToast(translate('toast.transactionUpdated'), 'success');
     },
-    onError: (error: unknown) => showToast(`Gagal menyimpan: ${errorMessage(error)}`, 'error'),
+    onError: (error: unknown) =>
+      showToast(translate('toast.saveFailed', { message: errorMessage(error) }), 'error'),
   });
 };
 
@@ -88,7 +91,7 @@ export const useDeleteTransaction = () => {
     mutationFn: (id: string) => transactionsService.remove(id),
     onSuccess: async () => {
       await invalidate();
-      showToast('Transaksi dihapus.', 'success');
+      showToast(translate('toast.transactionDeleted'), 'success');
     },
     onError: (error: unknown) => showToast(errorMessage(error), 'error'),
   });

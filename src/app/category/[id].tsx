@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { CategoryForm } from '@/components/categories/category-form';
 import { AppHeader } from '@/components/ui/app-header';
 import { Screen } from '@/components/ui/screen';
@@ -8,6 +9,7 @@ import type { Category, CategoryInput } from '@/types';
 
 const EditCategoryScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const categoriesQuery = useCategories();
   const updateCategory = useUpdateCategory();
@@ -25,11 +27,11 @@ const EditCategoryScreen = () => {
   };
 
   const renderBody = () => {
-    if (categoriesQuery.isLoading) return <LoadingState message="Memuat kategori..." />;
+    if (categoriesQuery.isLoading) return <LoadingState message={t('category.loading')} />;
     if (categoriesQuery.isError || !category) {
       return (
         <ErrorState
-          message="Kategori tidak ditemukan atau gagal dimuat."
+          message={t('category.notFound')}
           onRetry={() => void categoriesQuery.refetch()}
         />
       );
@@ -46,11 +48,11 @@ const EditCategoryScreen = () => {
   return (
     <Screen>
       <AppHeader
-        title="Edit Kategori"
+        title={t('category.editTitle')}
         subtitle={
           category?.isSystem
-            ? 'Kategori bawaan: hanya nama yang bisa diubah.'
-            : 'Warna kategori dipilih otomatis.'
+            ? t('category.systemSubtitle')
+            : t('category.autoColorSubtitle')
         }
         onBack={() => router.back()}
       />

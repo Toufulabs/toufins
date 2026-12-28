@@ -2,6 +2,8 @@ export type TransactionType = 'income' | 'expense';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
+export type Language = 'id' | 'en';
+
 export interface AuthUser {
   id: string;
   email: string;

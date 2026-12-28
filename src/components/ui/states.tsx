@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { useIsDarkMode } from '@/hooks/use-theme';
@@ -9,13 +10,14 @@ interface LoadingStateProps {
   message?: string;
 }
 
-export const LoadingState = ({ message = 'Memuat data...' }: LoadingStateProps) => {
+export const LoadingState = ({ message }: LoadingStateProps) => {
   const colors = getIconColors(useIsDarkMode());
+  const { t } = useTranslation();
 
   return (
     <View className="flex-1 items-center justify-center gap-3 py-16">
       <ActivityIndicator size="large" color={colors.spinner} />
-      <Text className="text-sm text-slate-500 dark:text-slate-400">{message}</Text>
+      <Text className="text-sm text-slate-500 dark:text-slate-400">{message ?? t('ui.loading')}</Text>
     </View>
   );
 };
@@ -54,7 +56,10 @@ interface ErrorStateProps {
   onRetry?: () => void;
 }
 
-export const ErrorState = ({ message, onRetry }: ErrorStateProps) => (
+export const ErrorState = ({ message, onRetry }: ErrorStateProps) => {
+  const { t } = useTranslation();
+
+  return (
   <View className="items-center justify-center gap-4 px-6 py-12">
     <View className="h-16 w-16 items-center justify-center rounded-2xl bg-red-50 dark:bg-red-950/40">
       <Ionicons name="alert-circle-outline" size={30} color="#DC2626" />
@@ -62,6 +67,7 @@ export const ErrorState = ({ message, onRetry }: ErrorStateProps) => (
     <Text className="text-center text-sm leading-5 text-slate-600 dark:text-slate-300">
       {message}
     </Text>
-    {onRetry ? <Button label="Coba Lagi" variant="secondary" size="sm" onPress={onRetry} /> : null}
+    {onRetry ? <Button label={t('ui.retry')} variant="secondary" size="sm" onPress={onRetry} /> : null}
   </View>
-);
+  );
+};

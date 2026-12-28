@@ -3,6 +3,7 @@ import { apiClient } from '@/lib/api/client';
 import { getOAuthCallbackUrl } from '@/lib/auth-redirect';
 import { AppConfig } from '@/lib/config';
 import { ApiError } from '@/lib/errors';
+import { translate } from '@/lib/i18n';
 import { tokenStore } from '@/lib/token-store';
 import type { AuthUser, ProfileInput } from '@/types';
 
@@ -58,7 +59,7 @@ const exchangeLoginCode = (code: string): Promise<AuthUser> => {
 const signInWithGoogle = async (): Promise<AuthUser> => {
   const baseUrl = AppConfig.apiBaseUrl.replace(/\/$/, '');
   if (!baseUrl) {
-    throw new ApiError('Alamat server API belum diatur.', 500, 'api_not_configured');
+    throw new ApiError(translate('auth.apiNotConfigured'), 500, 'api_not_configured');
   }
 
   const redirectUri = getOAuthCallbackUrl();
@@ -69,10 +70,10 @@ const signInWithGoogle = async (): Promise<AuthUser> => {
   const result = await WebBrowser.openAuthSessionAsync(startUrl, redirectUri);
 
   if (result.type === 'cancel' || result.type === 'dismiss') {
-    throw new ApiError('Login dibatalkan.', 499, 'cancelled');
+    throw new ApiError(translate('auth.loginCancelled'), 499, 'cancelled');
   }
   if (result.type !== 'success' || !result.url) {
-    throw new ApiError('Login tidak selesai. Silakan ulangi.', 400, 'oauth_incomplete');
+    throw new ApiError(translate('auth.loginIncomplete'), 400, 'oauth_incomplete');
   }
 
   const providerError = extractParam(result.url, 'error_description') ?? extractParam(result.url, 'error');
@@ -83,7 +84,7 @@ const signInWithGoogle = async (): Promise<AuthUser> => {
   const code = extractParam(result.url, 'code');
   if (!code) {
     throw new ApiError(
-      `Login tidak mengembalikan kode. Pastikan URL "${redirectUri}" diizinkan di server.`,
+      translate('auth.missingCode', { redirectUri }),
       400,
       'missing_code',
     );

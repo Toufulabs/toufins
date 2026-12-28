@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ReactNode } from 'react';
@@ -12,6 +13,7 @@ interface AppHeaderProps {
 
 export const AppHeader = ({ title, subtitle, right, onBack }: AppHeaderProps) => {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   return (
     <View
@@ -34,7 +36,7 @@ export const AppHeader = ({ title, subtitle, right, onBack }: AppHeaderProps) =>
         {onBack ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Kembali"
+            accessibilityLabel={t('ui.back')}
             onPress={onBack}
             hitSlop={8}
             className="h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-white/15 active:bg-white/25"

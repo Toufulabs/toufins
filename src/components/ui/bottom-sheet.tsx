@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Animated,
   Easing,
@@ -28,6 +29,7 @@ const CLOSE_DURATION = 200;
 const BACKDROP_OPACITY = 0.45;
 
 export const BottomSheet = ({ visible, title, subtitle, onClose, children }: BottomSheetProps) => {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
   const [progress] = useState(() => new Animated.Value(0));
@@ -91,7 +93,7 @@ export const BottomSheet = ({ visible, title, subtitle, onClose, children }: Bot
           style={{ opacity: backdropOpacity }}
           className="absolute inset-0 bg-slate-950"
         />
-        <Pressable accessibilityLabel="Tutup" className="absolute inset-0" onPress={onClose} />
+        <Pressable accessibilityLabel={t('ui.close')} className="absolute inset-0" onPress={onClose} />
         <Animated.View
           style={{ transform: [{ translateY }], paddingBottom: Math.max(insets.bottom, 14) }}
           className="max-h-[85%] rounded-t-[2rem] border-t border-brand-100 bg-white px-5 pt-2.5 dark:border-slate-800 dark:bg-slate-900"
@@ -112,7 +114,7 @@ export const BottomSheet = ({ visible, title, subtitle, onClose, children }: Bot
                 ) : null}
               </View>
               <Pressable
-                accessibilityLabel="Tutup"
+                accessibilityLabel={t('ui.close')}
                 onPress={onClose}
                 hitSlop={8}
                 className="h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-slate-800"

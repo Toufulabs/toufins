@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { CategoryForm } from '@/components/categories/category-form';
 import { AppHeader } from '@/components/ui/app-header';
 import { Screen } from '@/components/ui/screen';
@@ -7,6 +8,7 @@ import type { CategoryInput } from '@/types';
 
 const NewCategoryScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const createCategory = useCreateCategory();
 
   const handleSubmit = async (input: CategoryInput) => {
@@ -20,8 +22,8 @@ const NewCategoryScreen = () => {
   return (
     <Screen>
       <AppHeader
-        title="Kategori Baru"
-        subtitle="Warna kategori dipilih otomatis."
+        title={t('category.newTitle')}
+        subtitle={t('category.autoColorSubtitle')}
         onBack={() => router.back()}
       />
       <CategoryForm
