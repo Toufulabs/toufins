@@ -265,6 +265,7 @@ describe('hook transaksi', () => {
       type: 'expense' as const,
       description: 'Makan siang',
       amount: 25000,
+      quantity: 1,
       transactionDate: new Date(2026, 11, 15),
     };
 
@@ -361,6 +362,7 @@ describe('hook dengan userId null dan argumen default', () => {
       type: 'expense' as const,
       description: 'Makan',
       amount: 1000,
+      quantity: 1,
       transactionDate: new Date(2026, 11, 15),
     };
     const createTx = await renderHook(() => useCreateTransaction(), { wrapper: Wrapper });

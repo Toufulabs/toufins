@@ -20,7 +20,9 @@ Data pengguna disimpan dan dihitung oleh backend REST terpisah.
 - **Beranda** berisi sapaan pengguna, avatar profil, pemilih periode, ringkasan saldo, total
   seluruh periode, kartu statistik, rincian kategori, dan transaksi terbaru.
 - **Transaksi** mendukung pencarian, filter periode/kategori/tipe, infinite scroll, serta
-  tambah, ubah, dan hapus transaksi.
+  tambah, ubah, dan hapus transaksi. Setiap transaksi punya jumlah barang (`quantity`,
+  minimal 1) yang bisa diisi di formulir dan ditampilkan sebagai penanda seperti `3x`;
+  nominal `amount` tetap menjadi total transaksi.
 - **Kategori dan periode** dapat dikelola dari aplikasi.
 - **Pengaturan** berisi kartu profil, tema terang/gelap/sistem, pilihan bahasa Indonesia/English, versi aplikasi, dan logout.
 - **Edit profil** untuk nama tampilan, nomor HP, tanggal lahir (lewat kalender), zona waktu,

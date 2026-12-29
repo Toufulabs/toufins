@@ -10,6 +10,7 @@ interface TransactionResponse {
   type: TransactionType;
   description: string;
   amount: number;
+  quantity?: number | null;
   transactionDate: string;
   createdAt: string;
   updatedAt: string;
@@ -36,6 +37,7 @@ export const toTransaction = (row: TransactionResponse): Transaction => ({
   type: row.type,
   description: row.description ?? '',
   amount: Math.round(row.amount),
+  quantity: Math.max(1, Math.round(row.quantity ?? 1)),
   transactionDate: parseDateOnly(row.transactionDate),
   createdAt: new Date(row.createdAt),
   updatedAt: new Date(row.updatedAt),
@@ -47,6 +49,7 @@ const buildPayload = (input: TransactionInput) => ({
   type: input.type,
   description: input.description.trim(),
   amount: input.amount,
+  quantity: input.quantity,
   transactionDate: toDateOnly(input.transactionDate),
 });
 

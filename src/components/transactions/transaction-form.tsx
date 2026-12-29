@@ -46,12 +46,14 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
 
   const [type, setType] = useState<TransactionType>(transaction?.type ?? 'expense');
   const [amount, setAmount] = useState(transaction?.amount ?? 0);
+  const [quantity, setQuantity] = useState(String(transaction?.quantity ?? 1));
   const [description, setDescription] = useState(transaction?.description ?? '');
   const [periodId, setPeriodId] = useState<string | null>(transaction?.periodId ?? null);
   const [categoryId, setCategoryId] = useState<string | null>(transaction?.categoryId ?? null);
   const [date, setDate] = useState<Date>(transaction?.transactionDate ?? new Date());
   const [errors, setErrors] = useState<{
     amount?: string;
+    quantity?: string;
     description?: string;
     category?: string;
   }>({});
@@ -69,6 +71,12 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
 
   const validate = (): boolean => {
     const nextErrors: typeof errors = {};
+    const parsedQuantity = Number.parseInt(quantity, 10);
+    if (quantity.length === 0 || parsedQuantity <= 0) {
+      nextErrors.quantity = t('transaction.quantityRequired');
+    } else if (parsedQuantity > 1_000_000) {
+      nextErrors.quantity = t('transaction.quantityMax');
+    }
     if (amount <= 0) nextErrors.amount = t('transaction.amountRequired');
     if (description.trim().length < 2) nextErrors.description = t('transaction.descriptionMin');
     if (!categoryId) nextErrors.category = t('transaction.categoryRequired');
@@ -85,6 +93,7 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
       type,
       description: description.trim(),
       amount,
+      quantity: Number.parseInt(quantity, 10),
       transactionDate: date,
     };
 
@@ -134,6 +143,20 @@ export const TransactionForm = ({ transaction }: TransactionFormProps) => {
           onChange={setAmount}
           error={errors.amount}
           helper={t('transaction.amountHelper')}
+        />
+
+        <TextField
+          label={t('transaction.quantityLabel')}
+          value={quantity}
+          onChangeText={(text) => {
+            setQuantity(text.replace(/[^\d]/g, ''));
+            if (errors.quantity) setErrors((prev) => ({ ...prev, quantity: undefined }));
+          }}
+          placeholder={t('transaction.quantityPlaceholder')}
+          keyboardType="number-pad"
+          maxLength={7}
+          error={errors.quantity}
+          helper={t('transaction.quantityHelper')}
         />
 
         <TextField

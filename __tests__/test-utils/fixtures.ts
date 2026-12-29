@@ -45,6 +45,7 @@ export const makeTransaction = (overrides: Partial<Transaction> = {}): Transacti
   type: 'expense',
   description: 'Makan siang',
   amount: 25000,
+  quantity: 1,
   transactionDate: new Date(2026, 11, 15),
   createdAt: new Date(2026, 11, 15, 10, 0, 0),
   updatedAt: new Date(2026, 11, 15, 10, 0, 0),

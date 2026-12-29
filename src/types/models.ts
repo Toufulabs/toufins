@@ -49,6 +49,7 @@ export interface TransactionRow {
   type: TransactionType;
   description: string;
   amount: number | string;
+  quantity?: number | string | null;
   transaction_date: string;
   created_at: string;
   updated_at: string;
@@ -62,6 +63,7 @@ export interface Transaction {
   type: TransactionType;
   description: string;
   amount: number;
+  quantity: number;
   transactionDate: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -73,6 +75,7 @@ export interface TransactionInput {
   type: TransactionType;
   description: string;
   amount: number;
+  quantity: number;
   transactionDate: Date;
 }
 

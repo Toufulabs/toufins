@@ -87,6 +87,12 @@ describe('TransactionItem & skeleton', () => {
     expect(getByText('Makanan')).toBeTruthy();
   });
 
+  it('menampilkan jumlah barang saat lebih dari satu', async () => {
+    const many = makeTransaction({ id: 't4', quantity: 3 });
+    const { getByText } = await render(<TransactionItem transaction={many} category={food} />);
+    expect(getByText(/3x/)).toBeTruthy();
+  });
+
   it('TransactionListSkeleton dirender dengan count default dan kustom', async () => {
     const custom = await render(<TransactionListSkeleton count={2} />);
     expect(custom.toJSON()).toBeTruthy();
@@ -253,12 +259,26 @@ describe('TransactionForm', () => {
     const { getByText, getAllByText, getByPlaceholderText, getByLabelText, getByRole } = await render(
       <TransactionForm />,
     );
+    const quantityInput = getByPlaceholderText('Contoh: 2');
 
     await fireEvent.press(getByText('Simpan Transaksi'));
     expect(getByText('Jumlah harus lebih dari 0.')).toBeTruthy();
     expect(getByText('Deskripsi minimal 2 karakter.')).toBeTruthy();
     expect(getByText('Pilih kategori terlebih dahulu.')).toBeTruthy();
 
+    await fireEvent.changeText(quantityInput, '');
+    await fireEvent.press(getByText('Simpan Transaksi'));
+    expect(getByText('Jumlah barang minimal 1.')).toBeTruthy();
+
+    await fireEvent.changeText(quantityInput, '0');
+    await fireEvent.press(getByText('Simpan Transaksi'));
+    expect(getByText('Jumlah barang minimal 1.')).toBeTruthy();
+
+    await fireEvent.changeText(quantityInput, '1000001');
+    await fireEvent.press(getByText('Simpan Transaksi'));
+    expect(getByText('Jumlah barang maksimal 1.000.000.')).toBeTruthy();
+
+    await fireEvent.changeText(quantityInput, '3');
     await fireEvent.changeText(getByPlaceholderText('25.000'), '25000');
     await fireEvent.changeText(
       getByPlaceholderText('Contoh: makan siang di kantin'),
@@ -280,6 +300,7 @@ describe('TransactionForm', () => {
         type: 'expense',
         description: 'Makan siang',
         amount: 25000,
+        quantity: 3,
       }),
     );
     expect(mockRouter.back).toHaveBeenCalled();

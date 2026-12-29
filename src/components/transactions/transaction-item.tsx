@@ -45,6 +45,9 @@ export const TransactionItem = ({ transaction, category, onPress }: TransactionI
         </Text>
         <Text numberOfLines={1} className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
           {category?.name ?? t('common.noCategory')} · {formatDate(transaction.transactionDate)}
+          {transaction.quantity > 1
+            ? ` · ${t('transaction.quantityShort', { quantity: transaction.quantity })}`
+            : ''}
         </Text>
       </View>
 

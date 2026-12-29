@@ -19,6 +19,7 @@ const row = {
   type: 'expense' as const,
   description: 'Makan siang',
   amount: 1500.6,
+  quantity: 2,
   transactionDate: '2026-12-15',
   createdAt: '2026-12-15T10:00:00Z',
   updatedAt: '2026-12-15T10:00:00Z',
@@ -30,6 +31,7 @@ const input = {
   type: 'expense' as const,
   description: '  Makan siang  ',
   amount: 1501,
+  quantity: 2,
   transactionDate: new Date(2026, 11, 15),
 };
 
@@ -43,13 +45,21 @@ describe('toTransaction', () => {
       categoryId: 'c1',
       description: 'Makan siang',
       amount: 1501,
+      quantity: 2,
     });
     expect(mapped.transactionDate.getDate()).toBe(15);
     expect(mapped.createdAt).toBeInstanceOf(Date);
   });
 
-  it('memakai default description kosong', () => {
-    expect(toTransaction({ ...row, description: null as unknown as string }).description).toBe('');
+  it('memakai default description kosong dan quantity minimal 1', () => {
+    const mapped = toTransaction({
+      ...row,
+      description: null as unknown as string,
+      quantity: undefined,
+    });
+    expect(mapped.description).toBe('');
+    expect(mapped.quantity).toBe(1);
+    expect(toTransaction({ ...row, quantity: 0 }).quantity).toBe(1);
   });
 });
 
@@ -130,16 +140,23 @@ describe('transactionsService', () => {
       type: 'expense',
       description: 'Makan siang',
       amount: 1501,
+      quantity: 2,
       transactionDate: '2026-12-15',
     });
 
-    await transactionsService.update('t1', { ...input, description: 'Makan malam', amount: 2000 });
+    await transactionsService.update('t1', {
+      ...input,
+      description: 'Makan malam',
+      amount: 2000,
+      quantity: 4,
+    });
     expect(patchMock).toHaveBeenCalledWith('/api/v1/transactions/t1', {
       periodId: 'p1',
       categoryId: 'c1',
       type: 'expense',
       description: 'Makan malam',
       amount: 2000,
+      quantity: 4,
       transactionDate: '2026-12-15',
     });
   });
